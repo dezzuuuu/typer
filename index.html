@@ -1,1387 +1,933 @@
 <!DOCTYPE html>
 <html lang="pl" class="dark">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ProAnaliza AI | Czysta Analityka Sportowa (NHL & Tenis)</title>
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts: Inter -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-    <!-- Lucide Icons -->
-    <script src="https://unpkg.com/lucide@latest"></script>
-    <!-- Tailwind Custom Configuration -->
-    <script>
-        tailwind.config = {
-            darkMode: 'class',
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                    },
-                    colors: {
-                        slate: {
-                            950: '#020617',
-                            900: '#0b1120',
-                            850: '#11192c',
-                            800: '#1e293b',
-                        },
-                        nhl: {
-                            DEFAULT: '#06b6d4', // cyan-500
-                            glow: '#22d3ee',
-                            soft: 'rgba(6, 182, 212, 0.12)'
-                        },
-                        tennis: {
-                            DEFAULT: '#84cc16', // lime-500
-                            glow: '#a3e635',
-                            soft: 'rgba(132, 204, 22, 0.12)'
-                        }
-                    }
-                }
-            }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ProAnaliza AI — Analityka NHL & Tenis</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            surface: '#0f172a',
+            panel: '#1e293b',
+            nhl: '#06b6d4',
+            tennis: '#84cc16'
+          }
         }
-    </script>
-    <style>
-        body {
-            background-color: #020617;
-            background-image: 
-                radial-gradient(at 0% 0%, rgba(6, 182, 212, 0.08) 0px, transparent 50%),
-                radial-gradient(at 100% 0%, rgba(132, 204, 22, 0.07) 0px, transparent 50%);
-            color: #e2e8f0;
-            font-family: 'Inter', sans-serif;
-        }
-        /* Custom Scrollbar */
-        ::-webkit-scrollbar {
-            width: 8px;
-            height: 8px;
-        }
-        ::-webkit-scrollbar-track {
-            background: #0b1120;
-        }
-        ::-webkit-scrollbar-thumb {
-            background: #334155;
-            border-radius: 9999px;
-        }
-        ::-webkit-scrollbar-thumb:hover {
-            background: #475569;
-        }
-        /* Custom Range Slider */
-        input[type=range] {
-            -webkit-appearance: none;
-            appearance: none;
-            background: transparent;
-            cursor: pointer;
-        }
-        input[type=range]::-webkit-slider-runnable-track {
-            background: #1e293b;
-            height: 6px;
-            border-radius: 9999px;
-        }
-        input[type=range]::-webkit-slider-thumb {
-            -webkit-appearance: none;
-            appearance: none;
-            margin-top: -5px;
-            background-color: #f8fafc;
-            height: 16px;
-            width: 16px;
-            border-radius: 9999px;
-            box-shadow: 0 0 10px rgba(255,255,255,0.4);
-            border: 2px solid #0f172a;
-        }
-        .nhl-slider::-webkit-slider-thumb {
-            background-color: #22d3ee;
-            box-shadow: 0 0 10px rgba(34, 211, 238, 0.6);
-        }
-        .tennis-slider::-webkit-slider-thumb {
-            background-color: #a3e635;
-            box-shadow: 0 0 10px rgba(163, 230, 53, 0.6);
-        }
-        .glass-card {
-            background: rgba(15, 23, 42, 0.72);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            border: 1px solid rgba(148, 163, 184, 0.12);
-        }
-        .glass-card:hover {
-            border-color: rgba(148, 163, 184, 0.28);
-            transform: translateY(-2px);
-        }
-        @keyframes pulse-sync {
-            0%, 100% { opacity: 1; }
-            50% { opacity: 0.4; }
-        }
-        .syncing {
-            animation: pulse-sync 1.2s infinite ease-in-out;
-        }
-    </style>
+      }
+    };
+  </script>
+  <style>
+    body {
+      background: radial-gradient(circle at top right, #0f172a, #020617 70%);
+      color: #f8fafc;
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    .glass-card {
+      background: rgba(30, 41, 59, 0.72);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(148, 163, 184, 0.14);
+    }
+    .winner-highlight-nhl {
+      background: linear-gradient(90deg, rgba(6, 182, 212, 0.18), rgba(6, 182, 212, 0.04));
+      border: 1px solid rgba(6, 182, 212, 0.55);
+    }
+    .winner-highlight-tennis {
+      background: linear-gradient(90deg, rgba(132, 204, 22, 0.18), rgba(132, 204, 22, 0.04));
+      border: 1px solid rgba(132, 204, 22, 0.55);
+    }
+    input[type="range"] {
+      accent-color: #06b6d4;
+    }
+  </style>
 </head>
-<body class="min-h-screen flex flex-col antialiased selection:bg-cyan-500/30 selection:text-white">
+<body class="min-h-screen flex flex-col">
 
-    <!-- Toast Notification Container -->
-    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
-
-    <!-- Header / Navbar -->
-    <header class="sticky top-0 z-30 border-b border-slate-800/80 bg-slate-950/85 backdrop-blur-xl">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex flex-wrap items-center justify-between gap-4 py-4">
-                <!-- Brand -->
-                <div class="flex items-center gap-3">
-                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-cyan-500 via-blue-600 to-lime-500 p-[1px] shadow-lg shadow-cyan-500/10">
-                        <div class="w-full h-full bg-slate-950 rounded-[11px] flex items-center justify-center">
-                            <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 013 19.875v-6.75zM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V8.625zM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V4.125z" />
-                            </svg>
-                        </div>
-                    </div>
-                    <div>
-                        <div class="flex items-center gap-2">
-                            <h1 class="text-lg sm:text-xl font-bold tracking-tight text-white">ProAnaliza <span class="bg-gradient-to-r from-cyan-400 to-lime-400 bg-clip-text text-transparent">AI</span></h1>
-                            <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold bg-slate-800 text-slate-300 border border-slate-700">v2.4 StatEngine</span>
-                        </div>
-                        <p class="text-xs text-slate-400">Modelowanie prawdopodobieństwa: NHL &bull; Tenis ATP/WTA</p>
-                    </div>
-                </div>
-
-                <!-- Header Actions -->
-                <div class="flex items-center gap-2 sm:gap-3">
-                    <button onclick="openModal('api-modal')" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-medium text-slate-300 bg-slate-900 border border-slate-700/80 hover:bg-slate-800 hover:text-white transition">
-                        <svg class="w-4 h-4 text-cyan-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-        <!-- Control Bar: Sport Filter, Status Filter, Date Selector, Flashscore Sync -->
-        <section class="glass-card rounded-2xl p-4 sm:p-5 space-y-4">
-            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-                <!-- Discipline Switcher -->
-                <div class="flex flex-wrap items-center gap-2 bg-slate-950/70 p-1.5 rounded-xl border border-slate-800/80 w-fit">
-                    <button data-sport="all" class="sport-btn active px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all bg-slate-800 text-white shadow">
-                        Wszystkie (<span id="count-all">0</span>)
-                    </button>
-                    <button data-sport="nhl" class="sport-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all text-slate-400 hover:text-cyan-400 flex items-center gap-1.5">
-                        <span class="w-2 h-2 rounded-full bg-cyan-400"></span>
-                        Hokej NHL (<span id="count-nhl">0</span>)
-                    </button>
-                    <button data-sport="tennis" class="sport-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all text-slate-400 hover:text-lime-400 flex items-center gap-1.5">
-                        <span class="w-2 h-2 rounded-full bg-lime-400"></span>
-                        Tenis ATP/WTA (<span id="count-tennis">0</span>)
-                    </button>
-                </div>
-
-                <!-- Date Picker & Sync -->
-                <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
-                    <!-- Quick Date Selector -->
-                    <div class="flex items-center gap-1 bg-slate-950/70 p-1 rounded-xl border border-slate-800/80">
-                        <button onclick="setDate('2026-12-20')" class="date-btn px-3 py-1.5 rounded-lg text-xs font-medium text-slate-400 hover:text-white transition" data-date="2026-12-20">Wczoraj (20.12)</button>
-                        <button onclick="setDate('2026-12-21')" class="date-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 text-white transition" data-date="2026-12-21">Dzisiaj (21.12)</button>
-                        <button onclick="setDate('2026-12-22')" class="date-btn px-3 py-1.5 rounded-lg text-xs font-medium text-slate-400 hover:text-white transition" data-date="2026-12-22">Jutro (22.12)</button>
-                        <input type="date" id="date-input" value="2026-12-21" onchange="setDate(this.value)" class="bg-transparent text-xs text-slate-300 font-medium px-2 py-1 focus:outline-none cursor-pointer border-l border-slate-800 ml-1" title="Wybierz datę z kalendarza">
-                    </div>
-
-                    <!-- Flashscore Sync Button -->
-                    <button id="sync-btn" onclick="syncFlashscore()" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-white bg-gradient-to-r from-cyan-600 to-blue-600 hover:from-cyan-500 hover:to-blue-500 transition shadow-lg shadow-cyan-900/30 active:scale-[0.98]">
-                        <svg id="sync-icon" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0l3.181 3.183a8.25 8.25 0 0013.803-3.7M4.031 9.865a8.25 8.25 0 0113.803-3.7l3.181 3.182m0-4.991v4.99" />
-                        </svg>
-                        <span id="sync-text">Synchronizuj z Flashscore</span>
-                    </button>
-                </div>
-            </div>
-
-            <!-- Status Filter Row -->
-            <div class="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-slate-800/70">
-                <div class="flex flex-wrap items-center gap-1.5">
-                    <span class="text-xs text-slate-500 mr-1 font-medium">Status spotkania:</span>
-                    <button data-status="all" class="status-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 text-white transition">Wszystkie</button>
-                    <button data-status="upcoming" class="status-btn px-3 py-1.5 rounded-lg text-xs font-medium text-slate-400 hover:text-white transition">Nadchodzące</button>
-                    <button data-status="live" class="status-btn px-3 py-1.5 rounded-lg text-xs font-medium text-slate-400 hover:text-rose-400 transition flex items-center gap-1.5">
-                        <span class="w-1.5 h-1.5 rounded-full bg-rose-500 animate-pulse"></span> Na żywo
-                    </button>
-                    <button data-status="finished" class="status-btn px-3 py-1.5 rounded-lg text-xs font-medium text-slate-400 hover:text-emerald-400 transition">Zakończone</button>
-                </div>
-                <div class="text-xs text-slate-400 flex items-center gap-2">
-                    <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-300 border border-emerald-500/20 text-[11px]">
-                        <i data-lucide="trophy" class="w-3 h-3"></i> Zwycięzcy podświetleni
-                    </span>
-                </div>
-            </div>
-        </section>
-
-        <!-- Analytical KPI Summary -->
-        <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            <div class="glass-card rounded-2xl p-4 flex items-center justify-between">
-                <div>
-                    <p class="text-xs font-medium text-slate-400">Analizowane mecze (<span id="kpi-date-label">21.12</span>)</p>
-                    <p id="kpi-total-matches" class="text-2xl font-bold text-white mt-1">0</p>
-                </div>
-                <div class="w-11 h-11 rounded-xl bg-slate-800/80 flex items-center justify-center text-slate-300 border border-slate-700/60">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 7.5v11.25m-18 0A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75m-18 0v-7.5A2.25 2.25 0 015.25 9h13.5A2.25 2.25 0 0121 11.25v7.5"/></svg>
-                </div>
-            </div>
-            <div class="glass-card rounded-2xl p-4 flex items-center justify-between">
-                <div>
-                    <p class="text-xs font-medium text-slate-400">Najwyższa przewaga modelu</p>
-                    <p id="kpi-top-edge" class="text-2xl font-bold text-cyan-400 mt-1">--%</p>
-                </div>
-                <div class="w-11 h-11 rounded-xl bg-cyan-500/10 flex items-center justify-center text-cyan-400 border border-cyan-500/20">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 18L9 11.25l4.306 4.307a11.95 11.95 0 015.814-5.519l2.74-1.22m0 0l-5.94-2.28m5.94 2.28l-2.28 5.941"/></svg>
-                </div>
-            </div>
-            <div class="glass-card rounded-2xl p-4 flex items-center justify-between">
-                <div>
-                    <p class="text-xs font-medium text-slate-400">Wysoka pewność (&ge; 62%)</p>
-                    <p id="kpi-high-conf" class="text-2xl font-bold text-lime-400 mt-1">0</p>
-                </div>
-                <div class="w-11 h-11 rounded-xl bg-lime-500/10 flex items-center justify-center text-lime-400 border border-lime-500/20">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-                </div>
-            </div>
-            <div class="glass-card rounded-2xl p-4 flex items-center justify-between">
-                <div>
-                    <p class="text-xs font-medium text-slate-400">Status źródła danych</p>
-                    <div class="flex items-center gap-2 mt-1.5">
-                        <span class="relative flex h-2.5 w-2.5">
-                            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-400 opacity-75"></span>
-                            <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-amber-500"></span>
-                        </span>
-                        <span class="text-sm font-semibold text-amber-300">Feed Demo (Flashscore)</span>
-                    </div>
-                </div>
-                <button onclick="openModal('api-modal')" class="text-xs text-slate-400 hover:text-white underline">Szczegóły</button>
-            </div>
-        </section>
-
-        <!-- Matches Grid -->
-        <section>
-            <div class="flex items-center justify-between mb-4">
-                <h2 class="text-base sm:text-lg font-semibold text-white flex items-center gap-2">
-                    Harmonogram spotkań i predykcje statystyczne
-                </h2>
-                <span class="text-xs text-slate-400">Kliknij kartę, aby otworzyć kalkulator wag modelu</span>
-            </div>
-
-            <div id="matches-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <!-- Cards injected dynamically by JS -->
-            </div>
-
-            <!-- Empty State -->
-            <div id="empty-state" class="hidden glass-card rounded-2xl p-12 text-center">
-                <div class="w-14 h-14 mx-auto rounded-full bg-slate-800 flex items-center justify-center text-slate-400 mb-3">
-                    <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 7.5v11.25m-18 0A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75m-18 0v-7.5"/></svg>
-                </div>
-                <h3 class="text-base font-semibold text-white">Brak spotkań dla wybranych filtrów</h3>
-                <p class="text-sm text-slate-400 mt-1">Zmień datę, wyłącz filtr dyscypliny lub dodaj własny mecz do analizy.</p>
-                <button onclick="openModal('add-match-modal')" class="mt-4 px-4 py-2 rounded-lg text-xs font-semibold bg-white text-slate-950 hover:bg-slate-200 transition">Dodaj własny mecz</button>
-            </div>
-        </section>
-
-    </main>
-
-    <!-- Footer (Non-gambling educational disclaimer) -->
-    <footer class="border-t border-slate-800/80 bg-slate-950/90 mt-12">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col md:flex-row items-center justify-between gap-4 text-center md:text-left">
-            <div class="text-xs text-slate-400 max-w-3xl leading-relaxed">
-                <strong class="text-slate-200">Nota prawna i edukacyjna:</strong> Aplikacja <span class="text-white font-medium">ProAnaliza AI</span> ma charakter wyłącznie edukacyjny, badawczy i statystyczny. Serwis nie prezentuje kursów bukmacherskich, nie przyjmuje zakładów ani nie zachęca do udziału w grach hazardowych. Wyliczone wartości procentowe są wynikiem matematycznego modelu ważonego opartego na danych historycznych i nie gwarantują wyniku sportowego.
-            </div>
-            <div class="text-xs text-slate-500 whitespace-nowrap">
-                &copy; 2026 ProAnaliza AI &bull; Czysta Statystyka
-            </div>
+  <!-- NAGŁÓWEK -->
+  <header class="border-b border-slate-800/80 bg-slate-950/70 sticky top-0 z-30 backdrop-blur">
+    <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-cyan-500 to-lime-400 flex items-center justify-center text-slate-950 font-black text-lg shadow-lg">
+          PA
         </div>
-    </footer>
-
-    <!-- ========================================================== -->
-    <!-- MODAL 1: SZCZEGÓŁOWA ANALIZA I KALKULATOR WAG MODELU       -->
-    <!-- ========================================================== -->
-    <div id="analysis-modal" class="fixed inset-0 z-50 hidden overflow-y-auto bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6">
-        <div class="glass-card border border-slate-700/80 rounded-2xl w-full max-w-4xl max-h-[92vh] overflow-y-auto shadow-2xl">
-            <!-- Modal Header -->
-            <div class="sticky top-0 z-10 bg-slate-900/95 backdrop-blur-md border-b border-slate-800 px-5 py-4 flex items-center justify-between">
-                <div class="flex items-center gap-2.5">
-                    <span id="modal-sport-badge" class="px-2.5 py-1 rounded-md text-[11px] font-bold uppercase tracking-wider">NHL</span>
-                    <span id="modal-league" class="text-xs sm:text-sm text-slate-300 font-medium"></span>
-                    <span id="modal-time" class="text-xs text-slate-500">&bull;</span>
-                </div>
-                <button onclick="closeModal('analysis-modal')" class="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
-                </button>
-            </div>
-
-            <!-- Modal Body -->
-            <div class="p-5 sm:p-6 space-y-6">
-                <!-- Matchup Header & Dynamic Probability Bar -->
-                <div class="bg-slate-950/60 border border-slate-800/80 rounded-2xl p-5">
-                    <div class="grid grid-cols-3 items-center gap-2 mb-4">
-                        <div class="text-left">
-                            <p class="text-[11px] uppercase tracking-wider text-slate-400 mb-0.5" id="modal-label-a">Gospodarz / Zawodnik A</p>
-                            <h3 id="modal-team-a" class="text-base sm:text-xl font-bold text-white leading-tight"></h3>
-                            <div id="modal-prob-a" class="text-2xl sm:text-3xl font-extrabold mt-1"></div>
-                        </div>
-                        <div class="text-center">
-                            <span class="inline-flex items-center justify-center px-3 py-1 rounded-full text-[11px] font-semibold bg-slate-800 text-slate-300 border border-slate-700" id="modal-confidence"></span>
-                            <div class="text-xs text-slate-500 mt-1">VS</div>
-                        </div>
-                        <div class="text-right">
-                            <p class="text-[11px] uppercase tracking-wider text-slate-400 mb-0.5" id="modal-label-b">Gość / Zawodnik B</p>
-                            <h3 id="modal-team-b" class="text-base sm:text-xl font-bold text-white leading-tight"></h3>
-                            <div id="modal-prob-b" class="text-2xl sm:text-3xl font-extrabold mt-1"></div>
-                        </div>
-                    </div>
-
-                    <!-- Dynamic Progress Bar -->
-                    <div class="w-full h-3.5 rounded-full bg-slate-800 overflow-hidden flex">
-                        <div id="modal-bar-a" class="h-full transition-all duration-300" style="width: 50%"></div>
-                        <div id="modal-bar-b" class="h-full transition-all duration-300" style="width: 50%"></div>
-                    </div>
-                    <div class="flex flex-wrap items-center justify-center gap-2 mt-3">
-                        <p id="modal-summary-text" class="text-xs text-slate-400 text-center"></p>
-                        <span id="modal-verification-badge" class="hidden"></span>
-                    </div>
-                </div>
-
-                <!-- Two Columns: Live Weights Calculator & Comparative Chart -->
-                <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
-                    <!-- Interactive Weights Sliders -->
-                    <div class="bg-slate-900/70 border border-slate-800/80 rounded-2xl p-5 space-y-4">
-                        <div class="flex items-center justify-between">
-                            <h4 class="text-sm font-bold text-white flex items-center gap-2">
-                                <svg class="w-4 h-4 text-cyan-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.5 6h9.75M10.5 6a1.5 1.5 0 11-3 0m3 0a1.5 1.5 0 10-3 0M3.75 6H7.5m3 12h9.75m-9.75 0a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m-3.75 0H7.5m9-6h3.75m-3.75 0a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m-9.75 0h9.75"/></svg>
-                                Wagi modelu analitycznego
-                            </h4>
-                            <button onclick="resetWeights()" class="text-[11px] text-slate-400 hover:text-white underline">Resetuj domyślne</button>
-                        </div>
-                        <p class="text-xs text-slate-400">Dostosuj wpływ poszczególnych parametrów, aby przeliczyć szanse na żywo:</p>
-
-                        <div id="weights-container" class="space-y-4 pt-1">
-                            <!-- Sliders injected by JS -->
-                        </div>
-                    </div>
-
-                    <!-- Comparative Horizontal Bar Chart -->
-                    <div class="bg-slate-900/70 border border-slate-800/80 rounded-2xl p-5 flex flex-col justify-between">
-                        <div>
-                            <h4 class="text-sm font-bold text-white mb-4 flex items-center gap-2">
-                                <svg class="w-4 h-4 text-lime-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 013 19.875v-6.75zM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V8.625zM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V4.125z"/></svg>
-                                Porównanie wskaźników (Model A vs B)
-                            </h4>
-                            <div id="stats-comparison-container" class="space-y-3.5">
-                                <!-- Stats rows injected by JS -->
-                            </div>
-                        </div>
-
-                        <div id="extra-context-badges" class="mt-5 pt-4 border-t border-slate-800/80 flex flex-wrap gap-2">
-                            <!-- Context badges (e.g., Back-to-Back or Surface) -->
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Detailed Analytical Sections: H2H History, Injuries, Last 5 Form, Other Factors -->
-                <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
-                    <!-- Historia H2H -->
-                    <div class="bg-slate-900/70 border border-slate-800/80 rounded-2xl p-5">
-                        <h4 class="text-sm font-bold text-white mb-3 flex items-center gap-2">
-                            <i data-lucide="history" class="w-4 h-4 text-sky-400"></i>
-                            Historia H2H (ostatnie bezpośrednie mecze)
-                        </h4>
-                        <div id="modal-h2h-list" class="space-y-2 text-xs"></div>
-                    </div>
-
-                    <!-- Raport zdrowotny / Kontuzje -->
-                    <div class="bg-slate-900/70 border border-slate-800/80 rounded-2xl p-5">
-                        <h4 class="text-sm font-bold text-white mb-3 flex items-center gap-2">
-                            <i data-lucide="heart-pulse" class="w-4 h-4 text-rose-400"></i>
-                            Raport zdrowotny i absencje
-                        </h4>
-                        <div id="modal-injuries-list" class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs"></div>
-                    </div>
-
-                    <!-- Dyspozycja z ostatnich 5 meczów -->
-                    <div class="bg-slate-900/70 border border-slate-800/80 rounded-2xl p-5">
-                        <h4 class="text-sm font-bold text-white mb-3 flex items-center gap-2">
-                            <i data-lucide="trending-up" class="w-4 h-4 text-emerald-400"></i>
-                            Dyspozycja z ostatnich 5 spotkań
-                        </h4>
-                        <div id="modal-form-list" class="space-y-3 text-xs"></div>
-                    </div>
-
-                    <!-- Pozostałe współczynniki -->
-                    <div class="bg-slate-900/70 border border-slate-800/80 rounded-2xl p-5">
-                        <h4 class="text-sm font-bold text-white mb-3 flex items-center gap-2">
-                            <i data-lucide="activity" class="w-4 h-4 text-amber-400"></i>
-                            Warunki, regeneracja i współczynniki
-                        </h4>
-                        <div id="modal-conditions-list" class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs"></div>
-                    </div>
-                </div>
-            </div>
+        <div>
+          <h1 class="text-lg font-bold tracking-tight flex items-center gap-2">
+            ProAnaliza AI
+            <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-slate-800 text-cyan-300 border border-cyan-500/30">
+              V2.1 GitHub Ready
+            </span>
+          </h1>
+          <p class="text-xs text-slate-400">Model statystyczny NHL &amp; Tenis • Bez promowania hazardu</p>
         </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <button id="syncBtn" onclick="syncFromRepo(true)" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-medium border border-slate-700 flex items-center gap-1.5 transition">
+          <span id="syncIcon">↻</span> Odśwież dane
+        </button>
+        <button onclick="toggleAutoRefresh()" id="autoRefreshBtn" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-medium border border-slate-700 text-slate-300 transition">
+          Auto: WŁ (5 min)
+        </button>
+        <button onclick="openAddModal()" class="px-3 py-1.5 rounded-lg bg-cyan-500 hover:bg-cyan-400 text-slate-950 text-xs font-bold transition">
+          + Dodaj mecz
+        </button>
+        <button onclick="exportJson()" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs border border-slate-700" title="Eksportuj historię do JSON">
+          ↓ JSON
+        </button>
+        <label class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs border border-slate-700 cursor-pointer" title="Importuj JSON">
+          ↑ JSON
+          <input type="file" accept=".json" onchange="importJson(event)" class="hidden" />
+        </label>
+      </div>
     </div>
+  </header>
 
-    <!-- ========================================================== -->
-    <!-- MODAL 3: DODAJ WŁASNY MECZ DO ANALIZY                      -->
-    <!-- ========================================================== -->
-    <div id="add-match-modal" class="fixed inset-0 z-50 hidden overflow-y-auto bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
-        <div class="glass-card border border-slate-700/80 rounded-2xl w-full max-w-lg shadow-2xl overflow-hidden">
-            <div class="bg-slate-900/95 border-b border-slate-800 px-5 py-4 flex items-center justify-between">
-                <h3 class="text-base font-bold text-white">Dodaj własny mecz do analizy</h3>
-                <button onclick="closeModal('add-match-modal')" class="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
-                </button>
-            </div>
-            <form id="add-match-form" onsubmit="handleAddMatch(event)" class="p-5 space-y-4">
-                <div class="grid grid-cols-2 gap-3">
-                    <div>
-                        <label class="block text-xs font-medium text-slate-400 mb-1">Dyscyplina</label>
-                        <select id="new-sport" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-cyan-500">
-                            <option value="nhl">Hokej (NHL)</option>
-                            <option value="tennis">Tenis (ATP/WTA)</option>
-                        </select>
-                    </div>
-                    <div>
-                        <label class="block text-xs font-medium text-slate-400 mb-1">Godzina</label>
-                        <input type="time" id="new-time" value="20:00" required class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-cyan-500">
-                    </div>
-                </div>
-                <div>
-                    <label class="block text-xs font-medium text-slate-400 mb-1">Liga / Turniej</label>
-                    <input type="text" id="new-league" placeholder="np. NHL Regular Season lub ATP 500" required class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-cyan-500">
-                </div>
-                <div class="grid grid-cols-2 gap-3">
-                    <div>
-                        <label class="block text-xs font-medium text-slate-400 mb-1">Drużyna / Zawodnik A</label>
-                        <input type="text" id="new-team-a" placeholder="Nazwa A" required class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-cyan-500">
-                    </div>
-                    <div>
-                        <label class="block text-xs font-medium text-slate-400 mb-1">Drużyna / Zawodnik B</label>
-                        <input type="text" id="new-team-b" placeholder="Nazwa B" required class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-cyan-500">
-                    </div>
-                </div>
-                <div class="grid grid-cols-2 gap-3 pt-1">
-                    <div>
-                        <label class="block text-xs font-medium text-slate-400 mb-1">Seria A (5 meczów, np. Z,Z,P,Z,Z)</label>
-                        <input type="text" id="new-form-a" value="Z,Z,P,Z,Z" placeholder="Z,Z,P,Z,Z" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-none">
-                    </div>
-                    <div>
-                        <label class="block text-xs font-medium text-slate-400 mb-1">Seria B (5 meczów, np. P,Z,P,P,Z)</label>
-                        <input type="text" id="new-form-b" value="P,Z,P,P,Z" placeholder="P,Z,P,P,Z" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-none">
-                    </div>
-                </div>
-                <div class="grid grid-cols-2 gap-3 pt-1">
-                    <div>
-                        <label class="block text-xs font-medium text-slate-400 mb-1">Bilans H2H (Wygrane A - B)</label>
-                        <div class="flex items-center gap-2">
-                            <input type="number" id="new-h2h-a" min="0" value="3" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-none">
-                            <span class="text-slate-500">-</span>
-                            <input type="number" id="new-h2h-b" min="0" value="2" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-none">
-                        </div>
-                    </div>
-                    <div>
-                        <label class="block text-xs font-medium text-slate-400 mb-1">Kara za kontuzje (0=brak, 10=duże)</label>
-                        <div class="flex items-center gap-2">
-                            <input type="number" id="new-inj-a" min="0" max="10" value="1" title="Strona A" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-none">
-                            <span class="text-slate-500">/</span>
-                            <input type="number" id="new-inj-b" min="0" max="10" value="3" title="Strona B" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-none">
-                        </div>
-                    </div>
-                </div>
-                <div class="flex items-center justify-end gap-2 pt-3 border-t border-slate-800">
-                    <button type="button" onclick="closeModal('add-match-modal')" class="px-4 py-2 rounded-lg text-xs font-medium text-slate-300 hover:bg-slate-800 transition">Anuluj</button>
-                    <button type="submit" class="px-4 py-2 rounded-lg text-xs font-semibold bg-white text-slate-950 hover:bg-slate-200 transition">Oblicz i dodaj</button>
-                </div>
-            </form>
+  <!-- GŁÓWNA TREŚĆ -->
+  <main class="max-w-7xl w-full mx-auto px-4 py-6 flex-1 space-y-6">
+
+    <!-- PASEK STATUSU I STATYSTYK -->
+    <section class="grid grid-cols-1 md:grid-cols-4 gap-4">
+      <div class="glass-card rounded-2xl p-4">
+        <div class="text-xs text-slate-400">Źródło danych</div>
+        <div id="sourceStatus" class="text-sm font-semibold mt-1 text-emerald-400">Inicjalizacja...</div>
+        <div id="lastUpdated" class="text-[11px] text-slate-500 mt-1">Ostatnie odświeżenie: —</div>
+      </div>
+
+      <div class="glass-card rounded-2xl p-4">
+        <div class="text-xs text-slate-400">Mecze w wybranym dniu</div>
+        <div id="statDayCount" class="text-2xl font-bold mt-1">0</div>
+        <div id="statDayBreakdown" class="text-[11px] text-slate-400 mt-1">NHL: 0 • Tenis: 0</div>
+      </div>
+
+      <div class="glass-card rounded-2xl p-4">
+        <div class="text-xs text-slate-400">Skuteczność modelu (historia)</div>
+        <div id="statAccuracy" class="text-2xl font-bold mt-1 text-cyan-400">—</div>
+        <div id="statAccuracyDetail" class="text-[11px] text-slate-400 mt-1">Trafione: 0 / 0 zakończonych</div>
+      </div>
+
+      <div class="glass-card rounded-2xl p-4 flex flex-col justify-between">
+        <div class="text-xs text-slate-400">Nota metodologiczna</div>
+        <p class="text-[11px] text-slate-300 leading-relaxed mt-1">
+          Aplikacja ma charakter wyłącznie edukacyjno-analityczny. Wyliczenia opierają się na wagach statystycznych i nie gwarantują wyników sportowych.
+        </p>
+      </div>
+    </section>
+
+    <!-- FILTRY: DATA, DYSCYPLINA, STATUS -->
+    <section class="glass-card rounded-2xl p-4 flex flex-wrap items-center justify-between gap-4">
+      <!-- Wybór daty -->
+      <div class="flex items-center gap-2">
+        <button onclick="changeDay(-1)" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-sm">‹</button>
+        <input id="datePicker" type="date" onchange="onDateChange(this.value)" class="bg-slate-900 border border-slate-700 rounded-lg px-3 py-1.5 text-sm text-white focus:outline-none focus:border-cyan-400" />
+        <button onclick="changeDay(1)" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-sm">›</button>
+        <button onclick="goToToday()" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs text-cyan-300">Dzisiaj</button>
+        <button onclick="toggleShowAllDates()" id="allDatesBtn" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs text-slate-300">Wszystkie dni</button>
+      </div>
+
+      <!-- Filtry dyscypliny -->
+      <div class="flex items-center gap-1 bg-slate-900 p-1 rounded-xl border border-slate-800">
+        <button onclick="setSportFilter('ALL')" data-sport="ALL" class="sport-btn px-3 py-1 rounded-lg text-xs font-semibold bg-slate-700 text-white">Wszystkie</button>
+        <button onclick="setSportFilter('NHL')" data-sport="NHL" class="sport-btn px-3 py-1 rounded-lg text-xs font-semibold text-slate-400 hover:text-white">🏒 NHL</button>
+        <button onclick="setSportFilter('TENNIS')" data-sport="TENNIS" class="sport-btn px-3 py-1 rounded-lg text-xs font-semibold text-slate-400 hover:text-white">🎾 Tenis</button>
+      </div>
+
+      <!-- Filtry statusu -->
+      <div class="flex flex-wrap items-center gap-1 bg-slate-900 p-1 rounded-xl border border-slate-800">
+        <button onclick="setStatusFilter('ALL')" data-status="ALL" class="status-btn px-3 py-1 rounded-lg text-xs font-semibold bg-slate-700 text-white">Wszystkie</button>
+        <button onclick="setStatusFilter('UPCOMING')" data-status="UPCOMING" class="status-btn px-3 py-1 rounded-lg text-xs font-semibold text-slate-400 hover:text-white">Nadchodzące</button>
+        <button onclick="setStatusFilter('LIVE')" data-status="LIVE" class="status-btn px-3 py-1 rounded-lg text-xs font-semibold text-slate-400 hover:text-white">Na żywo</button>
+        <button onclick="setStatusFilter('FINISHED')" data-status="FINISHED" class="status-btn px-3 py-1 rounded-lg text-xs font-semibold text-slate-400 hover:text-white">Zakończone</button>
+      </div>
+    </section>
+
+    <!-- LISTA MECZÓW -->
+    <section id="matchesGrid" class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+      <!-- Renderowane dynamicznie -->
+    </section>
+  </main>
+
+  <!-- STOPKA -->
+  <footer class="border-t border-slate-800/80 py-4 text-center text-xs text-slate-500">
+    ProAnaliza AI • Kompatybilna z GitHub Pages &amp; GitHub Actions (<code class="text-slate-400">./data/matches.json</code>)
+  </footer>
+
+  <!-- MODAL SZCZEGÓŁÓW I WAG ALGORYTMU -->
+  <div id="detailModal" class="fixed inset-0 bg-black/75 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+    <div class="glass-card rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto p-6 space-y-5 border border-slate-700">
+      <div class="flex items-start justify-between gap-4">
+        <div>
+          <span id="modalBadge" class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-cyan-500/20 text-cyan-300">NHL</span>
+          <h2 id="modalTitle" class="text-xl font-bold mt-1">Gospodarz vs Gość</h2>
+          <p id="modalMeta" class="text-xs text-slate-400 mt-0.5">Data • Status</p>
         </div>
+        <button onclick="closeDetailModal()" class="text-slate-400 hover:text-white text-xl leading-none px-2">✕</button>
+      </div>
+
+      <!-- Pasek prawdopodobieństwa -->
+      <div class="bg-slate-900/90 rounded-xl p-4 border border-slate-800 space-y-2">
+        <div class="flex justify-between text-sm font-bold">
+          <span id="modalProbHomeLabel">Gospodarz: 50%</span>
+          <span id="modalProbAwayLabel">Gość: 50%</span>
+        </div>
+        <div class="w-full h-3 rounded-full bg-slate-800 overflow-hidden flex">
+          <div id="modalProbHomeBar" class="h-full bg-cyan-400 transition-all duration-300" style="width: 50%"></div>
+          <div id="modalProbAwayBar" class="h-full bg-slate-600 transition-all duration-300" style="width: 50%"></div>
+        </div>
+        <div id="modalVerdict" class="text-xs text-center text-slate-300 pt-1"></div>
+      </div>
+
+      <!-- Rozbicie 5 czynników -->
+      <div id="modalFactors" class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs"></div>
+
+      <!-- Suwaki wag algorytmu -->
+      <div class="bg-slate-900/70 rounded-xl p-4 border border-slate-800 space-y-3">
+        <div class="flex items-center justify-between">
+          <h3 class="text-xs font-bold uppercase tracking-wider text-slate-300">Wagi modelu (przeliczanie na żywo)</h3>
+          <button onclick="resetWeights()" class="text-[11px] text-cyan-400 hover:underline">Przywróć domyślne</button>
+        </div>
+        <div id="weightsSliders" class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs"></div>
+      </div>
     </div>
+  </div>
 
-    <!-- ========================================================== -->
-    <!-- JAVASCRIPT: DANE, SILNIK ANALITYCZNY, UI                   -->
-    <!-- ========================================================== -->
-    <script>
-        // --- 1. Domyślne wagi algorytmu (5 czynników) ---
-        const defaultWeights = {
-            nhl: {
-                h2h: 15,         // Historia bezpośrednich spotkań
-                injuries: 20,    // Raport kontuzji i absencji
-                form: 25,        // Dyspozycja (ostatnie 5 spotkań)
-                baseStats: 25,   // xG/60, PP%, PK%, SV%
-                conditions: 15   // Regeneracja, B2B, własny lód, podróż
-            },
-            tennis: {
-                h2h: 15,         // Historia bezpośrednich spotkań
-                injuries: 20,    // Mikrourazy i kondycja fizyczna
-                form: 25,        // Dyspozycja (ostatnie 5 spotkań)
-                baseStats: 25,   // 1. serwis, BP%, bilans na nawierzchni
-                conditions: 15   // Regeneracja, nawierzchnia, podróż
-            }
-        };
+  <!-- MODAL DODAWANIA MECZU -->
+  <div id="addModal" class="fixed inset-0 bg-black/75 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+    <div class="glass-card rounded-2xl max-w-lg w-full max-h-[90vh] overflow-y-auto p-6 space-y-4 border border-slate-700">
+      <div class="flex items-center justify-between">
+        <h2 class="text-lg font-bold">Dodaj własne spotkanie</h2>
+        <button onclick="closeAddModal()" class="text-slate-400 hover:text-white text-xl leading-none px-2">✕</button>
+      </div>
+      <form onsubmit="handleAddMatch(event)" class="space-y-3 text-xs">
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-slate-400 mb-1">Dyscyplina</label>
+            <select name="sport" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-2 text-white">
+              <option value="NHL">🏒 NHL (Hokej)</option>
+              <option value="TENNIS">🎾 Tenis (ATP/WTA)</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-slate-400 mb-1">Data spotkania</label>
+            <input name="date" type="date" required class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-2 text-white" />
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-slate-400 mb-1">Gospodarz / Zawodnik A</label>
+            <input name="home" type="text" required placeholder="np. Edmonton Oilers" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-2 text-white" />
+          </div>
+          <div>
+            <label class="block text-slate-400 mb-1">Gość / Zawodnik B</label>
+            <input name="away" type="text" required placeholder="np. Toronto Maple Leafs" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-2 text-white" />
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-slate-400 mb-1">Forma A (np. Z,Z,P,Z,Z)</label>
+            <input name="formHome" type="text" value="Z,Z,P,Z,Z" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-2 text-white" />
+          </div>
+          <div>
+            <label class="block text-slate-400 mb-1">Forma B (np. Z,P,Z,P,Z)</label>
+            <input name="formAway" type="text" value="Z,P,Z,P,Z" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-2 text-white" />
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-slate-400 mb-1">Bilans H2H (wygrane A-B)</label>
+            <input name="h2h" type="text" value="3-2" placeholder="np. 3-2" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-2 text-white" />
+          </div>
+          <div>
+            <label class="block text-slate-400 mb-1">Status</label>
+            <select name="status" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-2 text-white">
+              <option value="UPCOMING">Nadchodzący</option>
+              <option value="LIVE">Na żywo</option>
+              <option value="FINISHED">Zakończony</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label class="block text-slate-400 mb-1">Raport kontuzji (wpływ -15 do +15 dla A)</label>
+          <input name="injuryNote" type="text" placeholder="np. Gość bez kluczowego obrońcy" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-2 text-white" />
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-slate-400 mb-1">Korekta kontuzji dla A (pkt)</label>
+            <input name="injuryDelta" type="number" value="0" min="-20" max="20" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-2 text-white" />
+          </div>
+          <div>
+            <label class="block text-slate-400 mb-1">Wynik (jeśli zakończony)</label>
+            <input name="score" type="text" placeholder="np. 4:2 lub 2:1" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-2 text-white" />
+          </div>
+        </div>
+        <div class="pt-2 flex justify-end gap-2">
+          <button type="button" onclick="closeAddModal()" class="px-4 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300">Anuluj</button>
+          <button type="submit" class="px-4 py-2 rounded-lg bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold">Zapisz spotkanie</button>
+        </div>
+      </form>
+    </div>
+  </div>
 
-        let currentWeights = JSON.parse(JSON.stringify(defaultWeights));
-        let currentSportFilter = 'all';
-        let currentStatusFilter = 'all';
-        let currentDate = '2026-12-21';
-        let activeMatchId = null;
+  <script>
+    const STORAGE_KEY = "proanaliza_matches_v2";
+    const WEIGHTS_KEY = "proanaliza_weights_v2";
 
-        // Pomocnicza funkcja obliczająca trend na podstawie tablicy ['Z','P',...]
-        function getFormTrend(arr) {
-            if (!arr || arr.length < 2) return { label: 'Stabilna', cls: 'text-sky-300 bg-sky-500/10 border-sky-500/20' };
-            const recent = arr.slice(-2).filter(x => x === 'Z').length;
-            const earlier = arr.slice(0, arr.length - 2).filter(x => x === 'Z').length / Math.max(1, arr.length - 2);
-            const recentRate = recent / 2;
-            if (recentRate >= 0.9 && recentRate >= earlier) return { label: 'Rosnąca ↑', cls: 'text-emerald-300 bg-emerald-500/10 border-emerald-500/20' };
-            if (recentRate <= 0.1 && recentRate <= earlier) return { label: 'Spadkowa ↓', cls: 'text-rose-300 bg-rose-500/10 border-rose-500/20' };
-            return { label: 'Stabilna →', cls: 'text-sky-300 bg-sky-500/10 border-sky-500/20' };
+    const DEFAULT_WEIGHTS = {
+      h2h: 20,
+      injuries: 20,
+      form: 25,
+      stats: 20,
+      conditions: 15
+    };
+
+    // Bezpieczna normalizacja daty do lokalnego formatu YYYY-MM-DD (eliminuje błąd przesunięcia UTC)
+    function getLocalDateKey(dateInput = new Date()) {
+      if (typeof dateInput === "string") {
+        const trimmed = dateInput.trim();
+        if (/^\d{4}-\d{2}-\d{2}$/.test(trimmed)) return trimmed;
+        const parsed = new Date(trimmed);
+        if (isNaN(parsed.getTime())) return trimmed.slice(0, 10);
+        dateInput = parsed;
+      }
+      const year = dateInput.getFullYear();
+      const month = String(dateInput.getMonth() + 1).padStart(2, "0");
+      const day = String(dateInput.getDate()).padStart(2, "0");
+      return `${year}-${month}-${day}`;
+    }
+
+    function shiftDateKey(dateKey, daysDelta) {
+      const [y, m, d] = dateKey.split("-").map(Number);
+      const dt = new Date(y, m - 1, d);
+      dt.setDate(dt.getDate() + daysDelta);
+      return getLocalDateKey(dt);
+    }
+
+    function parseFormScore(formStr = "") {
+      const tokens = String(formStr)
+        .toUpperCase()
+        .split(/[,\s;]+/)
+        .filter(Boolean);
+      if (tokens.length === 0) return 50;
+      const wins = tokens.filter(t => t === "Z" || t === "W").length;
+      return Math.round((wins / tokens.length) * 100);
+    }
+
+    function parseH2HScore(h2hStr = "0-0") {
+      const m = String(h2hStr).match(/(\d+)\s*[-:]\s*(\d+)/);
+      if (!m) return 50;
+      const a = Number(m[1]);
+      const b = Number(m[2]);
+      if (a + b === 0) return 50;
+      return Math.round((a / (a + b)) * 100);
+    }
+
+    // Domyślne dane startowe (gdy repozytorium nie ma jeszcze ./data/matches.json)
+    const TODAY = getLocalDateKey(new Date());
+    const YESTERDAY = shiftDateKey(TODAY, -1);
+    const TOMORROW = shiftDateKey(TODAY, 1);
+
+    const FALLBACK_MATCHES = [
+      {
+        id: `nhl-${TODAY}-edm-tor`,
+        date: TODAY,
+        time: "01:30",
+        sport: "NHL",
+        status: "UPCOMING",
+        home: "Edmonton Oilers",
+        away: "Toronto Maple Leafs",
+        score: null,
+        winner: null,
+        factors: {
+          h2h: "4-2",
+          injuries: "TOR: brak kluczowego obrońcy (-6 pkt)",
+          injuryDelta: 6,
+          formHome: "Z,Z,Z,P,Z",
+          formAway: "Z,P,Z,P,Z",
+          statsHome: "xG/60: 3.45 | PP: 26.8% | SV%: .914",
+          statsAway: "xG/60: 3.12 | PP: 22.1% | SV%: .906",
+          statsEdge: 58,
+          conditionsEdge: 55,
+          conditionsNote: "Edmonton: 2 dni odpoczynku, własny lód"
         }
-
-        // --- 2. Rozszerzona baza spotkań (20–22.12.2026) ---
-        let matchesData = [
-            // === WCZORAJ (2026-12-20) — MECZE ZAKOŃCZONE ===
-            {
-                id: 'nhl-6', date: '2026-12-20', sport: 'nhl', league: 'NHL Regular Season', time: '02:30',
-                status: 'finished', scoreA: 4, scoreB: 2, winner: 'A',
-                teamA: 'Tampa Bay Lightning', teamB: 'Detroit Red Wings',
-                stats: {
-                    formA: 4, formB: 2,
-                    formArrA: ['Z','Z','P','Z','Z'], formArrB: ['P','Z','P','P','Z'],
-                    xgA: 3.32, xgB: 2.48,
-                    ppA: 27.1, pkA: 81.8, ppB: 20.5, pkB: 77.9,
-                    svA: 0.918, svB: 0.896,
-                    homeAwayA: '11-4-1', homeAwayB: '6-9-2',
-                    h2hA: 4, h2hB: 1,
-                    h2hHistory: [
-                        { date: '20.12.2026', result: '4:2', winner: 'Tampa Bay' },
-                        { date: '18.10.2026', result: '5:2', winner: 'Tampa Bay' },
-                        { date: '09.04.2026', result: '3:1', winner: 'Tampa Bay' },
-                        { date: '11.02.2026', result: '2:4', winner: 'Detroit' }
-                    ],
-                    injuriesA: [{ name: 'Brak kluczowych absencji', status: 'Pełna gotowość', impact: 0 }],
-                    injuriesB: [{ name: 'L. Raymond', status: 'Day-to-Day', impact: 2 }, { name: 'J. Petry', status: 'Out', impact: 2 }],
-                    injuryPenaltyA: 0, injuryPenaltyB: 4,
-                    restDaysA: 2, restDaysB: 1, b2bA: false, b2bB: false, travelA: 'Dom', travelB: 'Lot 2.5h'
-                }
-            },
-            {
-                id: 'ten-5', date: '2026-12-20', sport: 'tennis', league: 'ATP World Exhibition', time: '18:00',
-                status: 'finished', scoreA: '1', scoreB: '2', winner: 'B',
-                surface: 'Hard (Indoor)',
-                teamA: 'Stefanos Tsitsipas', teamB: 'Holger Rune',
-                stats: {
-                    formA: 3, formB: 4,
-                    formArrA: ['Z','P','Z','Z','P'], formArrB: ['Z','Z','P','Z','Z'],
-                    surfWinA: 64, surfWinB: 73,
-                    firstServeA: 69, firstServeB: 71,
-                    bpSaveA: 61, bpSaveB: 68,
-                    rankA: 11, rankB: 8,
-                    h2hA: 2, h2hB: 3,
-                    h2hHistory: [
-                        { date: '20.12.2026', result: '6:4, 4:6, 5:7', winner: 'Holger Rune' },
-                        { date: '02.08.2026', result: '6:3, 6:7, 3:6', winner: 'Holger Rune' },
-                        { date: '14.05.2026', result: '6:4, 7:5', winner: 'S. Tsitsipas' }
-                    ],
-                    injuriesA: [{ name: 'Lekki uraz barku', status: 'Day-to-Day', impact: 2 }],
-                    injuriesB: [{ name: 'Pełna dyspozycja', status: 'Pełna gotowość', impact: 0 }],
-                    injuryPenaltyA: 2, injuryPenaltyB: 0,
-                    restDaysA: 1, restDaysB: 2, travelA: 'Strefa 0h', travelB: 'Strefa 0h'
-                }
-            },
-
-            // === DZISIAJ (2026-12-21) — ZAKOŃCZONE, LIVE I NADCHODZĄCE ===
-            {
-                id: 'nhl-1', date: '2026-12-21', sport: 'nhl', league: 'NHL Regular Season', time: '01:00',
-                status: 'finished', scoreA: 5, scoreB: 3, winner: 'A',
-                teamA: 'Edmonton Oilers', teamB: 'Florida Panthers',
-                stats: {
-                    formA: 4, formB: 3,
-                    formArrA: ['Z','Z','P','Z','Z'], formArrB: ['Z','P','Z','Z','P'],
-                    xgA: 3.45, xgB: 2.91,
-                    ppA: 28.4, pkA: 81.2, ppB: 23.1, pkB: 82.0,
-                    svA: 0.916, svB: 0.904,
-                    homeAwayA: '12-4-1', homeAwayB: '9-7-2',
-                    h2hA: 3, h2hB: 2,
-                    h2hHistory: [
-                        { date: '21.12.2026', result: '5:3', winner: 'Edmonton' },
-                        { date: '15.10.2026', result: '4:3 OT', winner: 'Edmonton' },
-                        { date: '24.06.2026', result: '1:2', winner: 'Florida' },
-                        { date: '21.06.2026', result: '5:1', winner: 'Edmonton' }
-                    ],
-                    injuriesA: [{ name: 'E. Kane', status: 'Out', impact: 2 }],
-                    injuriesB: [{ name: 'A. Barkov', status: 'Day-to-Day', impact: 4 }],
-                    injuryPenaltyA: 2, injuryPenaltyB: 4,
-                    restDaysA: 2, restDaysB: 0, b2bA: false, b2bB: true, travelA: 'Dom', travelB: 'Lot 5h (B2B)'
-                }
-            },
-            {
-                id: 'nhl-2', date: '2026-12-21', sport: 'nhl', league: 'NHL Regular Season', time: '01:30',
-                status: 'finished', scoreA: 2, scoreB: 4, winner: 'B',
-                teamA: 'Boston Bruins', teamB: 'Toronto Maple Leafs',
-                stats: {
-                    formA: 3, formB: 4,
-                    formArrA: ['Z','P','Z','Z','P'], formArrB: ['Z','Z','Z','P','Z'],
-                    xgA: 2.68, xgB: 3.12,
-                    ppA: 21.8, pkA: 84.5, ppB: 26.2, pkB: 79.4,
-                    svA: 0.922, svB: 0.908,
-                    homeAwayA: '12-4-2', homeAwayB: '9-6-2',
-                    h2hA: 4, h2hB: 2,
-                    h2hHistory: [
-                        { date: '21.12.2026', result: '2:4', winner: 'Toronto' },
-                        { date: '26.10.2026', result: '4:3 OT', winner: 'Boston' },
-                        { date: '04.05.2026', result: '2:1 OT', winner: 'Boston' }
-                    ],
-                    injuriesA: [{ name: 'H. Lindholm', status: 'Out', impact: 3 }],
-                    injuriesB: [{ name: 'Pełny skład', status: 'Pełna gotowość', impact: 0 }],
-                    injuryPenaltyA: 3, injuryPenaltyB: 0,
-                    restDaysA: 2, restDaysB: 2, b2bA: false, b2bB: false, travelA: 'Dom', travelB: 'Lot 1.5h'
-                }
-            },
-            {
-                id: 'nhl-3', date: '2026-12-21', sport: 'nhl', league: 'NHL Regular Season', time: '19:30',
-                status: 'live', scoreA: 2, scoreB: 1, winner: null,
-                teamA: 'Colorado Avalanche', teamB: 'Dallas Stars',
-                stats: {
-                    formA: 4, formB: 4,
-                    formArrA: ['Z','Z','Z','P','Z'], formArrB: ['Z','P','Z','Z','Z'],
-                    xgA: 3.18, xgB: 2.95,
-                    ppA: 25.9, pkA: 80.5, ppB: 24.4, pkB: 83.1,
-                    svA: 0.906, svB: 0.921,
-                    homeAwayA: '10-4-1', homeAwayB: '10-5-1',
-                    h2hA: 2, h2hB: 3,
-                    h2hHistory: [
-                        { date: '10.11.2026', result: '3:5', winner: 'Dallas' },
-                        { date: '17.05.2026', result: '1:2 OT', winner: 'Dallas' },
-                        { date: '15.05.2026', result: '5:3', winner: 'Colorado' }
-                    ],
-                    injuriesA: [{ name: 'G. Landeskog', status: 'Out', impact: 2 }],
-                    injuriesB: [{ name: 'M. Heiskanen', status: 'Day-to-Day', impact: 3 }],
-                    injuryPenaltyA: 2, injuryPenaltyB: 3,
-                    restDaysA: 0, restDaysB: 2, b2bA: true, b2bB: false, travelA: 'Dom (B2B)', travelB: 'Lot 2h'
-                }
-            },
-            {
-                id: 'ten-1', date: '2026-12-21', sport: 'tennis', league: 'WTA World Tennis Exhibition', time: '16:30',
-                status: 'upcoming', scoreA: null, scoreB: null, winner: null,
-                surface: 'Hard (Indoor)',
-                teamA: 'Iga Świątek', teamB: 'Aryna Sabalenka',
-                stats: {
-                    formA: 5, formB: 4,
-                    formArrA: ['Z','Z','Z','Z','Z'], formArrB: ['Z','Z','P','Z','Z'],
-                    surfWinA: 84, surfWinB: 79,
-                    firstServeA: 72, firstServeB: 66,
-                    bpSaveA: 68, bpSaveB: 63,
-                    rankA: 1, rankB: 2,
-                    h2hA: 8, h2hB: 4,
-                    h2hHistory: [
-                        { date: '17.08.2026', result: '3:6, 3:6', winner: 'A. Sabalenka' },
-                        { date: '18.05.2026', result: '6:2, 6:3', winner: 'Iga Świątek' },
-                        { date: '04.05.2026', result: '7:5, 4:6, 7:6', winner: 'Iga Świątek' }
-                    ],
-                    injuriesA: [{ name: 'Pełna gotowość fizyczna', status: 'Pełna gotowość', impact: 0 }],
-                    injuriesB: [{ name: 'Drobny uraz nadgarstka', status: 'Day-to-Day', impact: 1 }],
-                    injuryPenaltyA: 0, injuryPenaltyB: 1,
-                    restDaysA: 3, restDaysB: 2, travelA: 'Na miejscu', travelB: 'Na miejscu'
-                }
-            },
-            {
-                id: 'ten-2', date: '2026-12-21', sport: 'tennis', league: 'ATP Finals Showcase', time: '18:30',
-                status: 'upcoming', scoreA: null, scoreB: null, winner: null,
-                surface: 'Hard (Indoor)',
-                teamA: 'Jannik Sinner', teamB: 'Carlos Alcaraz',
-                stats: {
-                    formA: 5, formB: 4,
-                    formArrA: ['Z','Z','Z','Z','Z'], formArrB: ['Z','P','Z','Z','Z'],
-                    surfWinA: 91, surfWinB: 81,
-                    firstServeA: 74, firstServeB: 69,
-                    bpSaveA: 71, bpSaveB: 66,
-                    rankA: 1, rankB: 2,
-                    h2hA: 4, h2hB: 6,
-                    h2hHistory: [
-                        { date: '02.10.2026', result: '7:6, 4:6, 6:7', winner: 'C. Alcaraz' },
-                        { date: '07.06.2026', result: '6:2, 3:6, 6:3, 4:6, 3:6', winner: 'C. Alcaraz' },
-                        { date: '16.03.2026', result: '6:1, 3:6, 2:6', winner: 'C. Alcaraz' }
-                    ],
-                    injuriesA: [{ name: 'Pełna gotowość', status: 'Pełna gotowość', impact: 0 }],
-                    injuriesB: [{ name: 'Pełna gotowość', status: 'Pełna gotowość', impact: 0 }],
-                    injuryPenaltyA: 0, injuryPenaltyB: 0,
-                    restDaysA: 2, restDaysB: 2, travelA: 'Na miejscu', travelB: 'Lot 2h'
-                }
-            },
-            {
-                id: 'ten-3', date: '2026-12-21', sport: 'tennis', league: 'ATP Tour Exhibition', time: '20:30',
-                status: 'upcoming', scoreA: null, scoreB: null, winner: null,
-                surface: 'Hard',
-                teamA: 'Hubert Hurkacz', teamB: 'Daniil Medvedev',
-                stats: {
-                    formA: 3, formB: 4,
-                    formArrA: ['P','Z','P','Z','Z'], formArrB: ['Z','Z','P','Z','Z'],
-                    surfWinA: 68, surfWinB: 78,
-                    firstServeA: 79, firstServeB: 68,
-                    bpSaveA: 70, bpSaveB: 67,
-                    rankA: 9, rankB: 5,
-                    h2hA: 3, h2hB: 3,
-                    h2hHistory: [
-                        { date: '24.01.2026', result: '6:7, 6:2, 3:6, 7:5, 4:6', winner: 'D. Medvedev' },
-                        { date: '26.06.2024', result: '6:4, 6:2', winner: 'H. Hurkacz' },
-                        { date: '03.04.2024', result: '7:6, 6:3', winner: 'H. Hurkacz' }
-                    ],
-                    injuriesA: [{ name: 'Rehabilitacja kolana', status: 'Day-to-Day', impact: 2 }],
-                    injuriesB: [{ name: 'Pełna gotowość', status: 'Pełna gotowość', impact: 0 }],
-                    injuryPenaltyA: 2, injuryPenaltyB: 0,
-                    restDaysA: 2, restDaysB: 1, travelA: 'Lot 3h', travelB: 'Na miejscu'
-                }
-            },
-
-            // === JUTRO (2026-12-22) — NADCHODZĄCE ===
-            {
-                id: 'nhl-5', date: '2026-12-22', sport: 'nhl', league: 'NHL Regular Season', time: '01:00',
-                status: 'upcoming', scoreA: null, scoreB: null, winner: null,
-                teamA: 'Vegas Golden Knights', teamB: 'Winnipeg Jets',
-                stats: {
-                    formA: 3, formB: 4,
-                    formArrA: ['P','Z','Z','P','Z'], formArrB: ['Z','Z','Z','P','Z'],
-                    xgA: 2.94, xgB: 3.15,
-                    ppA: 23.5, pkA: 80.1, ppB: 25.0, pkB: 84.0,
-                    svA: 0.908, svB: 0.927,
-                    homeAwayA: '11-4-1', homeAwayB: '10-3-1',
-                    h2hA: 3, h2hB: 1,
-                    h2hHistory: [
-                        { date: '02.11.2026', result: '4:1', winner: 'Vegas' },
-                        { date: '18.03.2026', result: '2:1', winner: 'Vegas' },
-                        { date: '04.01.2026', result: '3:4', winner: 'Winnipeg' }
-                    ],
-                    injuriesA: [{ name: 'M. Stone', status: 'Day-to-Day', impact: 2 }],
-                    injuriesB: [{ name: 'Pełny skład', status: 'Pełna gotowość', impact: 0 }],
-                    injuryPenaltyA: 2, injuryPenaltyB: 0,
-                    restDaysA: 2, restDaysB: 0, b2bA: false, b2bB: true, travelA: 'Dom', travelB: 'Lot 3h (B2B)'
-                }
-            },
-            {
-                id: 'ten-4', date: '2026-12-22', sport: 'tennis', league: 'ATP Tour Showcase', time: '17:00',
-                status: 'upcoming', scoreA: null, scoreB: null, winner: null,
-                surface: 'Clay',
-                teamA: 'Alexander Zverev', teamB: 'Casper Ruud',
-                stats: {
-                    formA: 4, formB: 3,
-                    formArrA: ['Z','Z','P','Z','Z'], formArrB: ['P','Z','Z','P','Z'],
-                    surfWinA: 79, surfWinB: 75,
-                    firstServeA: 73, firstServeB: 67,
-                    bpSaveA: 66, bpSaveB: 62,
-                    rankA: 3, rankB: 6,
-                    h2hA: 4, h2hB: 2,
-                    h2hHistory: [
-                        { date: '07.06.2026', result: '2:6, 6:2, 6:4, 6:2', winner: 'A. Zverev' },
-                        { date: '09.06.2025', result: '3:6, 4:6, 0:6', winner: 'C. Ruud' }
-                    ],
-                    injuriesA: [{ name: 'Pełna gotowość', status: 'Pełna gotowość', impact: 0 }],
-                    injuriesB: [{ name: 'Pełna gotowość', status: 'Pełna gotowość', impact: 0 }],
-                    injuryPenaltyA: 0, injuryPenaltyB: 0,
-                    restDaysA: 2, restDaysB: 2, travelA: 'Na miejscu', travelB: 'Na miejscu'
-                }
-            }
-        ];
-
-        // --- 3. Rozszerzony silnik 5-czynnikowy ---
-        function calculateProbability(match, customW = null) {
-            const w = customW || currentWeights[match.sport];
-            const s = match.stats;
-
-            // 1. Historia H2H
-            const h2hRatio = (s.h2hA + 1) / (s.h2hA + s.h2hB + 2);
-
-            // 2. Kontuzje i absencje (mniejsza kara = wyższy udział)
-            const penA = s.injuryPenaltyA || 0;
-            const penB = s.injuryPenaltyB || 0;
-            const injuryRatio = Math.max(0.2, Math.min(0.8, 0.5 + (penB - penA) * 0.055));
-
-            // 3. Ostatnia dyspozycja (5 meczów + waga dla ostatnich 2 meczów)
-            const formRatio = (s.formA + 0.5) / (s.formA + s.formB + 1);
-
-            // 4. Statystyki bazowe i specjalne
-            let baseRatio = 0.5;
-            let conditionsRatio = 0.5;
-
-            if (match.sport === 'nhl') {
-                const stValA = (s.ppA + s.pkA) / 2;
-                const stValB = (s.ppB + s.pkB) / 2;
-                const stPart = stValA / (stValA + stValB);
-                const xgPart = s.xgA / (s.xgA + s.xgB);
-                const goaliePart = Math.max(0.25, Math.min(0.75, 0.5 + (s.svA - s.svB) * 15));
-                baseRatio = (stPart + xgPart + goaliePart) / 3;
-
-                let restDiff = (s.restDaysA - s.restDaysB) * 0.05;
-                if (s.b2bA && !s.b2bB) restDiff -= 0.1;
-                if (!s.b2bA && s.b2bB) restDiff += 0.1;
-                conditionsRatio = Math.max(0.25, Math.min(0.75, 0.5 + restDiff + 0.03)); // +0.03 własny lód
-            } else {
-                const surfPart = s.surfWinA / (s.surfWinA + s.surfWinB);
-                const servePart = (s.firstServeA + s.bpSaveA) / ((s.firstServeA + s.bpSaveA) + (s.firstServeB + s.bpSaveB));
-                const rankPart = Math.max(0.25, Math.min(0.75, 0.5 + (s.rankB - s.rankA) * 0.025));
-                baseRatio = (surfPart + servePart + rankPart) / 3;
-
-                const restDiff = (s.restDaysA - s.restDaysB) * 0.04;
-                conditionsRatio = Math.max(0.25, Math.min(0.75, 0.5 + restDiff));
-            }
-
-            const totalW = (w.h2h + w.injuries + w.form + w.baseStats + w.conditions) || 1;
-            const weightedA = (
-                h2hRatio * w.h2h +
-                injuryRatio * w.injuries +
-                formRatio * w.form +
-                baseRatio * w.baseStats +
-                conditionsRatio * w.conditions
-            ) / totalW;
-
-            let scoreA = Math.max(15, Math.min(85, Math.round(weightedA * 100)));
-            let scoreB = 100 - scoreA;
-
-            const maxProb = Math.max(scoreA, scoreB);
-            let confidence = 'Wyrównane starcie';
-            let confClass = 'text-amber-300 bg-amber-500/10 border-amber-500/20';
-            if (maxProb >= 62) {
-                confidence = 'Wysoka pewność';
-                confClass = 'text-emerald-300 bg-emerald-500/10 border-emerald-500/20';
-            } else if (maxProb >= 55) {
-                confidence = 'Umiarkowana przewaga';
-                confClass = 'text-sky-300 bg-sky-500/10 border-sky-500/20';
-            }
-
-            const predictedWinner = scoreA >= scoreB ? 'A' : 'B';
-            return { probA: scoreA, probB: scoreB, maxProb, confidence, confClass, predictedWinner };
+      },
+      {
+        id: `atp-${TODAY}-sin-alc`,
+        date: TODAY,
+        time: "16:00",
+        sport: "TENNIS",
+        status: "LIVE",
+        home: "Jannik Sinner",
+        away: "Carlos Alcaraz",
+        score: "1:1 (6:4, 4:6)",
+        winner: null,
+        factors: {
+          h2h: "4-6",
+          injuries: "Brak zgłoszonych urazów",
+          injuryDelta: 0,
+          formHome: "Z,Z,Z,Z,P",
+          formAway: "Z,P,Z,Z,Z",
+          statsHome: "1. serwis: 68% | Wygrane po 1. s.: 79% | BP: 64%",
+          statsAway: "1. serwis: 65% | Wygrane po 1. s.: 75% | BP: 61%",
+          statsEdge: 54,
+          conditionsEdge: 56,
+          conditionsNote: "Nawierzchnia twarda (hala) — lekka przewaga Sinnera"
         }
-
-        // --- 4. Renderowanie listy meczów ---
-        function renderMatches() {
-            const grid = document.getElementById('matches-grid');
-            const emptyState = document.getElementById('empty-state');
-            
-            const dateMatches = matchesData.filter(m => m.date === currentDate);
-            const nhlCount = dateMatches.filter(m => m.sport === 'nhl').length;
-            const tennisCount = dateMatches.filter(m => m.sport === 'tennis').length;
-
-            document.getElementById('count-all').textContent = dateMatches.length;
-            document.getElementById('count-nhl').textContent = nhlCount;
-            document.getElementById('count-tennis').textContent = tennisCount;
-
-            let filtered = currentSportFilter === 'all' 
-                ? dateMatches 
-                : dateMatches.filter(m => m.sport === currentSportFilter);
-
-            if (currentStatusFilter !== 'all') {
-                filtered = filtered.filter(m => m.status === currentStatusFilter);
-            }
-
-            document.getElementById('kpi-total-matches').textContent = filtered.length;
-            document.getElementById('kpi-date-label').textContent = currentDate.slice(8, 10) + '.' + currentDate.slice(5, 7);
-
-            let topEdge = 0;
-            let highConfCount = 0;
-
-            grid.innerHTML = '';
-
-            if (filtered.length === 0) {
-                emptyState.classList.remove('hidden');
-                document.getElementById('kpi-top-edge').textContent = '--%';
-                document.getElementById('kpi-high-conf').textContent = '0';
-                return;
-            }
-            emptyState.classList.add('hidden');
-
-            filtered.forEach(match => {
-                const res = calculateProbability(match);
-                if (res.maxProb > topEdge) topEdge = res.maxProb;
-                if (res.maxProb >= 62) highConfCount++;
-
-                const isNHL = match.sport === 'nhl';
-                const isFinished = match.status === 'finished';
-                const isLive = match.status === 'live';
-
-                const accentBarA = isNHL ? 'bg-cyan-400' : 'bg-lime-400';
-                const accentBarB = isNHL ? 'bg-blue-700/80' : 'bg-emerald-800/80';
-                const badgeStyle = isNHL 
-                    ? 'bg-cyan-500/15 text-cyan-300 border-cyan-500/30' 
-                    : 'bg-lime-500/15 text-lime-300 border-lime-500/30';
-
-                // Status badge
-                let statusBadge = `<span class="text-xs font-mono text-slate-300 bg-slate-800/80 px-2 py-0.5 rounded-md">${match.time}</span>`;
-                if (isLive) {
-                    statusBadge = `<span class="inline-flex items-center gap-1.5 text-[11px] font-bold text-rose-300 bg-rose-500/15 border border-rose-500/30 px-2 py-0.5 rounded-md"><span class="w-1.5 h-1.5 rounded-full bg-rose-500 animate-pulse"></span>NA ŻYWO</span>`;
-                } else if (isFinished) {
-                    statusBadge = `<span class="inline-flex items-center gap-1 text-[11px] font-semibold text-slate-300 bg-slate-800 border border-slate-700 px-2 py-0.5 rounded-md">ZAKOŃCZONY</span>`;
-                }
-
-                // Weryfikacja predykcji dla zakończonych
-                let verifyBadge = '';
-                if (isFinished && match.winner) {
-                    const hit = res.predictedWinner === match.winner;
-                    verifyBadge = hit
-                        ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30"><i data-lucide="check-circle-2" class="w-3 h-3"></i> TRAFIONA</span>`
-                        : `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-500/15 text-amber-300 border border-amber-500/30"><i data-lucide="alert-triangle" class="w-3 h-3"></i> NIESPODZIANKA</span>`;
-                }
-
-                // Klasy podświetlenia zwycięzcy
-                const winBoxClass = isNHL
-                    ? 'bg-emerald-500/15 border border-cyan-400/50 shadow-sm shadow-cyan-500/10'
-                    : 'bg-emerald-500/15 border border-lime-400/50 shadow-sm shadow-lime-500/10';
-                const rowAClass = isFinished
-                    ? (match.winner === 'A' ? `${winBoxClass} rounded-xl px-3 py-2` : 'opacity-65 px-3 py-2 rounded-xl border border-transparent')
-                    : 'px-1 py-1';
-                const rowBClass = isFinished
-                    ? (match.winner === 'B' ? `${winBoxClass} rounded-xl px-3 py-2` : 'opacity-65 px-3 py-2 rounded-xl border border-transparent')
-                    : 'px-1 py-1';
-
-                const favA = res.probA >= res.probB;
-                const card = document.createElement('div');
-                card.className = 'glass-card rounded-2xl p-5 cursor-pointer transition-all duration-200 flex flex-col justify-between gap-4';
-                card.onclick = () => openAnalysisModal(match.id);
-
-                card.innerHTML = `
-                    <div class="flex items-center justify-between gap-2">
-                        <div class="flex items-center gap-2 min-w-0">
-                            <span class="px-2 py-0.5 rounded-md text-[10px] font-bold uppercase border ${badgeStyle}">
-                                ${isNHL ? 'NHL' : 'Tenis'}
-                            </span>
-                            <span class="text-xs text-slate-400 truncate">${match.league}${match.surface ? ' &bull; ' + match.surface : ''}</span>
-                        </div>
-                        ${statusBadge}
-                    </div>
-
-                    <div class="space-y-2.5">
-                        <div class="flex items-center justify-between gap-2 ${rowAClass}">
-                            <div class="flex items-center gap-2 min-w-0">
-                                ${isFinished && match.winner === 'A' ? `<i data-lucide="trophy" class="w-4 h-4 text-emerald-400 shrink-0"></i>` : ''}
-                                <div class="min-w-0">
-                                    <div class="text-sm sm:text-base font-bold text-white truncate">${match.teamA}</div>
-                                    <div class="text-[11px] ${favA ? (isNHL ? 'text-cyan-400' : 'text-lime-400') : 'text-slate-400'} font-semibold">
-                                        Model: ${res.probA}%
-                                        ${isFinished && match.winner === 'A' ? `<span class="ml-1.5 px-1.5 py-0.2 bg-emerald-500/20 text-emerald-300 rounded text-[9px] font-bold uppercase">Zwycięzca</span>` : ''}
-                                    </div>
-                                </div>
-                            </div>
-                            ${match.scoreA !== null ? `<span class="text-lg font-extrabold font-mono ${match.winner === 'A' ? 'text-emerald-300' : 'text-slate-300'}">${match.scoreA}</span>` : ''}
-                        </div>
-
-                        <div class="flex items-center justify-between gap-2 ${rowBClass}">
-                            <div class="flex items-center gap-2 min-w-0">
-                                ${isFinished && match.winner === 'B' ? `<i data-lucide="trophy" class="w-4 h-4 text-emerald-400 shrink-0"></i>` : ''}
-                                <div class="min-w-0">
-                                    <div class="text-sm sm:text-base font-bold text-white truncate">${match.teamB}</div>
-                                    <div class="text-[11px] ${!favA ? (isNHL ? 'text-cyan-400' : 'text-lime-400') : 'text-slate-400'} font-semibold">
-                                        Model: ${res.probB}%
-                                        ${isFinished && match.winner === 'B' ? `<span class="ml-1.5 px-1.5 py-0.2 bg-emerald-500/20 text-emerald-300 rounded text-[9px] font-bold uppercase">Zwycięzca</span>` : ''}
-                                    </div>
-                                </div>
-                            </div>
-                            ${match.scoreB !== null ? `<span class="text-lg font-extrabold font-mono ${match.winner === 'B' ? 'text-emerald-300' : 'text-slate-300'}">${match.scoreB}</span>` : ''}
-                        </div>
-
-                        <!-- Probability Bar -->
-                        <div class="w-full h-2 rounded-full bg-slate-800 overflow-hidden flex mt-1">
-                            <div class="${favA ? accentBarA : accentBarB} h-full transition-all duration-300" style="width: ${res.probA}%"></div>
-                            <div class="${!favA ? accentBarA : accentBarB} h-full transition-all duration-300" style="width: ${res.probB}%"></div>
-                        </div>
-                    </div>
-
-                    <div class="flex items-center justify-between pt-2 border-t border-slate-800/70 gap-2">
-                        <div class="flex items-center gap-1.5 flex-wrap">
-                            <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold border ${res.confClass}">
-                                ${res.confidence}
-                            </span>
-                            ${verifyBadge}
-                        </div>
-                        <span class="text-xs text-slate-400 hover:text-white flex items-center gap-1 font-medium shrink-0">
-                            Szczegóły
-                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5"/></svg>
-                        </span>
-                    </div>
-                `;
-                grid.appendChild(card);
-            });
-
-            document.getElementById('kpi-top-edge').textContent = topEdge + '%';
-            document.getElementById('kpi-high-conf').textContent = highConfCount;
-            if (window.lucide) lucide.createIcons();
+      },
+      {
+        id: `nhl-${YESTERDAY}-bos-nyr`,
+        date: YESTERDAY,
+        time: "23:00",
+        sport: "NHL",
+        status: "FINISHED",
+        home: "Boston Bruins",
+        away: "New York Rangers",
+        score: "3:2",
+        winner: "home",
+        factors: {
+          h2h: "3-2",
+          injuries: "NYR: drobny uraz napastnika 2. linii",
+          injuryDelta: 3,
+          formHome: "Z,Z,P,Z,Z",
+          formAway: "P,Z,Z,P,Z",
+          statsHome: "xG/60: 3.18 | PK: 83.4%",
+          statsAway: "xG/60: 2.95 | PK: 79.1%",
+          statsEdge: 56,
+          conditionsEdge: 54,
+          conditionsNote: "Rangers grali dzień po dniu (back-to-back)"
         }
-
-        // --- 5. Modal szczegółowej analizy i suwaki wag ---
-        function openAnalysisModal(matchId) {
-            activeMatchId = matchId;
-            const match = matchesData.find(m => m.id === matchId);
-            if (!match) return;
-
-            const isNHL = match.sport === 'nhl';
-            const badge = document.getElementById('modal-sport-badge');
-            badge.textContent = isNHL ? 'NHL HOKEJ' : 'TENIS ATP/WTA';
-            badge.className = isNHL 
-                ? 'px-2.5 py-1 rounded-md text-[11px] font-bold uppercase tracking-wider bg-cyan-500/20 text-cyan-300 border border-cyan-500/30'
-                : 'px-2.5 py-1 rounded-md text-[11px] font-bold uppercase tracking-wider bg-lime-500/20 text-lime-300 border border-lime-500/30';
-
-            document.getElementById('modal-league').textContent = match.league + (match.surface ? ` (${match.surface})` : '');
-            document.getElementById('modal-time').textContent = `• ${match.date} | ${match.time}`;
-            document.getElementById('modal-team-a').textContent = match.teamA + (match.scoreA !== null ? ` (${match.scoreA})` : '');
-            document.getElementById('modal-team-b').textContent = match.teamB + (match.scoreB !== null ? ` (${match.scoreB})` : '');
-            document.getElementById('modal-label-a').textContent = (isNHL ? 'Gospodarz' : 'Zawodnik A') + (match.winner === 'A' ? ' • ZWYCIĘZCA' : '');
-            document.getElementById('modal-label-b').textContent = (isNHL ? 'Gość' : 'Zawodnik B') + (match.winner === 'B' ? ' • ZWYCIĘZCA' : '');
-
-            renderWeightSliders(match.sport);
-            updateAnalysisModalNumbers();
-            openModal('analysis-modal');
-            if (window.lucide) lucide.createIcons();
+      },
+      {
+        id: `wta-${TOMORROW}-swi-sab`,
+        date: TOMORROW,
+        time: "14:00",
+        sport: "TENNIS",
+        status: "UPCOMING",
+        home: "Iga Świątek",
+        away: "Aryna Sabalenka",
+        score: null,
+        winner: null,
+        factors: {
+          h2h: "8-4",
+          injuries: "Brak zgłoszonych urazów",
+          injuryDelta: 0,
+          formHome: "Z,Z,Z,P,Z",
+          formAway: "Z,Z,P,Z,Z",
+          statsHome: "Return wygrane gemy: 44% | BP: 66%",
+          statsAway: "Asy/mecz: 7.4 | Wygrane po 1. s.: 77%",
+          statsEdge: 55,
+          conditionsEdge: 52,
+          conditionsNote: "Obie zawodniczki po pełnym dniu regeneracji"
         }
+      }
+    ];
 
-        function renderWeightSliders(sport) {
-            const container = document.getElementById('weights-container');
-            const w = currentWeights[sport];
-            const sliderClass = sport === 'nhl' ? 'nhl-slider' : 'tennis-slider';
-            
-            const labels = [
-                { key: 'h2h', label: 'Historia H2H (bezpośrednie spotkania)' },
-                { key: 'injuries', label: 'Raport kontuzji i absencji' },
-                { key: 'form', label: 'Dyspozycja (ostatnie 5 spotkań)' },
-                { key: 'baseStats', label: sport === 'nhl' ? 'Statystyki bazowe (xG, PP%, PK%, SV%)' : 'Statystyki bazowe (Serwis, BP%, Nawierzchnia)' },
-                { key: 'conditions', label: 'Warunki i regeneracja (B2B, podróż, odpoczynek)' }
-            ];
+    // Stan aplikacji
+    let matches = [];
+    let selectedDate = TODAY;
+    let showAllDates = false;
+    let sportFilter = "ALL";
+    let statusFilter = "ALL";
+    let weights = loadWeights();
+    let activeMatchId = null;
+    let autoRefreshTimer = null;
+    let autoRefreshEnabled = true;
 
-            container.innerHTML = labels.map(item => `
-                <div>
-                    <div class="flex justify-between text-xs mb-1.5">
-                        <span class="text-slate-300 font-medium">${item.label}</span>
-                        <span id="w-val-${item.key}" class="font-mono font-bold text-white">${w[item.key]}</span>
-                    </div>
-                    <input type="range" min="0" max="50" value="${w[item.key]}" 
-                        oninput="onWeightChange('${sport}', '${item.key}', this.value)"
-                        class="w-full ${sliderClass}">
+    function loadWeights() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(WEIGHTS_KEY) || "null");
+        if (saved && typeof saved.h2h === "number") return { ...DEFAULT_WEIGHTS, ...saved };
+      } catch {}
+      return { ...DEFAULT_WEIGHTS };
+    }
+
+    function saveWeights() {
+      localStorage.setItem(WEIGHTS_KEY, JSON.stringify(weights));
+    }
+
+    function loadLocalMatches() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
+        if (Array.isArray(saved) && saved.length > 0) return saved;
+      } catch {}
+      return [];
+    }
+
+    function saveLocalMatches(list) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+    }
+
+    // Normalizacja pojedynczego rekordu z JSON (chroni przed brakującymi polami)
+    function normalizeMatch(raw) {
+      const f = raw.factors || {};
+      return {
+        id: raw.id || `m-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+        date: getLocalDateKey(raw.date || raw.startTime || TODAY),
+        time: raw.time || "",
+        sport: (raw.sport || "NHL").toUpperCase(),
+        status: (raw.status || "UPCOMING").toUpperCase(),
+        home: raw.home || "Gospodarz",
+        away: raw.away || "Gość",
+        score: raw.score || null,
+        winner: raw.winner || null,
+        factors: {
+          h2h: f.h2h || "0-0",
+          injuries: f.injuries || "Brak danych o kontuzjach",
+          injuryDelta: Number(f.injuryDelta || 0),
+          formHome: f.formHome || "",
+          formAway: f.formAway || "",
+          statsHome: f.statsHome || "Brak szczegółowych statystyk",
+          statsAway: f.statsAway || "Brak szczegółowych statystyk",
+          statsEdge: Number(f.statsEdge ?? 50),
+          conditionsEdge: Number(f.conditionsEdge ?? 50),
+          conditionsNote: f.conditionsNote || "Standardowe warunki"
+        }
+      };
+    }
+
+    // Łączenie danych z repozytorium z lokalnymi wpisami użytkownika
+    function mergeMatches(repoList, localList) {
+      const map = new Map();
+      localList.forEach(m => map.set(m.id, normalizeMatch(m)));
+      repoList.forEach(m => {
+        const norm = normalizeMatch(m);
+        map.set(norm.id, norm); // Dane z repozytorium aktualizują status i wynik
+      });
+      return Array.from(map.values()).sort((a, b) => b.date.localeCompare(a.date));
+    }
+
+    // Główny silnik 5-czynnikowy
+    function calculatePrediction(match) {
+      const f = match.factors || {};
+      const h2hScore = parseH2HScore(f.h2h);
+      const formHomeScore = parseFormScore(f.formHome);
+      const formAwayScore = parseFormScore(f.formAway);
+      const formEdge = Math.max(15, Math.min(85, 50 + (formHomeScore - formAwayScore) * 0.5));
+      const injuryEdge = Math.max(15, Math.min(85, 50 + Number(f.injuryDelta || 0) * 2));
+      const statsEdge = Math.max(15, Math.min(85, Number(f.statsEdge ?? 50)));
+      const condEdge = Math.max(15, Math.min(85, Number(f.conditionsEdge ?? 50)));
+
+      const totalW = weights.h2h + weights.injuries + weights.form + weights.stats + weights.conditions || 1;
+      const probHome = Math.round(
+        (h2hScore * weights.h2h +
+          injuryEdge * weights.injuries +
+          formEdge * weights.form +
+          statsEdge * weights.stats +
+          condEdge * weights.conditions) / totalW
+      );
+      const clampedHome = Math.max(10, Math.min(90, probHome));
+      const clampedAway = 100 - clampedHome;
+
+      return {
+        probHome: clampedHome,
+        probAway: clampedAway,
+        fav: clampedHome >= clampedAway ? "home" : "away",
+        confidence: Math.max(clampedHome, clampedAway),
+        components: { h2hScore, formEdge, injuryEdge, statsEdge, condEdge }
+      };
+    }
+
+    function renderFormDots(formStr) {
+      const tokens = String(formStr || "").toUpperCase().split(/[,\s;]+/).filter(Boolean).slice(0, 5);
+      if (tokens.length === 0) return `<span class="text-slate-500">—</span>`;
+      return tokens.map(t => {
+        const isWin = t === "Z" || t === "W";
+        return `<span class="inline-flex items-center justify-center w-4 h-4 rounded text-[10px] font-bold ${isWin ? "bg-emerald-500/20 text-emerald-300 border border-emerald-500/40" : "bg-rose-500/20 text-rose-300 border border-rose-500/40"}">${isWin ? "Z" : "P"}</span>`;
+      }).join("");
+    }
+
+    function renderMatches() {
+      const grid = document.getElementById("matchesGrid");
+      const targetKey = getLocalDateKey(selectedDate);
+
+      // Aktualizacja ogólnej skuteczności historycznej
+      const finishedAll = matches.filter(m => m.status === "FINISHED" && (m.winner === "home" || m.winner === "away"));
+      const hits = finishedAll.filter(m => calculatePrediction(m).fav === m.winner).length;
+      document.getElementById("statAccuracy").textContent = finishedAll.length ? `${Math.round((hits / finishedAll.length) * 100)}%` : "—";
+      document.getElementById("statAccuracyDetail").textContent = `Trafione: ${hits} / ${finishedAll.length} zakończonych`;
+
+      // Filtrowanie dla dnia
+      const dayMatches = showAllDates ? matches : matches.filter(m => getLocalDateKey(m.date) === targetKey);
+      document.getElementById("statDayCount").textContent = String(dayMatches.length);
+      document.getElementById("statDayBreakdown").textContent =
+        `NHL: ${dayMatches.filter(m => m.sport === "NHL").length} • Tenis: ${dayMatches.filter(m => m.sport === "TENNIS").length}`;
+
+      const filtered = dayMatches.filter(m => {
+        if (sportFilter !== "ALL" && m.sport !== sportFilter) return false;
+        if (statusFilter !== "ALL" && m.status !== statusFilter) return false;
+        return true;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full glass-card rounded-2xl p-10 text-center space-y-2">
+            <div class="text-2xl">📅</div>
+            <div class="font-semibold">Brak spotkań dla wybranych filtrów</div>
+            <p class="text-xs text-slate-400">Zmień datę, kliknij „Wszystkie dni” albo dodaj własny mecz przyciskiem „+ Dodaj mecz”.</p>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(m => {
+        const pred = calculatePrediction(m);
+        const isNHL = m.sport === "NHL";
+        const accentText = isNHL ? "text-cyan-400" : "text-lime-400";
+        const accentBar = isNHL ? "bg-cyan-400" : "bg-lime-400";
+        const isFinished = m.status === "FINISHED";
+        const homeWon = isFinished && m.winner === "home";
+        const awayWon = isFinished && m.winner === "away";
+        const hitStatus = isFinished && m.winner ? (pred.fav === m.winner ? "HIT" : "MISS") : null;
+
+        const statusLabel = m.status === "LIVE"
+          ? `<span class="px-2 py-0.5 rounded-full bg-rose-500/20 text-rose-300 border border-rose-500/40 text-[10px] font-bold animate-pulse">● NA ŻYWO</span>`
+          : m.status === "FINISHED"
+          ? `<span class="px-2 py-0.5 rounded-full bg-slate-700 text-slate-200 text-[10px] font-bold">ZAKOŃCZONY</span>`
+          : `<span class="px-2 py-0.5 rounded-full bg-cyan-500/15 text-cyan-300 text-[10px] font-bold">NADCHODZĄCY</span>`;
+
+        const hitBadge = hitStatus === "HIT"
+          ? `<span class="px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 text-[10px] font-bold">✓ TRAFIONA</span>`
+          : hitStatus === "MISS"
+          ? `<span class="px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/40 text-[10px] font-bold">NIESPODZIANKA</span>`
+          : "";
+
+        return `
+          <article onclick="openDetailModal('${m.id}')" class="glass-card rounded-2xl p-4 hover:border-slate-500/60 transition cursor-pointer flex flex-col justify-between gap-3">
+            <div class="flex items-center justify-between gap-2 text-xs">
+              <div class="flex items-center gap-2">
+                <span class="font-bold ${accentText}">${isNHL ? "🏒 NHL" : "🎾 TENIS"}</span>
+                <span class="text-slate-500">•</span>
+                <span class="text-slate-400">${m.date}${m.time ? " " + m.time : ""}</span>
+              </div>
+              <div class="flex items-center gap-1.5">
+                ${hitBadge}
+                ${statusLabel}
+              </div>
+            </div>
+
+            <div class="space-y-2">
+              <div class="flex items-center justify-between px-3 py-2 rounded-xl ${homeWon ? (isNHL ? "winner-highlight-nhl" : "winner-highlight-tennis") : awayWon ? "opacity-55 bg-slate-900/40" : "bg-slate-900/50"}">
+                <div class="flex items-center gap-2 min-w-0">
+                  <span class="font-semibold text-sm truncate">${homeWon ? "🏆 " : ""}${m.home}</span>
+                  ${homeWon ? `<span class="text-[9px] font-bold px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300">ZWYCIĘZCA</span>` : ""}
                 </div>
-            `).join('');
-        }
-
-        function onWeightChange(sport, key, value) {
-            currentWeights[sport][key] = Number(value);
-            document.getElementById(`w-val-${key}`).textContent = value;
-            updateAnalysisModalNumbers();
-            renderMatches(); // Aktualizuje też główny widok w tle
-        }
-
-        function resetWeights() {
-            const match = matchesData.find(m => m.id === activeMatchId);
-            if (!match) return;
-            currentWeights[match.sport] = JSON.parse(JSON.stringify(defaultWeights[match.sport]));
-            renderWeightSliders(match.sport);
-            updateAnalysisModalNumbers();
-            renderMatches();
-            showToast('Przywrócono domyślne wagi modelu.', 'info');
-        }
-
-        function updateAnalysisModalNumbers() {
-            const match = matchesData.find(m => m.id === activeMatchId);
-            if (!match) return;
-
-            const isNHL = match.sport === 'nhl';
-            const res = calculateProbability(match);
-            const s = match.stats;
-
-            const colorA = isNHL ? 'text-cyan-400' : 'text-lime-400';
-            const barColorA = isNHL ? 'bg-cyan-400' : 'bg-lime-400';
-            const barColorB = isNHL ? 'bg-blue-700' : 'bg-emerald-800';
-
-            document.getElementById('modal-prob-a').textContent = `${res.probA}%`;
-            document.getElementById('modal-prob-a').className = `text-2xl sm:text-3xl font-extrabold mt-1 ${res.probA >= res.probB ? colorA : 'text-slate-400'}`;
-            
-            document.getElementById('modal-prob-b').textContent = `${res.probB}%`;
-            document.getElementById('modal-prob-b').className = `text-2xl sm:text-3xl font-extrabold mt-1 ${res.probB > res.probA ? colorA : 'text-slate-400'}`;
-
-            document.getElementById('modal-bar-a').style.width = `${res.probA}%`;
-            document.getElementById('modal-bar-a').className = `h-full transition-all duration-300 ${res.probA >= res.probB ? barColorA : barColorB}`;
-            
-            document.getElementById('modal-bar-b').style.width = `${res.probB}%`;
-            document.getElementById('modal-bar-b').className = `h-full transition-all duration-300 ${res.probB > res.probA ? barColorA : barColorB}`;
-
-            const confEl = document.getElementById('modal-confidence');
-            confEl.textContent = res.confidence;
-            confEl.className = `inline-flex items-center justify-center px-3 py-1 rounded-full text-[11px] font-semibold border ${res.confClass}`;
-
-            const leader = res.probA >= res.probB ? match.teamA : match.teamB;
-            document.getElementById('modal-summary-text').innerHTML = 
-                `Przy bieżących wagach model wskazuje statystyczną przewagę dla <strong class="text-white">${leader}</strong> (${res.maxProb}% vs ${100 - res.maxProb}%).`;
-
-            // Odznaka weryfikacji predykcji w modalu
-            const vBadge = document.getElementById('modal-verification-badge');
-            if (match.status === 'finished' && match.winner) {
-                const hit = res.predictedWinner === match.winner;
-                vBadge.className = hit
-                    ? 'inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30'
-                    : 'inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-500/15 text-amber-300 border border-amber-500/30';
-                vBadge.textContent = hit ? 'Predykcja: TRAFIONA' : 'Predykcja: NIESPODZIANKA';
-            } else {
-                vBadge.className = 'hidden';
-            }
-
-            // Porównanie statystyk (słupki poziome)
-            const statsContainer = document.getElementById('stats-comparison-container');
-            const rows = isNHL ? [
-                { label: 'xG / 60 min (Oczekiwane bramki)', valA: s.xgA.toFixed(2), valB: s.xgB.toFixed(2), pctA: (s.xgA / (s.xgA + s.xgB)) * 100 },
-                { label: 'Power Play %', valA: `${s.ppA}%`, valB: `${s.ppB}%`, pctA: (s.ppA / (s.ppA + s.ppB)) * 100 },
-                { label: 'Penalty Kill %', valA: `${s.pkA}%`, valB: `${s.pkB}%`, pctA: (s.pkA / (s.pkA + s.pkB)) * 100 },
-                { label: 'Skuteczność bramkarza (SV%)', valA: s.svA.toFixed(3), valB: s.svB.toFixed(3), pctA: Math.max(25, Math.min(75, 50 + (s.svA - s.svB) * 1500)) },
-                { label: 'Bilans H2H', valA: s.h2hA, valB: s.h2hB, pctA: (s.h2hA / (s.h2hA + s.h2hB || 1)) * 100 },
-            ] : [
-                { label: `Wygrane na ${match.surface}`, valA: `${s.surfWinA}%`, valB: `${s.surfWinB}%`, pctA: (s.surfWinA / (s.surfWinA + s.surfWinB)) * 100 },
-                { label: 'Skuteczność 1. serwisu', valA: `${s.firstServeA}%`, valB: `${s.firstServeB}%`, pctA: (s.firstServeA / (s.firstServeA + s.firstServeB)) * 100 },
-                { label: 'Obronione Break Pointy', valA: `${s.bpSaveA}%`, valB: `${s.bpSaveB}%`, pctA: (s.bpSaveA / (s.bpSaveA + s.bpSaveB)) * 100 },
-                { label: 'Bilans H2H', valA: s.h2hA, valB: s.h2hB, pctA: (s.h2hA / (s.h2hA + s.h2hB || 1)) * 100 },
-            ];
-
-            statsContainer.innerHTML = rows.map(r => `
-                <div>
-                    <div class="flex justify-between text-xs mb-1">
-                        <span class="font-semibold text-white">${r.valA}</span>
-                        <span class="text-slate-400 text-[11px]">${r.label}</span>
-                        <span class="font-semibold text-white">${r.valB}</span>
-                    </div>
-                    <div class="w-full h-1.5 rounded-full bg-slate-800 overflow-hidden flex">
-                        <div class="${isNHL ? 'bg-cyan-400' : 'bg-lime-400'} h-full" style="width: ${r.pctA}%"></div>
-                        <div class="bg-slate-600 h-full" style="width: ${100 - r.pctA}%"></div>
-                    </div>
+                <div class="flex items-center gap-2">
+                  <div class="hidden sm:flex gap-1">${renderFormDots(m.factors.formHome)}</div>
+                  <span class="font-bold text-sm ${pred.fav === "home" ? accentText : "text-slate-300"}">${pred.probHome}%</span>
                 </div>
-            `).join('');
+              </div>
 
-            // Sekcja Historia H2H
-            const h2hList = document.getElementById('modal-h2h-list');
-            const h2hHist = s.h2hHistory || [];
-            h2hList.innerHTML = h2hHist.length ? h2hHist.map(h => `
-                <div class="flex items-center justify-between px-3 py-2 rounded-lg bg-slate-950/60 border border-slate-800/80">
-                    <span class="text-slate-400 font-mono">${h.date}</span>
-                    <span class="font-bold text-white">${h.result}</span>
-                    <span class="text-slate-300 font-medium">${h.winner}</span>
+              <div class="flex items-center justify-between px-3 py-2 rounded-xl ${awayWon ? (isNHL ? "winner-highlight-nhl" : "winner-highlight-tennis") : homeWon ? "opacity-55 bg-slate-900/40" : "bg-slate-900/50"}">
+                <div class="flex items-center gap-2 min-w-0">
+                  <span class="font-semibold text-sm truncate">${awayWon ? "🏆 " : ""}${m.away}</span>
+                  ${awayWon ? `<span class="text-[9px] font-bold px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300">ZWYCIĘZCA</span>` : ""}
                 </div>
-            `).join('') : `<p class="text-slate-500">Brak szczegółowych wpisów H2H (bilans: ${s.h2hA} - ${s.h2hB}).</p>`;
-
-            // Sekcja Raport zdrowotny / Kontuzje
-            const injList = document.getElementById('modal-injuries-list');
-            const renderInj = (team, arr, pen) => `
-                <div class="p-3 rounded-xl bg-slate-950/60 border border-slate-800/80 space-y-2">
-                    <div class="flex items-center justify-between">
-                        <span class="font-bold text-white truncate">${team}</span>
-                        <span class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-slate-800 text-slate-300">Wpływ: -${pen} pkt</span>
-                    </div>
-                    ${(arr || []).map(item => {
-                        const sc = item.status === 'Out' ? 'text-rose-300 bg-rose-500/15 border-rose-500/30'
-                            : item.status === 'Day-to-Day' ? 'text-amber-300 bg-amber-500/15 border-amber-500/30'
-                            : 'text-emerald-300 bg-emerald-500/15 border-emerald-500/30';
-                        return `<div class="flex items-center justify-between gap-2 text-[11px]">
-                            <span class="text-slate-300 truncate">${item.name}</span>
-                            <span class="px-1.5 py-0.5 rounded border text-[10px] font-semibold shrink-0 ${sc}">${item.status}</span>
-                        </div>`;
-                    }).join('')}
+                <div class="flex items-center gap-2">
+                  <div class="hidden sm:flex gap-1">${renderFormDots(m.factors.formAway)}</div>
+                  <span class="font-bold text-sm ${pred.fav === "away" ? accentText : "text-slate-300"}">${pred.probAway}%</span>
                 </div>
-            `;
-            injList.innerHTML = renderInj(match.teamA, s.injuriesA, s.injuryPenaltyA || 0) + renderInj(match.teamB, s.injuriesB, s.injuryPenaltyB || 0);
+              </div>
+            </div>
 
-            // Sekcja Dyspozycja z ostatnich 5 meczów
-            const formList = document.getElementById('modal-form-list');
-            const renderForm = (team, arr) => {
-                const trend = getFormTrend(arr);
-                const pills = (arr || ['Z','P','Z','Z','P']).map(res => {
-                    const cls = res === 'Z' ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40' : 'bg-rose-500/20 text-rose-300 border-rose-500/40';
-                    return `<span class="w-6 h-6 inline-flex items-center justify-center rounded-md text-[11px] font-bold border ${cls}">${res}</span>`;
-                }).join('');
-                return `<div class="flex items-center justify-between gap-3 px-3 py-2.5 rounded-xl bg-slate-950/60 border border-slate-800/80">
-                    <div class="min-w-0">
-                        <div class="font-bold text-white truncate">${team}</div>
-                        <span class="inline-flex mt-1 px-2 py-0.5 rounded-full text-[10px] font-semibold border ${trend.cls}">Trend: ${trend.label}</span>
-                    </div>
-                    <div class="flex items-center gap-1 shrink-0">${pills}</div>
-                </div>`;
-            };
-            formList.innerHTML = renderForm(match.teamA, s.formArrA) + renderForm(match.teamB, s.formArrB);
+            <div class="space-y-1.5">
+              <div class="w-full h-1.5 rounded-full bg-slate-800 overflow-hidden flex">
+                <div class="${accentBar} h-full" style="width: ${pred.probHome}%"></div>
+                <div class="bg-slate-600 h-full" style="width: ${pred.probAway}%"></div>
+              </div>
+              <div class="flex items-center justify-between text-[11px] text-slate-400">
+                <span>H2H: <strong class="text-slate-200">${m.factors.h2h}</strong></span>
+                <span>${m.score ? `Wynik: <strong class="text-white">${m.score}</strong>` : `Typ: <strong class="${accentText}">${pred.fav === "home" ? m.home : m.away} (${pred.confidence}%)</strong>`}</span>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
 
-            // Sekcja Warunki i regeneracja
-            const condList = document.getElementById('modal-conditions-list');
-            condList.innerHTML = `
-                <div class="p-3 rounded-xl bg-slate-950/60 border border-slate-800/80 space-y-1">
-                    <div class="font-bold text-white truncate">${match.teamA}</div>
-                    <div class="text-slate-400">Odpoczynek: <span class="text-slate-200 font-semibold">${s.restDaysA ?? 2} dni</span> ${s.b2bA ? '<span class="text-rose-400 font-bold">(B2B)</span>' : ''}</div>
-                    <div class="text-slate-400">Podróż/Lód: <span class="text-slate-200">${s.travelA || (isNHL ? 'Dom' : 'Na miejscu')}</span></div>
-                </div>
-                <div class="p-3 rounded-xl bg-slate-950/60 border border-slate-800/80 space-y-1">
-                    <div class="font-bold text-white truncate">${match.teamB}</div>
-                    <div class="text-slate-400">Odpoczynek: <span class="text-slate-200 font-semibold">${s.restDaysB ?? 2} dni</span> ${s.b2bB ? '<span class="text-rose-400 font-bold">(B2B)</span>' : ''}</div>
-                    <div class="text-slate-400">Podróż/Teren: <span class="text-slate-200">${s.travelB || 'Wyjazd'}</span></div>
-                </div>
-            `;
+    // Synchronizacja z ./data/matches.json na GitHub Pages
+    async function syncFromRepo(manual = false) {
+      const statusEl = document.getElementById("sourceStatus");
+      const syncIcon = document.getElementById("syncIcon");
+      if (manual) syncIcon.classList.add("animate-spin");
 
-            // Context badges
-            const extra = document.getElementById('extra-context-badges');
-            if (isNHL) {
-                extra.innerHTML = `
-                    <span class="px-2.5 py-1 rounded-md text-[11px] bg-slate-800 text-slate-300 border border-slate-700">Bilans dom: ${s.homeAwayA}</span>
-                    <span class="px-2.5 py-1 rounded-md text-[11px] bg-slate-800 text-slate-300 border border-slate-700">Bilans wyjazd: ${s.homeAwayB}</span>
-                    ${s.b2bA ? `<span class="px-2.5 py-1 rounded-md text-[11px] bg-rose-500/15 text-rose-300 border border-rose-500/30">${match.teamA}: Back-to-Back</span>` : ''}
-                    ${s.b2bB ? `<span class="px-2.5 py-1 rounded-md text-[11px] bg-rose-500/15 text-rose-300 border border-rose-500/30">${match.teamB}: Back-to-Back</span>` : ''}
-                `;
-            } else {
-                extra.innerHTML = `
-                    <span class="px-2.5 py-1 rounded-md text-[11px] bg-slate-800 text-slate-300 border border-slate-700">Ranking: #${s.rankA} vs #${s.rankB}</span>
-                    <span class="px-2.5 py-1 rounded-md text-[11px] bg-lime-500/10 text-lime-300 border border-lime-500/20">Nawierzchnia: ${match.surface}</span>
-                `;
-            }
+      const localMatches = loadLocalMatches();
+      try {
+        const res = await fetch(`./data/matches.json?t=${Date.now()}`, { cache: "no-store" });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const repoData = await res.json();
+        if (!Array.isArray(repoData)) throw new Error("Nieprawidłowy format JSON");
+
+        matches = mergeMatches(repoData, localMatches);
+        saveLocalMatches(matches);
+        statusEl.textContent = "Połączono: ./data/matches.json";
+        statusEl.className = "text-sm font-semibold mt-1 text-emerald-400";
+      } catch (err) {
+        matches = localMatches.length > 0 ? localMatches.map(normalizeMatch) : FALLBACK_MATCHES.map(normalizeMatch);
+        statusEl.textContent = localMatches.length > 0 ? "Tryb lokalny (localStorage)" : "Tryb demonstracyjny (offline)";
+        statusEl.className = "text-sm font-semibold mt-1 text-amber-400";
+      } finally {
+        const now = new Date();
+        document.getElementById("lastUpdated").textContent = `Ostatnie odświeżenie: ${now.toLocaleTimeString("pl-PL")}`;
+        syncIcon.classList.remove("animate-spin");
+        renderMatches();
+      }
+    }
+
+    function toggleAutoRefresh() {
+      autoRefreshEnabled = !autoRefreshEnabled;
+      const btn = document.getElementById("autoRefreshBtn");
+      if (autoRefreshEnabled) {
+        btn.textContent = "Auto: WŁ (5 min)";
+        startAutoRefresh();
+      } else {
+        btn.textContent = "Auto: WYŁ";
+        if (autoRefreshTimer) clearInterval(autoRefreshTimer);
+      }
+    }
+
+    function startAutoRefresh() {
+      if (autoRefreshTimer) clearInterval(autoRefreshTimer);
+      autoRefreshTimer = setInterval(() => {
+        if (autoRefreshEnabled) syncFromRepo(false);
+      }, 5 * 60 * 1000);
+    }
+
+    // Obsługa filtrów
+    function onDateChange(val) {
+      if (!val) return;
+      selectedDate = getLocalDateKey(val);
+      showAllDates = false;
+      updateDateButtons();
+      renderMatches();
+    }
+
+    function changeDay(delta) {
+      selectedDate = shiftDateKey(selectedDate, delta);
+      showAllDates = false;
+      document.getElementById("datePicker").value = selectedDate;
+      updateDateButtons();
+      renderMatches();
+    }
+
+    function goToToday() {
+      selectedDate = getLocalDateKey(new Date());
+      showAllDates = false;
+      document.getElementById("datePicker").value = selectedDate;
+      updateDateButtons();
+      renderMatches();
+    }
+
+    function toggleShowAllDates() {
+      showAllDates = !showAllDates;
+      updateDateButtons();
+      renderMatches();
+    }
+
+    function updateDateButtons() {
+      const btn = document.getElementById("allDatesBtn");
+      btn.className = showAllDates
+        ? "px-2.5 py-1.5 rounded-lg bg-cyan-500 text-slate-950 font-bold text-xs"
+        : "px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs text-slate-300";
+    }
+
+    function setSportFilter(sport) {
+      sportFilter = sport;
+      document.querySelectorAll(".sport-btn").forEach(b => {
+        b.className = b.dataset.sport === sport
+          ? "sport-btn px-3 py-1 rounded-lg text-xs font-semibold bg-slate-700 text-white"
+          : "sport-btn px-3 py-1 rounded-lg text-xs font-semibold text-slate-400 hover:text-white";
+      });
+      renderMatches();
+    }
+
+    function setStatusFilter(status) {
+      statusFilter = status;
+      document.querySelectorAll(".status-btn").forEach(b => {
+        b.className = b.dataset.status === status
+          ? "status-btn px-3 py-1 rounded-lg text-xs font-semibold bg-slate-700 text-white"
+          : "status-btn px-3 py-1 rounded-lg text-xs font-semibold text-slate-400 hover:text-white";
+      });
+      renderMatches();
+    }
+
+    // Modal szczegółów
+    function openDetailModal(id) {
+      activeMatchId = id;
+      const modal = document.getElementById("detailModal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+      renderDetailModal();
+    }
+
+    function closeDetailModal() {
+      const modal = document.getElementById("detailModal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+      activeMatchId = null;
+    }
+
+    function renderDetailModal() {
+      const m = matches.find(x => x.id === activeMatchId);
+      if (!m) return;
+      const pred = calculatePrediction(m);
+      const isNHL = m.sport === "NHL";
+
+      document.getElementById("modalBadge").textContent = isNHL ? "NHL • HOKEJ" : "TENIS • ATP/WTA";
+      document.getElementById("modalTitle").textContent = `${m.home} vs ${m.away}`;
+      document.getElementById("modalMeta").textContent = `${m.date}${m.time ? " • " + m.time : ""} • Status: ${m.status}${m.score ? " • Wynik: " + m.score : ""}`;
+      document.getElementById("modalProbHomeLabel").textContent = `${m.home}: ${pred.probHome}%`;
+      document.getElementById("modalProbAwayLabel").textContent = `${m.away}: ${pred.probAway}%`;
+      document.getElementById("modalProbHomeBar").style.width = `${pred.probHome}%`;
+      document.getElementById("modalProbAwayBar").style.width = `${pred.probAway}%`;
+      document.getElementById("modalVerdict").textContent = `Wskazanie modelu: ${pred.fav === "home" ? m.home : m.away} (${pred.confidence}% szans statystycznych)`;
+
+      document.getElementById("modalFactors").innerHTML = `
+        <div class="bg-slate-900/60 p-3 rounded-xl border border-slate-800">
+          <div class="text-slate-400">Historia H2H</div>
+          <div class="font-semibold text-sm mt-0.5">${m.factors.h2h}</div>
+        </div>
+        <div class="bg-slate-900/60 p-3 rounded-xl border border-slate-800">
+          <div class="text-slate-400">Kontuzje / Absencje</div>
+          <div class="font-semibold mt-0.5">${m.factors.injuries}</div>
+        </div>
+        <div class="bg-slate-900/60 p-3 rounded-xl border border-slate-800">
+          <div class="text-slate-400">Statystyki (${m.home})</div>
+          <div class="font-medium mt-0.5">${m.factors.statsHome}</div>
+        </div>
+        <div class="bg-slate-900/60 p-3 rounded-xl border border-slate-800">
+          <div class="text-slate-400">Statystyki (${m.away})</div>
+          <div class="font-medium mt-0.5">${m.factors.statsAway}</div>
+        </div>
+        <div class="sm:col-span-2 bg-slate-900/60 p-3 rounded-xl border border-slate-800">
+          <div class="text-slate-400">Warunki / Regeneracja</div>
+          <div class="font-medium mt-0.5">${m.factors.conditionsNote}</div>
+        </div>
+      `;
+
+      const labels = {
+        h2h: "Historia H2H",
+        injuries: "Kontuzje i absencje",
+        form: "Ostatnia dyspozycja (Z/P)",
+        stats: "Statystyki bazowe",
+        conditions: "Zmęczenie / Warunki"
+      };
+
+      document.getElementById("weightsSliders").innerHTML = Object.keys(labels).map(k => `
+        <div>
+          <div class="flex justify-between mb-1">
+            <span class="text-slate-300">${labels[k]}</span>
+            <span class="text-cyan-400 font-bold">${weights[k]}</span>
+          </div>
+          <input type="range" min="0" max="50" value="${weights[k]}" oninput="updateWeight('${k}', this.value)" class="w-full" />
+        </div>
+      `).join("");
+    }
+
+    function updateWeight(key, val) {
+      weights[key] = Number(val);
+      saveWeights();
+      renderDetailModal();
+      renderMatches();
+    }
+
+    function resetWeights() {
+      weights = { ...DEFAULT_WEIGHTS };
+      saveWeights();
+      renderDetailModal();
+      renderMatches();
+    }
+
+    // Modal dodawania meczu
+    function openAddModal() {
+      const modal = document.getElementById("addModal");
+      modal.querySelector('input[name="date"]').value = selectedDate;
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    function closeAddModal() {
+      const modal = document.getElementById("addModal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
+
+    function handleAddMatch(e) {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const score = (fd.get("score") || "").trim() || null;
+      const status = fd.get("status");
+      let winner = null;
+      if (status === "FINISHED" && score) {
+        const parts = score.split(/[:\-]/).map(Number);
+        if (parts.length === 2 && !isNaN(parts[0]) && !isNaN(parts[1])) {
+          winner = parts[0] > parts[1] ? "home" : parts[1] > parts[0] ? "away" : null;
         }
+      }
 
-        // --- 6. Symulacja synchronizacji Flashscore ---
-        function syncFlashscore() {
-            const btn = document.getElementById('sync-btn');
-            const icon = document.getElementById('sync-icon');
-            const text = document.getElementById('sync-text');
-
-            btn.disabled = true;
-            icon.classList.add('animate-spin');
-            text.textContent = 'Pobieranie danych...';
-
-            setTimeout(() => {
-                btn.disabled = false;
-                icon.classList.remove('animate-spin');
-                text.textContent = 'Synchronizuj z Flashscore';
-                showToast('Zsynchronizowano feed demonstracyjny (ze względu na CORS przeglądarki bez własnego backendu).', 'warning');
-                renderMatches();
-            }, 1300);
+      const newMatch = normalizeMatch({
+        id: `${fd.get("sport").toLowerCase()}-${fd.get("date")}-${Date.now()}`,
+        date: fd.get("date"),
+        sport: fd.get("sport"),
+        status,
+        home: fd.get("home"),
+        away: fd.get("away"),
+        score,
+        winner,
+        factors: {
+          h2h: fd.get("h2h") || "0-0",
+          injuries: fd.get("injuryNote") || "Brak zgłoszonych urazów",
+          injuryDelta: Number(fd.get("injuryDelta") || 0),
+          formHome: fd.get("formHome") || "",
+          formAway: fd.get("formAway") || "",
+          statsEdge: 50,
+          conditionsEdge: 50
         }
+      });
 
-        // --- 7. Dodawanie własnego meczu ---
-        function parseFormString(str) {
-            const cleaned = (str || 'Z,Z,P,Z,Z').toUpperCase().split(',').map(x => x.trim()).filter(x => x === 'Z' || x === 'P').slice(0, 5);
-            while (cleaned.length < 5) cleaned.push('Z');
-            return { arr: cleaned, wins: cleaned.filter(x => x === 'Z').length };
+      matches.unshift(newMatch);
+      saveLocalMatches(matches);
+      selectedDate = newMatch.date;
+      document.getElementById("datePicker").value = selectedDate;
+      closeAddModal();
+      renderMatches();
+    }
+
+    // Eksport i import JSON
+    function exportJson() {
+      const blob = new Blob([JSON.stringify(matches, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `matches-${TODAY}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function importJson(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(reader.result);
+          if (!Array.isArray(parsed)) throw new Error("Plik nie jest listą meczów");
+          matches = mergeMatches(parsed, matches);
+          saveLocalMatches(matches);
+          renderMatches();
+        } catch (err) {
+          alert("Błąd importu JSON: " + err.message);
         }
+      };
+      reader.readAsText(file);
+    }
 
-        function handleAddMatch(e) {
-            e.preventDefault();
-            const sport = document.getElementById('new-sport').value;
-            const time = document.getElementById('new-time').value;
-            const league = document.getElementById('new-league').value.trim();
-            const teamA = document.getElementById('new-team-a').value.trim();
-            const teamB = document.getElementById('new-team-b').value.trim();
-            const parsedA = parseFormString(document.getElementById('new-form-a').value);
-            const parsedB = parseFormString(document.getElementById('new-form-b').value);
-            const h2hA = Number(document.getElementById('new-h2h-a').value) || 0;
-            const h2hB = Number(document.getElementById('new-h2h-b').value) || 0;
-            const injA = Number(document.getElementById('new-inj-a').value) || 0;
-            const injB = Number(document.getElementById('new-inj-b').value) || 0;
-
-            const newMatch = {
-                id: 'custom-' + Date.now(),
-                date: currentDate,
-                status: 'upcoming', scoreA: null, scoreB: null, winner: null,
-                sport, league, time, teamA, teamB,
-                surface: sport === 'tennis' ? 'Hard' : undefined,
-                stats: sport === 'nhl' ? {
-                    formA: parsedA.wins, formB: parsedB.wins,
-                    formArrA: parsedA.arr, formArrB: parsedB.arr,
-                    xgA: 2.95, xgB: 2.75,
-                    ppA: 22.0, pkA: 81.0, ppB: 21.0, pkB: 80.0,
-                    svA: 0.912, svB: 0.906,
-                    homeAwayA: 'Własne dane', homeAwayB: 'Własne dane',
-                    h2hA, h2hB, h2hHistory: [],
-                    injuriesA: [{ name: injA > 0 ? 'Zgłoszone absencje' : 'Pełny skład', status: injA >= 3 ? 'Out' : (injA > 0 ? 'Day-to-Day' : 'Pełna gotowość'), impact: injA }],
-                    injuriesB: [{ name: injB > 0 ? 'Zgłoszone absencje' : 'Pełny skład', status: injB >= 3 ? 'Out' : (injB > 0 ? 'Day-to-Day' : 'Pełna gotowość'), impact: injB }],
-                    injuryPenaltyA: injA, injuryPenaltyB: injB,
-                    restDaysA: 2, restDaysB: 2, b2bA: false, b2bB: false, travelA: 'Dom', travelB: 'Wyjazd'
-                } : {
-                    formA: parsedA.wins, formB: parsedB.wins,
-                    formArrA: parsedA.arr, formArrB: parsedB.arr,
-                    surfWinA: 72, surfWinB: 68,
-                    firstServeA: 68, firstServeB: 65, bpSaveA: 64, bpSaveB: 62,
-                    rankA: 15, rankB: 22, h2hA, h2hB, h2hHistory: [],
-                    injuriesA: [{ name: injA > 0 ? 'Zgłoszone mikrourazy' : 'Pełna gotowość', status: injA >= 3 ? 'Out' : (injA > 0 ? 'Day-to-Day' : 'Pełna gotowość'), impact: injA }],
-                    injuriesB: [{ name: injB > 0 ? 'Zgłoszone mikrourazy' : 'Pełna gotowość', status: injB >= 3 ? 'Out' : (injB > 0 ? 'Day-to-Day' : 'Pełna gotowość'), impact: injB }],
-                    injuryPenaltyA: injA, injuryPenaltyB: injB,
-                    restDaysA: 2, restDaysB: 2, travelA: 'Na miejscu', travelB: 'Na miejscu'
-                }
-            };
-
-            matchesData.unshift(newMatch);
-            closeModal('add-match-modal');
-            document.getElementById('add-match-form').reset();
-            renderMatches();
-            showToast(`Dodano spotkanie: ${teamA} vs ${teamB}`, 'success');
-        }
-
-        // --- 8. Nawigacja, filtry, modale i toasty ---
-        document.querySelectorAll('.sport-btn').forEach(btn => {
-            btn.addEventListener('click', () => {
-                document.querySelectorAll('.sport-btn').forEach(b => {
-                    b.classList.remove('bg-slate-800', 'text-white', 'shadow');
-                    b.classList.add('text-slate-400');
-                });
-                btn.classList.add('bg-slate-800', 'text-white', 'shadow');
-                btn.classList.remove('text-slate-400');
-                currentSportFilter = btn.dataset.sport;
-                renderMatches();
-            });
-        });
-
-        document.querySelectorAll('.status-btn').forEach(btn => {
-            btn.addEventListener('click', () => {
-                document.querySelectorAll('.status-btn').forEach(b => {
-                    b.classList.remove('bg-slate-800', 'text-white', 'font-semibold');
-                    b.classList.add('text-slate-400', 'font-medium');
-                });
-                btn.classList.add('bg-slate-800', 'text-white', 'font-semibold');
-                btn.classList.remove('text-slate-400', 'font-medium');
-                currentStatusFilter = btn.dataset.status;
-                renderMatches();
-            });
-        });
-
-        function setDate(dateStr) {
-            if (!dateStr) return;
-            currentDate = dateStr;
-            document.getElementById('date-input').value = dateStr;
-            document.querySelectorAll('.date-btn').forEach(btn => {
-                if (btn.dataset.date === dateStr) {
-                    btn.className = 'date-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 text-white transition';
-                } else {
-                    btn.className = 'date-btn px-3 py-1.5 rounded-lg text-xs font-medium text-slate-400 hover:text-white transition';
-                }
-            });
-            renderMatches();
-        }
-
-        function openModal(id) {
-            document.getElementById(id).classList.remove('hidden');
-            document.body.style.overflow = 'hidden';
-        }
-
-        function closeModal(id) {
-            document.getElementById(id).classList.add('hidden');
-            document.body.style.overflow = '';
-        }
-
-        function showToast(message, type = 'info') {
-            const container = document.getElementById('toast-container');
-            const colors = {
-                info: 'bg-slate-900 border-slate-700 text-slate-200',
-                success: 'bg-emerald-950/90 border-emerald-500/40 text-emerald-200',
-                warning: 'bg-amber-950/90 border-amber-500/40 text-amber-200'
-            };
-            const el = document.createElement('div');
-            el.className = `pointer-events-auto border rounded-xl px-4 py-3 text-xs font-medium shadow-xl backdrop-blur-md transition-all duration-300 ${colors[type]}`;
-            el.textContent = message;
-            container.appendChild(el);
-            setTimeout(() => {
-                el.style.opacity = '0';
-                setTimeout(() => el.remove(), 300);
-            }, 4200);
-        }
-
-        // Start aplikacji
-        window.onload = () => {
-            renderMatches();
-        };
-        async function loadMatchesFromRepo() {
-  try {
-    // ?t= zapobiega cache'owaniu starej wersji pliku przez przeglądarkę
-    const response = await fetch(`./data/matches.json?t=${Date.now()}`);
-    if (!response.ok) throw new Error(`HTTP ${response.status}`);
-    const data = await response.json();
-    // Tutaj podstawiasz wczytane dane do zmiennej aplikacji i odświeżasz widok
-    return data;
-  } catch (err) {
-    console.warn("Nie udało się pobrać data/matches.json (tryb offline/lokalny):", err);
-    return null;
-  }
-}
-    </script>
+    // Start aplikacji
+    document.addEventListener("DOMContentLoaded", () => {
+      document.getElementById("datePicker").value = selectedDate;
+      syncFromRepo(false);
+      startAutoRefresh();
+    });
+  </script>
 </body>
 </html>
