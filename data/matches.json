@@ -922,7 +922,7 @@
   {
     "id": "tennis-204174",
     "date": "2026-12-21",
-    "time": "20:37",
+    "time": "20:43",
     "sport": "TENNIS",
     "status": "UPCOMING",
     "home": "Alexander Zverev",
@@ -945,7 +945,7 @@
   {
     "id": "tennis-234133",
     "date": "2026-12-21",
-    "time": "20:37",
+    "time": "20:43",
     "sport": "TENNIS",
     "status": "UPCOMING",
     "home": "Learner Tien",
@@ -963,69 +963,6 @@
       "statsEdge": 47,
       "conditionsEdge": 50,
       "conditionsNote": "hard"
-    }
-  },
-  {
-    "id": "tennis-234504",
-    "date": "2026-12-21",
-    "time": "20:22",
-    "sport": "TENNIS",
-    "status": "LIVE",
-    "home": "Zawodnik A",
-    "away": "Zawodnik B",
-    "score": {
-      "accepted_at": "2026-12-21T19:03:09.567994Z",
-      "age_seconds": 1176,
-      "changing_sources_count": 0,
-      "corroborated": false,
-      "corroborated_age_seconds": null,
-      "deciding_match_tiebreak_next": false,
-      "deciding_set": {
-        "basis": "default",
-        "rule": "full_set"
-      },
-      "games": [
-        [
-          4,
-          6,
-          10
-        ],
-        [
-          6,
-          3,
-          4
-        ]
-      ],
-      "is_tiebreak": true,
-      "observed_age_seconds": 1167,
-      "origin": "observed",
-      "points": [
-        "10",
-        "4"
-      ],
-      "received_at": "2026-12-21T19:03:09.544918Z",
-      "sequence": 134,
-      "server": 2,
-      "sets": [
-        1,
-        1
-      ],
-      "sources_count": 0,
-      "stale": true,
-      "timestamp": "2026-12-21T19:03:18.811424Z"
-    },
-    "winner": null,
-    "factors": {
-      "h2h": "brak danych",
-      "injuries": "Brak automatycznego raportu",
-      "injuryDelta": 0,
-      "formHome": "",
-      "formAway": "",
-      "statsHome": "Źródło: Live Tennis API",
-      "statsAway": "Źródło: Live Tennis API",
-      "statsEdge": 50,
-      "conditionsEdge": 50,
-      "conditionsNote": "Standardowe warunki"
     }
   },
   {
