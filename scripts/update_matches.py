@@ -9,7 +9,7 @@ WARSAW_TZ = ZoneInfo("Europe/Warsaw")
 
 
 def fetch_json(url, extra_headers=None):
-    headers = {"User-Agent": "ProAnalizaAI/2.9"}
+    headers = {"User-Agent": "ProAnalizaAI/3.0"}
     if extra_headers:
         headers.update(extra_headers)
     req = urllib.request.Request(url, headers=headers)
@@ -211,7 +211,7 @@ def _extract_rank(obj):
 
 
 def fetch_tennis_matches():
-    """Pobiera mecze tenisa ze wszystkich dostępnych cykli i loguje diagnostykę w Actions."""
+    """Pobiera mecze tenisa z /matches oraz /fixtures i loguje próbkę z /fixtures."""
     api_key = os.environ.get("TENNIS_API_KEY")
     if not api_key:
         print("Brak TENNIS_API_KEY — pomijam pobieranie tenisa.")
@@ -221,11 +221,8 @@ def fetch_tennis_matches():
     now_warsaw = datetime.now(WARSAW_TZ)
 
     endpoints = [
-        ("https://api.livetennisapi.com/api/public/v1/matches?limit=100", "UPCOMING"),
         ("https://api.livetennisapi.com/api/public/v1/matches?status=live&limit=50", "LIVE"),
         ("https://api.livetennisapi.com/api/public/v1/matches?status=upcoming&limit=50", "UPCOMING"),
-        ("https://api.livetennisapi.com/api/public/v1/matches?status=scheduled&limit=50", "UPCOMING"),
-        ("https://api.livetennisapi.com/api/public/v1/matches?status=not_started&limit=50", "UPCOMING"),
     ]
     for offset in range(-1, 10):
         d_str = (now_warsaw + timedelta(days=offset)).strftime("%Y-%m-%d")
@@ -233,6 +230,7 @@ def fetch_tennis_matches():
 
     results = []
     seen_ids = set()
+    logged_fixture = False
 
     for url, fallback_status in endpoints:
         try:
@@ -242,6 +240,10 @@ def fetch_tennis_matches():
             continue
 
         raw_items = data if isinstance(data, list) else data.get("matches", data.get("fixtures", data.get("data", [])))
+        if "fixtures" in url and raw_items and not logged_fixture:
+            print("DEBUG fixture sample:", json.dumps(raw_items[0], ensure_ascii=False)[:800])
+            logged_fixture = True
+
         kept_here = 0
         skipped_no_time = 0
         skipped_no_name = 0
