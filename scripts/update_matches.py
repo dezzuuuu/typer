@@ -9,7 +9,7 @@ WARSAW_TZ = ZoneInfo("Europe/Warsaw")
 
 
 def fetch_json(url, extra_headers=None):
-    headers = {"User-Agent": "ProAnalizaAI/2.4"}
+    headers = {"User-Agent": "ProAnalizaAI/2.5"}
     if extra_headers:
         headers.update(extra_headers)
     req = urllib.request.Request(url, headers=headers)
@@ -301,6 +301,10 @@ def fetch_tennis_matches():
                 stats_h_txt = "Źródło: Live Tennis API (brak rankingu)"
                 stats_a_txt = "Źródło: Live Tennis API (brak rankingu)"
 
+            surface = g.get("surface") or "Standardowe warunki"
+            if g.get("indoor"):
+                surface = f"{surface} (hala)"
+
             results.append({
                 "id": mid,
                 "date": match_date,
@@ -312,7 +316,7 @@ def fetch_tennis_matches():
                 "score": score_str,
                 "winner": winner,
                 "factors": {
-                    "h2h": "brak danych",
+                    "h2h": "brak danych (wymagany wyższy plan API)",
                     "injuries": "Brak automatycznego raportu",
                     "injuryDelta": 0,
                     "formHome": "",
@@ -321,7 +325,7 @@ def fetch_tennis_matches():
                     "statsAway": stats_a_txt,
                     "statsEdge": stats_edge,
                     "conditionsEdge": 50,
-                    "conditionsNote": g.get("surface") or "Standardowe warunki",
+                    "conditionsNote": surface,
                 },
             })
 
@@ -372,7 +376,7 @@ def main():
         except Exception as e:
             print(f"Błąd pobierania NHL dla {d}: {e}")
 
-    # 2. Aktualizacja Tenisa
+    # 2. Aktualizacja Tenisa (zawsze nadpisuje wyliczenia rankingowe i warunki)
     for match in fetch_tennis_matches():
         mid = match["id"]
         if mid in by_id:
@@ -384,9 +388,8 @@ def main():
                 "status": match["status"],
                 "score": match["score"],
                 "winner": match["winner"],
+                "factors": match["factors"],
             })
-            if by_id[mid].get("factors", {}).get("statsEdge") == 50 and match["factors"].get("statsEdge") != 50:
-                by_id[mid]["factors"] = match["factors"]
         else:
             by_id[mid] = match
 
