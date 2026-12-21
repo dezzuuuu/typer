@@ -341,7 +341,7 @@
       "statsAway": "Ranking: #9",
       "statsEdge": 62,
       "conditionsEdge": 50,
-      "conditionsNote": "Six Kings Slam • hard (hala)"
+      "conditionsNote": "exhibition • Six Kings Slam • hard (hala)"
     }
   },
   {
@@ -364,7 +364,7 @@
       "statsAway": "Ranking: #11",
       "statsEdge": 34,
       "conditionsEdge": 50,
-      "conditionsNote": "Six Kings Slam • hard (hala)"
+      "conditionsNote": "exhibition • Six Kings Slam • hard (hala)"
     }
   },
   {
@@ -973,7 +973,7 @@
     "status": "LIVE",
     "home": "Toronto Maple Leafs",
     "away": "Washington Capitals",
-    "score": "0:0",
+    "score": "0:1",
     "winner": null,
     "factors": {
       "h2h": "L10: 2-5-3 vs 7-3-0",
