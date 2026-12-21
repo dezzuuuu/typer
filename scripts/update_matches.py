@@ -244,15 +244,17 @@ def fetch_tennis_matches():
         for g in raw_items:
             raw_id = g.get("id") or g.get("match_id")
 
-            players_list = g.get("players") or g.get("competitors") or []
-            home_raw = (
-                g.get("home_player") or g.get("homePlayer") or g.get("player1") or g.get("player_a")
-                or g.get("home") or (players_list[0] if len(players_list) > 0 else None)
-            )
-            away_raw = (
-                g.get("away_player") or g.get("awayPlayer") or g.get("player2") or g.get("player_b")
-                or g.get("away") or (players_list[1] if len(players_list) > 1 else None)
-            )
+            # Poprawna obsługa słownika {"p1": {...}, "p2": {...}} z Live Tennis API
+            players_obj = g.get("players")
+            if isinstance(players_obj, dict):
+                home_raw = players_obj.get("p1") or players_obj.get("home") or players_obj.get("player1")
+                away_raw = players_obj.get("p2") or players_obj.get("away") or players_obj.get("player2")
+            elif isinstance(players_obj, list):
+                home_raw = players_obj[0] if len(players_obj) > 0 else None
+                away_raw = players_obj[1] if len(players_obj) > 1 else None
+            else:
+                home_raw = g.get("home_player") or g.get("player1") or g.get("home")
+                away_raw = g.get("away_player") or g.get("player2") or g.get("away")
 
             home = _extract_name(home_raw, "Zawodnik A")
             away = _extract_name(away_raw, "Zawodnik B")
