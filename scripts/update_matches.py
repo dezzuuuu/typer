@@ -157,6 +157,61 @@ def fetch_nhl_matches_for_date(date_str, standings):
     return results
 
 
+def _extract_name(val, fallback):
+    if not val:
+        return fallback
+    if isinstance(val, str):
+        return val.strip() or fallback
+    if isinstance(val, dict):
+        for key in ("name", "full_name", "fullName", "display_name", "displayName", "short_name", "last_name"):
+            if val.get(key):
+                return str(val[key]).strip()
+        first = val.get("first_name") or val.get("firstName") or ""
+        last = val.get("last_name") or val.get("lastName") or ""
+        combined = f"{first} {last}".strip()
+        if combined:
+            return combined
+    return fallback
+
+
+def _format_score(score):
+    if score is None:
+        return None
+    if isinstance(score, (str, int, float)):
+        text = str(score).strip()
+        return text or None
+    if isinstance(score, dict):
+        if "display" in score:
+            return str(score["display"])
+        if "sets" in score and isinstance(score["sets"], list):
+            parts = []
+            for s in score["sets"]:
+                if isinstance(s, dict):
+                    a = s.get("home", s.get("player1", s.get("p1", s.get("a"))))
+                    b = s.get("away", s.get("player2", s.get("p2", s.get("b"))))
+                    if a is not None and b is not None:
+                        parts.append(f"{a}:{b}")
+                else:
+                    parts.append(str(s))
+            if parts:
+                return ", ".join(parts)
+        h = score.get("home", score.get("player1", score.get("home_sets")))
+        a = score.get("away", score.get("player2", score.get("away_sets")))
+        if h is not None and a is not None:
+            return f"{h}:{a}"
+        return json.dumps(score, ensure_ascii=False)
+    return str(score)
+
+
+def _extract_rank(obj):
+    if isinstance(obj, dict):
+        for key in ("rank", "ranking", "atp_rank", "wta_rank", "seed"):
+            val = obj.get(key)
+            if isinstance(val, (int, float)) and val > 0:
+                return int(val)
+    return None
+
+
 def fetch_tennis_matches():
     """Pobiera mecze tenisa (na żywo i nadchodzące) z Live Tennis API."""
     api_key = os.environ.get("TENNIS_API_KEY")
@@ -172,6 +227,7 @@ def fetch_tennis_matches():
 
     results = []
     seen_ids = set()
+    logged_sample = False
 
     for url, fallback_status in endpoints:
         try:
@@ -181,15 +237,30 @@ def fetch_tennis_matches():
             continue
 
         raw_items = data if isinstance(data, list) else data.get("matches", data.get("data", []))
+        if raw_items and not logged_sample:
+            print("DEBUG sample tennis JSON:", json.dumps(raw_items[0], ensure_ascii=False)[:600])
+            logged_sample = True
+
         for g in raw_items:
-            raw_id = g.get("id")
-            home_raw = g.get("home_player") or g.get("player1") or g.get("home") or "Zawodnik A"
-            away_raw = g.get("away_player") or g.get("player2") or g.get("away") or "Zawodnik B"
+            raw_id = g.get("id") or g.get("match_id")
 
-            home = home_raw.get("name", "Zawodnik A") if isinstance(home_raw, dict) else str(home_raw)
-            away = away_raw.get("name", "Zawodnik B") if isinstance(away_raw, dict) else str(away_raw)
+            players_list = g.get("players") or g.get("competitors") or []
+            home_raw = (
+                g.get("home_player") or g.get("homePlayer") or g.get("player1") or g.get("player_a")
+                or g.get("home") or (players_list[0] if len(players_list) > 0 else None)
+            )
+            away_raw = (
+                g.get("away_player") or g.get("awayPlayer") or g.get("player2") or g.get("player_b")
+                or g.get("away") or (players_list[1] if len(players_list) > 1 else None)
+            )
 
-            start_raw = g.get("start_time") or g.get("scheduled_at") or g.get("date") or datetime.now(WARSAW_TZ).isoformat()
+            home = _extract_name(home_raw, "Zawodnik A")
+            away = _extract_name(away_raw, "Zawodnik B")
+
+            start_raw = (
+                g.get("start_time") or g.get("startTime") or g.get("scheduled_at")
+                or g.get("scheduledAt") or g.get("date") or datetime.now(WARSAW_TZ).isoformat()
+            )
             try:
                 dt_warsaw = datetime.fromisoformat(str(start_raw).replace("Z", "+00:00")).astimezone(WARSAW_TZ)
                 match_date = dt_warsaw.strftime("%Y-%m-%d")
@@ -211,8 +282,22 @@ def fetch_tennis_matches():
             else:
                 status = "UPCOMING"
 
+            score_str = _format_score(g.get("score"))
+
             winner_raw = g.get("winner")
             winner = "home" if winner_raw in (1, "home", home) else ("away" if winner_raw in (2, "away", away) else None)
+
+            rank_home = _extract_rank(home_raw) or g.get("home_rank") or g.get("player1_rank")
+            rank_away = _extract_rank(away_raw) or g.get("away_rank") or g.get("player2_rank")
+            if rank_home and rank_away:
+                diff = rank_away - rank_home
+                stats_edge = int(max(25, min(75, round(50 + diff * 0.25))))
+                stats_h_txt = f"Ranking: #{rank_home}"
+                stats_a_txt = f"Ranking: #{rank_away}"
+            else:
+                stats_edge = 50
+                stats_h_txt = "Źródło: Live Tennis API (brak rankingu)"
+                stats_a_txt = "Źródło: Live Tennis API (brak rankingu)"
 
             results.append({
                 "id": mid,
@@ -222,7 +307,7 @@ def fetch_tennis_matches():
                 "status": status,
                 "home": home,
                 "away": away,
-                "score": g.get("score"),
+                "score": score_str,
                 "winner": winner,
                 "factors": {
                     "h2h": "brak danych",
@@ -230,9 +315,9 @@ def fetch_tennis_matches():
                     "injuryDelta": 0,
                     "formHome": "",
                     "formAway": "",
-                    "statsHome": "Źródło: Live Tennis API",
-                    "statsAway": "Źródło: Live Tennis API",
-                    "statsEdge": 50,
+                    "statsHome": stats_h_txt,
+                    "statsAway": stats_a_txt,
+                    "statsEdge": stats_edge,
                     "conditionsEdge": 50,
                     "conditionsNote": g.get("surface") or "Standardowe warunki",
                 },
@@ -290,10 +375,14 @@ def main():
             by_id[mid].update({
                 "date": match["date"],
                 "time": match["time"],
+                "home": match["home"],
+                "away": match["away"],
                 "status": match["status"],
                 "score": match["score"],
                 "winner": match["winner"],
             })
+            if by_id[mid].get("factors", {}).get("statsEdge") == 50 and match["factors"].get("statsEdge") != 50:
+                by_id[mid]["factors"] = match["factors"]
         else:
             by_id[mid] = match
 
