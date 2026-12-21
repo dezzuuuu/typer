@@ -9,7 +9,7 @@ WARSAW_TZ = ZoneInfo("Europe/Warsaw")
 
 
 def fetch_json(url, extra_headers=None):
-    headers = {"User-Agent": "ProAnalizaAI/2.7"}
+    headers = {"User-Agent": "ProAnalizaAI/2.8"}
     if extra_headers:
         headers.update(extra_headers)
     req = urllib.request.Request(url, headers=headers)
@@ -211,7 +211,7 @@ def _extract_rank(obj):
 
 
 def fetch_tennis_matches():
-    """Pobiera mecze tenisa z prawdziwą datą startu (scheduled_time) z Live Tennis API."""
+    """Pobiera mecze tenisa (wszystkie dostępne cykle) z Live Tennis API."""
     api_key = os.environ.get("TENNIS_API_KEY")
     if not api_key:
         print("Brak TENNIS_API_KEY — pomijam pobieranie tenisa.")
@@ -219,15 +219,14 @@ def fetch_tennis_matches():
 
     headers = {"Authorization": f"Bearer {api_key}"}
     now_warsaw = datetime.now(WARSAW_TZ)
-    today_str = now_warsaw.strftime("%Y-%m-%d")
-    tomorrow_str = (now_warsaw + timedelta(days=1)).strftime("%Y-%m-%d")
 
     endpoints = [
-        ("https://api.livetennisapi.com/api/public/v1/matches?status=live&limit=50", "LIVE"),
-        ("https://api.livetennisapi.com/api/public/v1/matches?status=upcoming&limit=50", "UPCOMING"),
-        (f"https://api.livetennisapi.com/api/public/v1/fixtures?date={today_str}", "UPCOMING"),
-        (f"https://api.livetennisapi.com/api/public/v1/fixtures?date={tomorrow_str}", "UPCOMING"),
+        ("https://api.livetennisapi.com/api/public/v1/matches?status=live&limit=100", "LIVE"),
+        ("https://api.livetennisapi.com/api/public/v1/matches?status=upcoming&limit=100", "UPCOMING"),
     ]
+    for offset in range(0, 7):
+        d_str = (now_warsaw + timedelta(days=offset)).strftime("%Y-%m-%d")
+        endpoints.append((f"https://api.livetennisapi.com/api/public/v1/fixtures?date={d_str}", "UPCOMING"))
 
     results = []
     seen_ids = set()
@@ -311,6 +310,15 @@ def fetch_tennis_matches():
             if g.get("indoor"):
                 surface = f"{surface} (hala)"
 
+            tour = str(g.get("tour") or "").upper()
+            tournament = g.get("tournament")
+            if isinstance(tournament, dict):
+                tourn_name = tournament.get("name") or ""
+            else:
+                tourn_name = str(tournament or "")
+            label_parts = [p for p in (tour, tourn_name, surface) if p]
+            conditions_note = " • ".join(label_parts) if label_parts else surface
+
             results.append({
                 "id": mid,
                 "date": match_date,
@@ -331,7 +339,7 @@ def fetch_tennis_matches():
                     "statsAway": stats_a_txt,
                     "statsEdge": stats_edge,
                     "conditionsEdge": 50,
-                    "conditionsNote": surface,
+                    "conditionsNote": conditions_note,
                 },
             })
 
@@ -353,7 +361,6 @@ def main():
         print(f"Ostrzeżenie: nie udało się pobrać tabeli NHL: {e}")
 
     existing = load_matches()
-    # Zachowujemy tylko poprawne wpisy NHL (stare błędne wpisy tenisa zostaną odświeżone poniżej)
     by_id = {
         m["id"]: m for m in existing
         if str(m.get("id", "")).startswith("nhl-") and str(m["id"])[4:].isdigit()
