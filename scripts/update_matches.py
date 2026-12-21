@@ -101,7 +101,8 @@ def main():
     by_id = {m["id"]: m for m in existing}
 
     # Pobieramy mecze NHL dla dzisiaj i jutra
-    for d in (today_str, tomorrow_str):
+    yesterday_str = (now_warsaw - timedelta(days=1)).strftime("%Y-%m-%d")
+    for d in (yesterday_str, today_str, tomorrow_str):
         try:
             for match in fetch_nhl_matches(d):
                 mid = match["id"]
