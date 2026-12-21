@@ -293,7 +293,7 @@ def fetch_tennis_matches():
             rank_away = _extract_rank(away_raw) or g.get("away_rank") or g.get("player2_rank")
             if rank_home and rank_away:
                 diff = rank_away - rank_home
-                stats_edge = int(max(25, min(75, round(50 + diff * 0.25))))
+                stats_edge = int(max(20, min(80, round(50 + diff * 1.5))))
                 stats_h_txt = f"Ranking: #{rank_home}"
                 stats_a_txt = f"Ranking: #{rank_away}"
             else:
@@ -343,11 +343,13 @@ def main():
         print(f"Ostrzeżenie: nie udało się pobrać tabeli NHL: {e}")
 
     existing = load_matches()
-    # Zachowujemy poprawne wpisy NHL (numeryczne ID) oraz wszystkie wpisy tenisa
+    # Zachowujemy poprawne wpisy NHL (numeryczne ID) oraz wpisy tenisa bez starych błędów "Zawodnik A"
     by_id = {
         m["id"]: m for m in existing
-        if (str(m.get("id", "")).startswith("nhl-") and str(m["id"])[4:].isdigit())
-        or str(m.get("id", "")).startswith("tennis-")
+        if (
+            (str(m.get("id", "")).startswith("nhl-") and str(m["id"])[4:].isdigit())
+            or (str(m.get("id", "")).startswith("tennis-") and m.get("home") != "Zawodnik A")
+        )
     }
 
     # 1. Aktualizacja NHL
