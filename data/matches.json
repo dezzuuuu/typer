@@ -10,16 +10,16 @@
     "score": null,
     "winner": null,
     "factors": {
-      "h2h": "0-0",
-      "injuries": "Brak danych automatycznych",
+      "h2h": "L10: 1-8-1 vs 4-5-1",
+      "injuries": "Brak automatycznego raportu (uzupełnij ręcznie w razie absencji)",
       "injuryDelta": 0,
-      "formHome": "",
-      "formAway": "",
-      "statsHome": "Źródło: NHL API",
-      "statsAway": "Źródło: NHL API",
-      "statsEdge": 50,
-      "conditionsEdge": 52,
-      "conditionsNote": "Przewaga własnego lodu"
+      "formHome": "P,P,P,P,P",
+      "formAway": "Z,Z,P,P,P",
+      "statsHome": "Gole/mecz: 2.55 | Stracone: 4.32 | Seria: L3",
+      "statsAway": "Gole/mecz: 2.97 | Stracone: 3.35 | Seria: L1",
+      "statsEdge": 24,
+      "conditionsEdge": 54,
+      "conditionsNote": "Przewaga własnego lodu (gospodarz)"
     }
   },
   {
@@ -33,16 +33,16 @@
     "score": null,
     "winner": null,
     "factors": {
-      "h2h": "0-0",
-      "injuries": "Brak danych automatycznych",
+      "h2h": "L10: 7-2-1 vs 3-5-2",
+      "injuries": "Brak automatycznego raportu (uzupełnij ręcznie w razie absencji)",
       "injuryDelta": 0,
-      "formHome": "",
-      "formAway": "",
-      "statsHome": "Źródło: NHL API",
-      "statsAway": "Źródło: NHL API",
-      "statsEdge": 50,
-      "conditionsEdge": 52,
-      "conditionsNote": "Przewaga własnego lodu"
+      "formHome": "Z,Z,Z,Z,P",
+      "formAway": "Z,Z,P,P,P",
+      "statsHome": "Gole/mecz: 3.25 | Stracone: 3.28 | Seria: W5",
+      "statsAway": "Gole/mecz: 2.64 | Stracone: 3.11 | Seria: W1",
+      "statsEdge": 62,
+      "conditionsEdge": 54,
+      "conditionsNote": "Przewaga własnego lodu (gospodarz)"
     }
   },
   {
@@ -56,16 +56,16 @@
     "score": null,
     "winner": null,
     "factors": {
-      "h2h": "0-0",
-      "injuries": "Brak danych automatycznych",
+      "h2h": "L10: 6-2-2 vs 5-4-1",
+      "injuries": "Brak automatycznego raportu (uzupełnij ręcznie w razie absencji)",
       "injuryDelta": 0,
-      "formHome": "",
-      "formAway": "",
-      "statsHome": "Źródło: NHL API",
-      "statsAway": "Źródło: NHL API",
-      "statsEdge": 50,
-      "conditionsEdge": 52,
-      "conditionsNote": "Przewaga własnego lodu"
+      "formHome": "Z,Z,Z,P,P",
+      "formAway": "Z,Z,P,P,P",
+      "statsHome": "Gole/mecz: 3.31 | Stracone: 2.83 | Seria: W1",
+      "statsAway": "Gole/mecz: 3.28 | Stracone: 3.0 | Seria: W2",
+      "statsEdge": 53,
+      "conditionsEdge": 54,
+      "conditionsNote": "Przewaga własnego lodu (gospodarz)"
     }
   },
   {
@@ -79,16 +79,16 @@
     "score": null,
     "winner": null,
     "factors": {
-      "h2h": "0-0",
-      "injuries": "Brak danych automatycznych",
+      "h2h": "L10: 7-3-0 vs 9-1-0",
+      "injuries": "Brak automatycznego raportu (uzupełnij ręcznie w razie absencji)",
       "injuryDelta": 0,
-      "formHome": "",
-      "formAway": "",
-      "statsHome": "Źródło: NHL API",
-      "statsAway": "Źródło: NHL API",
-      "statsEdge": 50,
-      "conditionsEdge": 52,
-      "conditionsNote": "Przewaga własnego lodu"
+      "formHome": "Z,Z,Z,Z,P",
+      "formAway": "Z,Z,Z,Z,P",
+      "statsHome": "Gole/mecz: 3.58 | Stracone: 3.39 | Seria: L2",
+      "statsAway": "Gole/mecz: 3.62 | Stracone: 2.69 | Seria: W3",
+      "statsEdge": 32,
+      "conditionsEdge": 54,
+      "conditionsNote": "Przewaga własnego lodu (gospodarz)"
     }
   },
   {
@@ -102,16 +102,16 @@
     "score": null,
     "winner": null,
     "factors": {
-      "h2h": "0-0",
-      "injuries": "Brak danych automatycznych",
+      "h2h": "L10: 8-2-0 vs 4-4-2",
+      "injuries": "Brak automatycznego raportu (uzupełnij ręcznie w razie absencji)",
       "injuryDelta": 0,
-      "formHome": "",
-      "formAway": "",
-      "statsHome": "Źródło: NHL API",
-      "statsAway": "Źródło: NHL API",
-      "statsEdge": 50,
-      "conditionsEdge": 52,
-      "conditionsNote": "Przewaga własnego lodu"
+      "formHome": "Z,Z,Z,Z,P",
+      "formAway": "Z,Z,P,P,P",
+      "statsHome": "Gole/mecz: 4.06 | Stracone: 2.09 | Seria: W1",
+      "statsAway": "Gole/mecz: 3.17 | Stracone: 3.03 | Seria: L1",
+      "statsEdge": 77,
+      "conditionsEdge": 54,
+      "conditionsNote": "Przewaga własnego lodu (gospodarz)"
     }
   },
   {
@@ -125,16 +125,16 @@
     "score": null,
     "winner": null,
     "factors": {
-      "h2h": "0-0",
-      "injuries": "Brak danych automatycznych",
+      "h2h": "L10: 4-5-1 vs 6-3-1",
+      "injuries": "Brak automatycznego raportu (uzupełnij ręcznie w razie absencji)",
       "injuryDelta": 0,
-      "formHome": "",
-      "formAway": "",
-      "statsHome": "Źródło: NHL API",
-      "statsAway": "Źródło: NHL API",
-      "statsEdge": 50,
-      "conditionsEdge": 52,
-      "conditionsNote": "Przewaga własnego lodu"
+      "formHome": "Z,Z,P,P,P",
+      "formAway": "Z,Z,Z,P,P",
+      "statsHome": "Gole/mecz: 3.11 | Stracone: 3.18 | Seria: L1",
+      "statsAway": "Gole/mecz: 2.87 | Stracone: 3.74 | Seria: W4",
+      "statsEdge": 59,
+      "conditionsEdge": 54,
+      "conditionsNote": "Przewaga własnego lodu (gospodarz)"
     }
   },
   {
@@ -148,16 +148,16 @@
     "score": null,
     "winner": null,
     "factors": {
-      "h2h": "0-0",
-      "injuries": "Brak danych automatycznych",
+      "h2h": "L10: 6-3-1 vs 4-2-4",
+      "injuries": "Brak automatycznego raportu (uzupełnij ręcznie w razie absencji)",
       "injuryDelta": 0,
-      "formHome": "",
-      "formAway": "",
-      "statsHome": "Źródło: NHL API",
-      "statsAway": "Źródło: NHL API",
-      "statsEdge": 50,
-      "conditionsEdge": 52,
-      "conditionsNote": "Przewaga własnego lodu"
+      "formHome": "Z,Z,Z,P,P",
+      "formAway": "Z,Z,P,P,P",
+      "statsHome": "Gole/mecz: 3.47 | Stracone: 2.58 | Seria: OT1",
+      "statsAway": "Gole/mecz: 3.44 | Stracone: 3.06 | Seria: OT3",
+      "statsEdge": 58,
+      "conditionsEdge": 54,
+      "conditionsNote": "Przewaga własnego lodu (gospodarz)"
     }
   },
   {
@@ -171,16 +171,16 @@
     "score": null,
     "winner": null,
     "factors": {
-      "h2h": "0-0",
-      "injuries": "Brak danych automatycznych",
+      "h2h": "L10: 5-3-2 vs 6-2-2",
+      "injuries": "Brak automatycznego raportu (uzupełnij ręcznie w razie absencji)",
       "injuryDelta": 0,
-      "formHome": "",
-      "formAway": "",
-      "statsHome": "Źródło: NHL API",
-      "statsAway": "Źródło: NHL API",
-      "statsEdge": 50,
-      "conditionsEdge": 52,
-      "conditionsNote": "Przewaga własnego lodu"
+      "formHome": "Z,Z,P,P,P",
+      "formAway": "Z,Z,Z,P,P",
+      "statsHome": "Gole/mecz: 3.61 | Stracone: 3.68 | Seria: L2",
+      "statsAway": "Gole/mecz: 3.86 | Stracone: 2.83 | Seria: W1",
+      "statsEdge": 30,
+      "conditionsEdge": 54,
+      "conditionsNote": "Przewaga własnego lodu (gospodarz)"
     }
   },
   {
@@ -194,16 +194,16 @@
     "score": null,
     "winner": null,
     "factors": {
-      "h2h": "0-0",
-      "injuries": "Brak danych automatycznych",
+      "h2h": "L10: 4-3-3 vs 6-4-0",
+      "injuries": "Brak automatycznego raportu (uzupełnij ręcznie w razie absencji)",
       "injuryDelta": 0,
-      "formHome": "",
-      "formAway": "",
-      "statsHome": "Źródło: NHL API",
-      "statsAway": "Źródło: NHL API",
-      "statsEdge": 50,
-      "conditionsEdge": 52,
-      "conditionsNote": "Przewaga własnego lodu"
+      "formHome": "Z,Z,P,P,P",
+      "formAway": "Z,Z,Z,P,P",
+      "statsHome": "Gole/mecz: 2.92 | Stracone: 3.0 | Seria: W1",
+      "statsAway": "Gole/mecz: 3.09 | Stracone: 2.71 | Seria: W1",
+      "statsEdge": 43,
+      "conditionsEdge": 54,
+      "conditionsNote": "Przewaga własnego lodu (gospodarz)"
     }
   },
   {
@@ -217,16 +217,16 @@
     "score": null,
     "winner": null,
     "factors": {
-      "h2h": "0-0",
-      "injuries": "Brak danych automatycznych",
+      "h2h": "L10: 8-2-0 vs 3-7-0",
+      "injuries": "Brak automatycznego raportu (uzupełnij ręcznie w razie absencji)",
       "injuryDelta": 0,
-      "formHome": "",
-      "formAway": "",
-      "statsHome": "Źródło: NHL API",
-      "statsAway": "Źródło: NHL API",
-      "statsEdge": 50,
-      "conditionsEdge": 52,
-      "conditionsNote": "Przewaga własnego lodu"
+      "formHome": "Z,Z,Z,Z,P",
+      "formAway": "Z,Z,P,P,P",
+      "statsHome": "Gole/mecz: 4.05 | Stracone: 2.78 | Seria: L1",
+      "statsAway": "Gole/mecz: 3.36 | Stracone: 3.17 | Seria: L3",
+      "statsEdge": 70,
+      "conditionsEdge": 54,
+      "conditionsNote": "Przewaga własnego lodu (gospodarz)"
     }
   },
   {
@@ -240,16 +240,16 @@
     "score": null,
     "winner": null,
     "factors": {
-      "h2h": "0-0",
-      "injuries": "Brak danych automatycznych",
+      "h2h": "L10: 4-4-2 vs 6-2-2",
+      "injuries": "Brak automatycznego raportu (uzupełnij ręcznie w razie absencji)",
       "injuryDelta": 0,
-      "formHome": "",
-      "formAway": "",
-      "statsHome": "Źródło: NHL API",
-      "statsAway": "Źródło: NHL API",
-      "statsEdge": 50,
-      "conditionsEdge": 52,
-      "conditionsNote": "Przewaga własnego lodu"
+      "formHome": "Z,Z,P,P,P",
+      "formAway": "Z,Z,Z,P,P",
+      "statsHome": "Gole/mecz: 2.92 | Stracone: 2.89 | Seria: W2",
+      "statsAway": "Gole/mecz: 3.21 | Stracone: 2.74 | Seria: W1",
+      "statsEdge": 40,
+      "conditionsEdge": 54,
+      "conditionsNote": "Przewaga własnego lodu (gospodarz)"
     }
   },
   {
@@ -263,16 +263,16 @@
     "score": null,
     "winner": null,
     "factors": {
-      "h2h": "0-0",
-      "injuries": "Brak danych automatycznych",
+      "h2h": "L10: 7-3-0 vs 9-1-0",
+      "injuries": "Brak automatycznego raportu (uzupełnij ręcznie w razie absencji)",
       "injuryDelta": 0,
-      "formHome": "",
-      "formAway": "",
-      "statsHome": "Źródło: NHL API",
-      "statsAway": "Źródło: NHL API",
-      "statsEdge": 50,
-      "conditionsEdge": 52,
-      "conditionsNote": "Przewaga własnego lodu"
+      "formHome": "Z,Z,Z,Z,P",
+      "formAway": "Z,Z,Z,Z,P",
+      "statsHome": "Gole/mecz: 2.74 | Stracone: 3.26 | Seria: W2",
+      "statsAway": "Gole/mecz: 3.62 | Stracone: 2.69 | Seria: W3",
+      "statsEdge": 23,
+      "conditionsEdge": 54,
+      "conditionsNote": "Przewaga własnego lodu (gospodarz)"
     }
   },
   {
@@ -286,16 +286,16 @@
     "score": null,
     "winner": null,
     "factors": {
-      "h2h": "0-0",
-      "injuries": "Brak danych automatycznych",
+      "h2h": "L10: 5-4-1 vs 4-4-2",
+      "injuries": "Brak automatycznego raportu (uzupełnij ręcznie w razie absencji)",
       "injuryDelta": 0,
-      "formHome": "",
-      "formAway": "",
-      "statsHome": "Źródło: NHL API",
-      "statsAway": "Źródło: NHL API",
-      "statsEdge": 50,
-      "conditionsEdge": 52,
-      "conditionsNote": "Przewaga własnego lodu"
+      "formHome": "Z,Z,P,P,P",
+      "formAway": "Z,Z,P,P,P",
+      "statsHome": "Gole/mecz: 3.32 | Stracone: 3.27 | Seria: W2",
+      "statsAway": "Gole/mecz: 2.78 | Stracone: 3.16 | Seria: OT1",
+      "statsEdge": 56,
+      "conditionsEdge": 54,
+      "conditionsNote": "Przewaga własnego lodu (gospodarz)"
     }
   },
   {
@@ -309,16 +309,16 @@
     "score": null,
     "winner": null,
     "factors": {
-      "h2h": "0-0",
-      "injuries": "Brak danych automatycznych",
+      "h2h": "L10: 3-7-0 vs 5-5-0",
+      "injuries": "Brak automatycznego raportu (uzupełnij ręcznie w razie absencji)",
       "injuryDelta": 0,
-      "formHome": "",
-      "formAway": "",
-      "statsHome": "Źródło: NHL API",
-      "statsAway": "Źródło: NHL API",
-      "statsEdge": 50,
-      "conditionsEdge": 52,
-      "conditionsNote": "Przewaga własnego lodu"
+      "formHome": "Z,Z,P,P,P",
+      "formAway": "Z,Z,P,P,P",
+      "statsHome": "Gole/mecz: 2.5 | Stracone: 3.83 | Seria: L1",
+      "statsAway": "Gole/mecz: 2.76 | Stracone: 3.13 | Seria: W5",
+      "statsEdge": 37,
+      "conditionsEdge": 54,
+      "conditionsNote": "Przewaga własnego lodu (gospodarz)"
     }
   },
   {
@@ -332,16 +332,16 @@
     "score": null,
     "winner": null,
     "factors": {
-      "h2h": "0-0",
-      "injuries": "Brak danych automatycznych",
+      "h2h": "L10: 3-5-2 vs 1-8-1",
+      "injuries": "Brak automatycznego raportu (uzupełnij ręcznie w razie absencji)",
       "injuryDelta": 0,
-      "formHome": "",
-      "formAway": "",
-      "statsHome": "Źródło: NHL API",
-      "statsAway": "Źródło: NHL API",
-      "statsEdge": 50,
-      "conditionsEdge": 52,
-      "conditionsNote": "Przewaga własnego lodu"
+      "formHome": "Z,Z,P,P,P",
+      "formAway": "P,P,P,P,P",
+      "statsHome": "Gole/mecz: 2.49 | Stracone: 3.59 | Seria: L1",
+      "statsAway": "Gole/mecz: 2.55 | Stracone: 4.32 | Seria: L3",
+      "statsEdge": 69,
+      "conditionsEdge": 54,
+      "conditionsNote": "Przewaga własnego lodu (gospodarz)"
     }
   },
   {
@@ -355,16 +355,16 @@
     "score": null,
     "winner": null,
     "factors": {
-      "h2h": "0-0",
-      "injuries": "Brak danych automatycznych",
+      "h2h": "L10: 4-5-1 vs 6-2-2",
+      "injuries": "Brak automatycznego raportu (uzupełnij ręcznie w razie absencji)",
       "injuryDelta": 0,
-      "formHome": "",
-      "formAway": "",
-      "statsHome": "Źródło: NHL API",
-      "statsAway": "Źródło: NHL API",
-      "statsEdge": 50,
-      "conditionsEdge": 52,
-      "conditionsNote": "Przewaga własnego lodu"
+      "formHome": "Z,Z,P,P,P",
+      "formAway": "Z,Z,Z,P,P",
+      "statsHome": "Gole/mecz: 2.97 | Stracone: 3.35 | Seria: L1",
+      "statsAway": "Gole/mecz: 3.24 | Stracone: 3.29 | Seria: OT1",
+      "statsEdge": 39,
+      "conditionsEdge": 54,
+      "conditionsNote": "Przewaga własnego lodu (gospodarz)"
     }
   },
   {
@@ -378,16 +378,16 @@
     "score": null,
     "winner": null,
     "factors": {
-      "h2h": "0-0",
-      "injuries": "Brak danych automatycznych",
+      "h2h": "L10: 6-3-1 vs 4-2-4",
+      "injuries": "Brak automatycznego raportu (uzupełnij ręcznie w razie absencji)",
       "injuryDelta": 0,
-      "formHome": "",
-      "formAway": "",
-      "statsHome": "Źródło: NHL API",
-      "statsAway": "Źródło: NHL API",
-      "statsEdge": 50,
-      "conditionsEdge": 52,
-      "conditionsNote": "Przewaga własnego lodu"
+      "formHome": "Z,Z,Z,P,P",
+      "formAway": "Z,Z,P,P,P",
+      "statsHome": "Gole/mecz: 2.87 | Stracone: 3.74 | Seria: W4",
+      "statsAway": "Gole/mecz: 3.44 | Stracone: 3.06 | Seria: OT3",
+      "statsEdge": 31,
+      "conditionsEdge": 54,
+      "conditionsNote": "Przewaga własnego lodu (gospodarz)"
     }
   },
   {
@@ -401,16 +401,16 @@
     "score": null,
     "winner": null,
     "factors": {
-      "h2h": "0-0",
-      "injuries": "Brak danych automatycznych",
+      "h2h": "L10: 7-3-0 vs 7-3-0",
+      "injuries": "Brak automatycznego raportu (uzupełnij ręcznie w razie absencji)",
       "injuryDelta": 0,
-      "formHome": "",
-      "formAway": "",
-      "statsHome": "Źródło: NHL API",
-      "statsAway": "Źródło: NHL API",
-      "statsEdge": 50,
-      "conditionsEdge": 52,
-      "conditionsNote": "Przewaga własnego lodu"
+      "formHome": "Z,Z,Z,Z,P",
+      "formAway": "Z,Z,Z,Z,P",
+      "statsHome": "Gole/mecz: 3.58 | Stracone: 3.39 | Seria: L2",
+      "statsAway": "Gole/mecz: 2.74 | Stracone: 3.26 | Seria: W2",
+      "statsEdge": 59,
+      "conditionsEdge": 54,
+      "conditionsNote": "Przewaga własnego lodu (gospodarz)"
     }
   },
   {
@@ -424,16 +424,16 @@
     "score": null,
     "winner": null,
     "factors": {
-      "h2h": "0-0",
-      "injuries": "Brak danych automatycznych",
+      "h2h": "L10: 3-7-0 vs 4-4-2",
+      "injuries": "Brak automatycznego raportu (uzupełnij ręcznie w razie absencji)",
       "injuryDelta": 0,
-      "formHome": "",
-      "formAway": "",
-      "statsHome": "Źródło: NHL API",
-      "statsAway": "Źródło: NHL API",
+      "formHome": "Z,Z,P,P,P",
+      "formAway": "Z,Z,P,P,P",
+      "statsHome": "Gole/mecz: 3.36 | Stracone: 3.17 | Seria: L3",
+      "statsAway": "Gole/mecz: 2.92 | Stracone: 2.89 | Seria: W2",
       "statsEdge": 50,
-      "conditionsEdge": 52,
-      "conditionsNote": "Przewaga własnego lodu"
+      "conditionsEdge": 54,
+      "conditionsNote": "Przewaga własnego lodu (gospodarz)"
     }
   },
   {
@@ -447,16 +447,16 @@
     "score": null,
     "winner": null,
     "factors": {
-      "h2h": "0-0",
-      "injuries": "Brak danych automatycznych",
+      "h2h": "L10: 7-2-1 vs 8-2-0",
+      "injuries": "Brak automatycznego raportu (uzupełnij ręcznie w razie absencji)",
       "injuryDelta": 0,
-      "formHome": "",
-      "formAway": "",
-      "statsHome": "Źródło: NHL API",
-      "statsAway": "Źródło: NHL API",
-      "statsEdge": 50,
-      "conditionsEdge": 52,
-      "conditionsNote": "Przewaga własnego lodu"
+      "formHome": "Z,Z,Z,Z,P",
+      "formAway": "Z,Z,Z,Z,P",
+      "statsHome": "Gole/mecz: 3.25 | Stracone: 3.28 | Seria: W5",
+      "statsAway": "Gole/mecz: 4.05 | Stracone: 2.78 | Seria: L1",
+      "statsEdge": 30,
+      "conditionsEdge": 54,
+      "conditionsNote": "Przewaga własnego lodu (gospodarz)"
     }
   },
   {
@@ -470,16 +470,16 @@
     "score": null,
     "winner": null,
     "factors": {
-      "h2h": "0-0",
-      "injuries": "Brak danych automatycznych",
+      "h2h": "L10: 4-3-3 vs 2-5-3",
+      "injuries": "Brak automatycznego raportu (uzupełnij ręcznie w razie absencji)",
       "injuryDelta": 0,
-      "formHome": "",
-      "formAway": "",
-      "statsHome": "Źródło: NHL API",
-      "statsAway": "Źródło: NHL API",
-      "statsEdge": 50,
-      "conditionsEdge": 52,
-      "conditionsNote": "Przewaga własnego lodu"
+      "formHome": "Z,Z,P,P,P",
+      "formAway": "Z,P,P,P,P",
+      "statsHome": "Gole/mecz: 2.92 | Stracone: 3.0 | Seria: W1",
+      "statsAway": "Gole/mecz: 2.84 | Stracone: 3.35 | Seria: L2",
+      "statsEdge": 64,
+      "conditionsEdge": 54,
+      "conditionsNote": "Przewaga własnego lodu (gospodarz)"
     }
   },
   {
@@ -493,16 +493,16 @@
     "score": null,
     "winner": null,
     "factors": {
-      "h2h": "0-0",
-      "injuries": "Brak danych automatycznych",
+      "h2h": "L10: 8-2-0 vs 6-3-1",
+      "injuries": "Brak automatycznego raportu (uzupełnij ręcznie w razie absencji)",
       "injuryDelta": 0,
-      "formHome": "",
-      "formAway": "",
-      "statsHome": "Źródło: NHL API",
-      "statsAway": "Źródło: NHL API",
-      "statsEdge": 50,
-      "conditionsEdge": 52,
-      "conditionsNote": "Przewaga własnego lodu"
+      "formHome": "Z,Z,Z,Z,P",
+      "formAway": "Z,Z,Z,P,P",
+      "statsHome": "Gole/mecz: 4.06 | Stracone: 2.09 | Seria: W1",
+      "statsAway": "Gole/mecz: 3.11 | Stracone: 3.42 | Seria: W1",
+      "statsEdge": 80,
+      "conditionsEdge": 54,
+      "conditionsNote": "Przewaga własnego lodu (gospodarz)"
     }
   },
   {
@@ -516,16 +516,16 @@
     "score": null,
     "winner": null,
     "factors": {
-      "h2h": "0-0",
-      "injuries": "Brak danych automatycznych",
+      "h2h": "L10: 5-4-1 vs 3-5-2",
+      "injuries": "Brak automatycznego raportu (uzupełnij ręcznie w razie absencji)",
       "injuryDelta": 0,
-      "formHome": "",
-      "formAway": "",
-      "statsHome": "Źródło: NHL API",
-      "statsAway": "Źródło: NHL API",
-      "statsEdge": 50,
-      "conditionsEdge": 52,
-      "conditionsNote": "Przewaga własnego lodu"
+      "formHome": "Z,Z,P,P,P",
+      "formAway": "Z,Z,P,P,P",
+      "statsHome": "Gole/mecz: 3.28 | Stracone: 3.0 | Seria: W2",
+      "statsAway": "Gole/mecz: 2.64 | Stracone: 3.11 | Seria: W1",
+      "statsEdge": 68,
+      "conditionsEdge": 54,
+      "conditionsNote": "Przewaga własnego lodu (gospodarz)"
     }
   },
   {
@@ -539,16 +539,16 @@
     "score": null,
     "winner": null,
     "factors": {
-      "h2h": "0-0",
-      "injuries": "Brak danych automatycznych",
+      "h2h": "L10: 6-3-1 vs 4-5-1",
+      "injuries": "Brak automatycznego raportu (uzupełnij ręcznie w razie absencji)",
       "injuryDelta": 0,
-      "formHome": "",
-      "formAway": "",
-      "statsHome": "Źródło: NHL API",
-      "statsAway": "Źródło: NHL API",
-      "statsEdge": 50,
-      "conditionsEdge": 52,
-      "conditionsNote": "Przewaga własnego lodu"
+      "formHome": "Z,Z,Z,P,P",
+      "formAway": "Z,Z,P,P,P",
+      "statsHome": "Gole/mecz: 3.47 | Stracone: 2.58 | Seria: OT1",
+      "statsAway": "Gole/mecz: 3.11 | Stracone: 3.18 | Seria: L1",
+      "statsEdge": 69,
+      "conditionsEdge": 54,
+      "conditionsNote": "Przewaga własnego lodu (gospodarz)"
     }
   },
   {
@@ -562,16 +562,16 @@
     "score": null,
     "winner": null,
     "factors": {
-      "h2h": "0-0",
-      "injuries": "Brak danych automatycznych",
+      "h2h": "L10: 6-2-2 vs 4-4-2",
+      "injuries": "Brak automatycznego raportu (uzupełnij ręcznie w razie absencji)",
       "injuryDelta": 0,
-      "formHome": "",
-      "formAway": "",
-      "statsHome": "Źródło: NHL API",
-      "statsAway": "Źródło: NHL API",
-      "statsEdge": 50,
-      "conditionsEdge": 52,
-      "conditionsNote": "Przewaga własnego lodu"
+      "formHome": "Z,Z,Z,P,P",
+      "formAway": "Z,Z,P,P,P",
+      "statsHome": "Gole/mecz: 3.31 | Stracone: 2.83 | Seria: W1",
+      "statsAway": "Gole/mecz: 3.17 | Stracone: 3.03 | Seria: L1",
+      "statsEdge": 55,
+      "conditionsEdge": 54,
+      "conditionsNote": "Przewaga własnego lodu (gospodarz)"
     }
   },
   {
@@ -585,16 +585,16 @@
     "score": null,
     "winner": null,
     "factors": {
-      "h2h": "0-0",
-      "injuries": "Brak danych automatycznych",
+      "h2h": "L10: 3-2-5 vs 6-3-1",
+      "injuries": "Brak automatycznego raportu (uzupełnij ręcznie w razie absencji)",
       "injuryDelta": 0,
-      "formHome": "",
-      "formAway": "",
-      "statsHome": "Źródło: NHL API",
-      "statsAway": "Źródło: NHL API",
-      "statsEdge": 50,
-      "conditionsEdge": 52,
-      "conditionsNote": "Przewaga własnego lodu"
+      "formHome": "Z,Z,P,P,P",
+      "formAway": "Z,Z,Z,P,P",
+      "statsHome": "Gole/mecz: 3.43 | Stracone: 3.66 | Seria: OT3",
+      "statsAway": "Gole/mecz: 2.87 | Stracone: 3.74 | Seria: W4",
+      "statsEdge": 57,
+      "conditionsEdge": 54,
+      "conditionsNote": "Przewaga własnego lodu (gospodarz)"
     }
   },
   {
@@ -608,16 +608,16 @@
     "score": null,
     "winner": null,
     "factors": {
-      "h2h": "0-0",
-      "injuries": "Brak danych automatycznych",
+      "h2h": "L10: 5-3-2 vs 4-2-4",
+      "injuries": "Brak automatycznego raportu (uzupełnij ręcznie w razie absencji)",
       "injuryDelta": 0,
-      "formHome": "",
-      "formAway": "",
-      "statsHome": "Źródło: NHL API",
-      "statsAway": "Źródło: NHL API",
-      "statsEdge": 50,
-      "conditionsEdge": 52,
-      "conditionsNote": "Przewaga własnego lodu"
+      "formHome": "Z,Z,P,P,P",
+      "formAway": "Z,Z,P,P,P",
+      "statsHome": "Gole/mecz: 3.61 | Stracone: 3.68 | Seria: L2",
+      "statsAway": "Gole/mecz: 3.44 | Stracone: 3.06 | Seria: OT3",
+      "statsEdge": 36,
+      "conditionsEdge": 54,
+      "conditionsNote": "Przewaga własnego lodu (gospodarz)"
     }
   },
   {
@@ -631,16 +631,16 @@
     "score": null,
     "winner": null,
     "factors": {
-      "h2h": "0-0",
-      "injuries": "Brak danych automatycznych",
+      "h2h": "L10: 5-4-1 vs 4-5-1",
+      "injuries": "Brak automatycznego raportu (uzupełnij ręcznie w razie absencji)",
       "injuryDelta": 0,
-      "formHome": "",
-      "formAway": "",
-      "statsHome": "Źródło: NHL API",
-      "statsAway": "Źródło: NHL API",
-      "statsEdge": 50,
-      "conditionsEdge": 52,
-      "conditionsNote": "Przewaga własnego lodu"
+      "formHome": "Z,Z,P,P,P",
+      "formAway": "Z,Z,P,P,P",
+      "statsHome": "Gole/mecz: 3.28 | Stracone: 3.0 | Seria: W2",
+      "statsAway": "Gole/mecz: 3.11 | Stracone: 3.18 | Seria: L1",
+      "statsEdge": 58,
+      "conditionsEdge": 54,
+      "conditionsNote": "Przewaga własnego lodu (gospodarz)"
     }
   },
   {
@@ -654,16 +654,16 @@
     "score": null,
     "winner": null,
     "factors": {
-      "h2h": "0-0",
-      "injuries": "Brak danych automatycznych",
+      "h2h": "L10: 6-4-0 vs 3-5-2",
+      "injuries": "Brak automatycznego raportu (uzupełnij ręcznie w razie absencji)",
       "injuryDelta": 0,
-      "formHome": "",
-      "formAway": "",
-      "statsHome": "Źródło: NHL API",
-      "statsAway": "Źródło: NHL API",
-      "statsEdge": 50,
-      "conditionsEdge": 52,
-      "conditionsNote": "Przewaga własnego lodu"
+      "formHome": "Z,Z,Z,P,P",
+      "formAway": "Z,Z,P,P,P",
+      "statsHome": "Gole/mecz: 3.09 | Stracone: 2.71 | Seria: W1",
+      "statsAway": "Gole/mecz: 2.49 | Stracone: 3.59 | Seria: L1",
+      "statsEdge": 74,
+      "conditionsEdge": 54,
+      "conditionsNote": "Przewaga własnego lodu (gospodarz)"
     }
   },
   {
@@ -677,16 +677,16 @@
     "score": null,
     "winner": null,
     "factors": {
-      "h2h": "0-0",
-      "injuries": "Brak danych automatycznych",
+      "h2h": "L10: 6-3-1 vs 4-5-1",
+      "injuries": "Brak automatycznego raportu (uzupełnij ręcznie w razie absencji)",
       "injuryDelta": 0,
-      "formHome": "",
-      "formAway": "",
-      "statsHome": "Źródło: NHL API",
-      "statsAway": "Źródło: NHL API",
-      "statsEdge": 50,
-      "conditionsEdge": 52,
-      "conditionsNote": "Przewaga własnego lodu"
+      "formHome": "Z,Z,Z,P,P",
+      "formAway": "Z,Z,P,P,P",
+      "statsHome": "Gole/mecz: 3.47 | Stracone: 2.58 | Seria: OT1",
+      "statsAway": "Gole/mecz: 2.97 | Stracone: 3.35 | Seria: L1",
+      "statsEdge": 76,
+      "conditionsEdge": 54,
+      "conditionsNote": "Przewaga własnego lodu (gospodarz)"
     }
   },
   {
@@ -700,16 +700,16 @@
     "score": null,
     "winner": null,
     "factors": {
-      "h2h": "0-0",
-      "injuries": "Brak danych automatycznych",
+      "h2h": "L10: 4-4-2 vs 5-4-1",
+      "injuries": "Brak automatycznego raportu (uzupełnij ręcznie w razie absencji)",
       "injuryDelta": 0,
-      "formHome": "",
-      "formAway": "",
-      "statsHome": "Źródło: NHL API",
-      "statsAway": "Źródło: NHL API",
-      "statsEdge": 50,
-      "conditionsEdge": 52,
-      "conditionsNote": "Przewaga własnego lodu"
+      "formHome": "Z,Z,P,P,P",
+      "formAway": "Z,Z,P,P,P",
+      "statsHome": "Gole/mecz: 3.17 | Stracone: 3.03 | Seria: L1",
+      "statsAway": "Gole/mecz: 3.32 | Stracone: 3.27 | Seria: W2",
+      "statsEdge": 53,
+      "conditionsEdge": 54,
+      "conditionsNote": "Przewaga własnego lodu (gospodarz)"
     }
   },
   {
@@ -723,16 +723,16 @@
     "score": null,
     "winner": null,
     "factors": {
-      "h2h": "0-0",
-      "injuries": "Brak danych automatycznych",
+      "h2h": "L10: 4-4-2 vs 3-7-0",
+      "injuries": "Brak automatycznego raportu (uzupełnij ręcznie w razie absencji)",
       "injuryDelta": 0,
-      "formHome": "",
-      "formAway": "",
-      "statsHome": "Źródło: NHL API",
-      "statsAway": "Źródło: NHL API",
+      "formHome": "Z,Z,P,P,P",
+      "formAway": "Z,Z,P,P,P",
+      "statsHome": "Gole/mecz: 2.92 | Stracone: 2.89 | Seria: W2",
+      "statsAway": "Gole/mecz: 3.36 | Stracone: 3.17 | Seria: L3",
       "statsEdge": 50,
-      "conditionsEdge": 52,
-      "conditionsNote": "Przewaga własnego lodu"
+      "conditionsEdge": 54,
+      "conditionsNote": "Przewaga własnego lodu (gospodarz)"
     }
   },
   {
@@ -746,16 +746,16 @@
     "score": null,
     "winner": null,
     "factors": {
-      "h2h": "0-0",
-      "injuries": "Brak danych automatycznych",
+      "h2h": "L10: 4-4-2 vs 8-2-0",
+      "injuries": "Brak automatycznego raportu (uzupełnij ręcznie w razie absencji)",
       "injuryDelta": 0,
-      "formHome": "",
-      "formAway": "",
-      "statsHome": "Źródło: NHL API",
-      "statsAway": "Źródło: NHL API",
-      "statsEdge": 50,
-      "conditionsEdge": 52,
-      "conditionsNote": "Przewaga własnego lodu"
+      "formHome": "Z,Z,P,P,P",
+      "formAway": "Z,Z,Z,Z,P",
+      "statsHome": "Gole/mecz: 2.78 | Stracone: 3.16 | Seria: OT1",
+      "statsAway": "Gole/mecz: 4.05 | Stracone: 2.78 | Seria: L1",
+      "statsEdge": 25,
+      "conditionsEdge": 54,
+      "conditionsNote": "Przewaga własnego lodu (gospodarz)"
     }
   },
   {
@@ -769,16 +769,16 @@
     "score": null,
     "winner": null,
     "factors": {
-      "h2h": "0-0",
-      "injuries": "Brak danych automatycznych",
+      "h2h": "L10: 6-3-1 vs 7-2-1",
+      "injuries": "Brak automatycznego raportu (uzupełnij ręcznie w razie absencji)",
       "injuryDelta": 0,
-      "formHome": "",
-      "formAway": "",
-      "statsHome": "Źródło: NHL API",
-      "statsAway": "Źródło: NHL API",
-      "statsEdge": 50,
-      "conditionsEdge": 52,
-      "conditionsNote": "Przewaga własnego lodu"
+      "formHome": "Z,Z,Z,P,P",
+      "formAway": "Z,Z,Z,Z,P",
+      "statsHome": "Gole/mecz: 3.11 | Stracone: 3.42 | Seria: W1",
+      "statsAway": "Gole/mecz: 3.25 | Stracone: 3.28 | Seria: W5",
+      "statsEdge": 41,
+      "conditionsEdge": 54,
+      "conditionsNote": "Przewaga własnego lodu (gospodarz)"
     }
   },
   {
@@ -792,16 +792,16 @@
     "score": null,
     "winner": null,
     "factors": {
-      "h2h": "0-0",
-      "injuries": "Brak danych automatycznych",
+      "h2h": "L10: 7-3-0 vs 4-3-3",
+      "injuries": "Brak automatycznego raportu (uzupełnij ręcznie w razie absencji)",
       "injuryDelta": 0,
-      "formHome": "",
-      "formAway": "",
-      "statsHome": "Źródło: NHL API",
-      "statsAway": "Źródło: NHL API",
-      "statsEdge": 50,
-      "conditionsEdge": 52,
-      "conditionsNote": "Przewaga własnego lodu"
+      "formHome": "Z,Z,Z,Z,P",
+      "formAway": "Z,Z,P,P,P",
+      "statsHome": "Gole/mecz: 2.74 | Stracone: 3.26 | Seria: W2",
+      "statsAway": "Gole/mecz: 2.92 | Stracone: 3.0 | Seria: W1",
+      "statsEdge": 41,
+      "conditionsEdge": 54,
+      "conditionsNote": "Przewaga własnego lodu (gospodarz)"
     }
   },
   {
@@ -815,16 +815,16 @@
     "score": null,
     "winner": null,
     "factors": {
-      "h2h": "0-0",
-      "injuries": "Brak danych automatycznych",
+      "h2h": "L10: 3-5-2 vs 2-5-3",
+      "injuries": "Brak automatycznego raportu (uzupełnij ręcznie w razie absencji)",
       "injuryDelta": 0,
-      "formHome": "",
-      "formAway": "",
-      "statsHome": "Źródło: NHL API",
-      "statsAway": "Źródło: NHL API",
-      "statsEdge": 50,
-      "conditionsEdge": 52,
-      "conditionsNote": "Przewaga własnego lodu"
+      "formHome": "Z,Z,P,P,P",
+      "formAway": "Z,P,P,P,P",
+      "statsHome": "Gole/mecz: 2.64 | Stracone: 3.11 | Seria: W1",
+      "statsAway": "Gole/mecz: 2.84 | Stracone: 3.35 | Seria: L2",
+      "statsEdge": 52,
+      "conditionsEdge": 54,
+      "conditionsNote": "Przewaga własnego lodu (gospodarz)"
     }
   },
   {
@@ -838,16 +838,16 @@
     "score": null,
     "winner": null,
     "factors": {
-      "h2h": "0-0",
-      "injuries": "Brak danych automatycznych",
+      "h2h": "L10: 4-2-4 vs 8-2-0",
+      "injuries": "Brak automatycznego raportu (uzupełnij ręcznie w razie absencji)",
       "injuryDelta": 0,
-      "formHome": "",
-      "formAway": "",
-      "statsHome": "Źródło: NHL API",
-      "statsAway": "Źródło: NHL API",
-      "statsEdge": 50,
-      "conditionsEdge": 52,
-      "conditionsNote": "Przewaga własnego lodu"
+      "formHome": "Z,Z,P,P,P",
+      "formAway": "Z,Z,Z,Z,P",
+      "statsHome": "Gole/mecz: 3.44 | Stracone: 3.06 | Seria: OT3",
+      "statsAway": "Gole/mecz: 4.06 | Stracone: 2.09 | Seria: W1",
+      "statsEdge": 28,
+      "conditionsEdge": 54,
+      "conditionsNote": "Przewaga własnego lodu (gospodarz)"
     }
   },
   {
@@ -861,16 +861,16 @@
     "score": null,
     "winner": null,
     "factors": {
-      "h2h": "0-0",
-      "injuries": "Brak danych automatycznych",
+      "h2h": "L10: 1-8-1 vs 6-2-2",
+      "injuries": "Brak automatycznego raportu (uzupełnij ręcznie w razie absencji)",
       "injuryDelta": 0,
-      "formHome": "",
-      "formAway": "",
-      "statsHome": "Źródło: NHL API",
-      "statsAway": "Źródło: NHL API",
-      "statsEdge": 50,
-      "conditionsEdge": 52,
-      "conditionsNote": "Przewaga własnego lodu"
+      "formHome": "P,P,P,P,P",
+      "formAway": "Z,Z,Z,P,P",
+      "statsHome": "Gole/mecz: 2.55 | Stracone: 4.32 | Seria: L3",
+      "statsAway": "Gole/mecz: 3.24 | Stracone: 3.29 | Seria: OT1",
+      "statsEdge": 20,
+      "conditionsEdge": 54,
+      "conditionsNote": "Przewaga własnego lodu (gospodarz)"
     }
   },
   {
@@ -884,16 +884,16 @@
     "score": null,
     "winner": null,
     "factors": {
-      "h2h": "0-0",
-      "injuries": "Brak danych automatycznych",
+      "h2h": "L10: 6-2-2 vs 5-4-1",
+      "injuries": "Brak automatycznego raportu (uzupełnij ręcznie w razie absencji)",
       "injuryDelta": 0,
-      "formHome": "",
-      "formAway": "",
-      "statsHome": "Źródło: NHL API",
-      "statsAway": "Źródło: NHL API",
-      "statsEdge": 50,
-      "conditionsEdge": 52,
-      "conditionsNote": "Przewaga własnego lodu"
+      "formHome": "Z,Z,Z,P,P",
+      "formAway": "Z,Z,P,P,P",
+      "statsHome": "Gole/mecz: 3.31 | Stracone: 2.83 | Seria: W1",
+      "statsAway": "Gole/mecz: 3.32 | Stracone: 3.27 | Seria: W2",
+      "statsEdge": 59,
+      "conditionsEdge": 54,
+      "conditionsNote": "Przewaga własnego lodu (gospodarz)"
     }
   },
   {
@@ -907,16 +907,16 @@
     "score": null,
     "winner": null,
     "factors": {
-      "h2h": "0-0",
-      "injuries": "Brak danych automatycznych",
+      "h2h": "L10: 5-5-0 vs 7-3-0",
+      "injuries": "Brak automatycznego raportu (uzupełnij ręcznie w razie absencji)",
       "injuryDelta": 0,
-      "formHome": "",
-      "formAway": "",
-      "statsHome": "Źródło: NHL API",
-      "statsAway": "Źródło: NHL API",
-      "statsEdge": 50,
-      "conditionsEdge": 52,
-      "conditionsNote": "Przewaga własnego lodu"
+      "formHome": "Z,Z,P,P,P",
+      "formAway": "Z,Z,Z,Z,P",
+      "statsHome": "Gole/mecz: 2.76 | Stracone: 3.13 | Seria: W5",
+      "statsAway": "Gole/mecz: 2.74 | Stracone: 3.26 | Seria: W2",
+      "statsEdge": 51,
+      "conditionsEdge": 54,
+      "conditionsNote": "Przewaga własnego lodu (gospodarz)"
     }
   },
   {
@@ -930,34 +930,223 @@
     "score": null,
     "winner": null,
     "factors": {
-      "h2h": "0-0",
-      "injuries": "Brak danych automatycznych",
+      "h2h": "L10: 2-5-3 vs 7-3-0",
+      "injuries": "Brak automatycznego raportu (uzupełnij ręcznie w razie absencji)",
       "injuryDelta": 0,
-      "formHome": "",
-      "formAway": "",
-      "statsHome": "Źródło: NHL API",
-      "statsAway": "Źródło: NHL API",
-      "statsEdge": 50,
-      "conditionsEdge": 52,
-      "conditionsNote": "Przewaga własnego lodu"
+      "formHome": "Z,P,P,P,P",
+      "formAway": "Z,Z,Z,Z,P",
+      "statsHome": "Gole/mecz: 2.84 | Stracone: 3.35 | Seria: L2",
+      "statsAway": "Gole/mecz: 3.58 | Stracone: 3.39 | Seria: L2",
+      "statsEdge": 36,
+      "conditionsEdge": 54,
+      "conditionsNote": "Przewaga własnego lodu (gospodarz)"
     }
   },
   {
-    "id": "nhl-2026-12-21-edm-tor",
+    "id": "nhl-2026020584",
     "date": "2026-12-21",
+    "time": "02:00",
+    "sport": "NHL",
+    "status": "FINISHED",
+    "home": "Colorado Avalanche",
+    "away": "Seattle Kraken",
+    "score": "5:4",
+    "winner": "home",
+    "factors": {
+      "h2h": "L10: 6-2-2 vs 3-2-5",
+      "injuries": "Brak automatycznego raportu (uzupełnij ręcznie w razie absencji)",
+      "injuryDelta": 0,
+      "formHome": "Z,Z,Z,P,P",
+      "formAway": "Z,Z,P,P,P",
+      "statsHome": "Gole/mecz: 3.86 | Stracone: 2.83 | Seria: W1",
+      "statsAway": "Gole/mecz: 3.43 | Stracone: 3.66 | Seria: OT3",
+      "statsEdge": 69,
+      "conditionsEdge": 54,
+      "conditionsNote": "Przewaga własnego lodu (gospodarz)"
+    }
+  },
+  {
+    "id": "nhl-2026020581",
+    "date": "2026-12-21",
+    "time": "01:00",
+    "sport": "NHL",
+    "status": "FINISHED",
+    "home": "New Jersey Devils",
+    "away": "Nashville Predators",
+    "score": "2:3",
+    "winner": "away",
+    "factors": {
+      "h2h": "L10: 8-2-0 vs 5-4-1",
+      "injuries": "Brak automatycznego raportu (uzupełnij ręcznie w razie absencji)",
+      "injuryDelta": 0,
+      "formHome": "Z,Z,Z,Z,P",
+      "formAway": "Z,Z,P,P,P",
+      "statsHome": "Gole/mecz: 4.05 | Stracone: 2.78 | Seria: L1",
+      "statsAway": "Gole/mecz: 3.28 | Stracone: 3.0 | Seria: W2",
+      "statsEdge": 64,
+      "conditionsEdge": 54,
+      "conditionsNote": "Przewaga własnego lodu (gospodarz)"
+    }
+  },
+  {
+    "id": "nhl-2026020582",
+    "date": "2026-12-21",
+    "time": "01:00",
+    "sport": "NHL",
+    "status": "FINISHED",
+    "home": "New York Islanders",
+    "away": "New York Rangers",
+    "score": "4:3",
+    "winner": "home",
+    "factors": {
+      "h2h": "L10: 4-4-2 vs 4-4-2",
+      "injuries": "Brak automatycznego raportu (uzupełnij ręcznie w razie absencji)",
+      "injuryDelta": 0,
+      "formHome": "Z,Z,P,P,P",
+      "formAway": "Z,Z,P,P,P",
+      "statsHome": "Gole/mecz: 2.92 | Stracone: 2.89 | Seria: W2",
+      "statsAway": "Gole/mecz: 2.78 | Stracone: 3.16 | Seria: OT1",
+      "statsEdge": 56,
+      "conditionsEdge": 54,
+      "conditionsNote": "Przewaga własnego lodu (gospodarz)"
+    }
+  },
+  {
+    "id": "nhl-2026020583",
+    "date": "2026-12-21",
+    "time": "01:00",
     "sport": "NHL",
     "status": "FINISHED",
     "home": "Edmonton Oilers",
-    "away": "Toronto Maple Leafs",
-    "score": "4:2",
+    "away": "Anaheim Ducks",
+    "score": "3:2",
     "winner": "home",
-    "modelPrediction": "home",
-    "modelConfidence": 64,
     "factors": {
-      "h2h": "3-2",
-      "injuries": "TOR: brak kluczowego obrońcy (-4%)",
-      "formHome": "Z,Z,P,Z,Z",
-      "formAway": "Z,P,Z,P,Z"
+      "h2h": "L10: 9-1-0 vs 5-3-2",
+      "injuries": "Brak automatycznego raportu (uzupełnij ręcznie w razie absencji)",
+      "injuryDelta": 0,
+      "formHome": "Z,Z,Z,Z,P",
+      "formAway": "Z,Z,P,P,P",
+      "statsHome": "Gole/mecz: 3.62 | Stracone: 2.69 | Seria: W3",
+      "statsAway": "Gole/mecz: 3.61 | Stracone: 3.68 | Seria: L2",
+      "statsEdge": 73,
+      "conditionsEdge": 54,
+      "conditionsNote": "Przewaga własnego lodu (gospodarz)"
+    }
+  },
+  {
+    "id": "nhl-2026020579",
+    "date": "2026-12-21",
+    "time": "00:00",
+    "sport": "NHL",
+    "status": "FINISHED",
+    "home": "Buffalo Sabres",
+    "away": "Los Angeles Kings",
+    "score": "5:2",
+    "winner": "home",
+    "factors": {
+      "h2h": "L10: 7-2-1 vs 4-5-1",
+      "injuries": "Brak automatycznego raportu (uzupełnij ręcznie w razie absencji)",
+      "injuryDelta": 0,
+      "formHome": "Z,Z,Z,Z,P",
+      "formAway": "Z,Z,P,P,P",
+      "statsHome": "Gole/mecz: 3.25 | Stracone: 3.28 | Seria: W5",
+      "statsAway": "Gole/mecz: 2.97 | Stracone: 3.35 | Seria: L1",
+      "statsEdge": 60,
+      "conditionsEdge": 54,
+      "conditionsNote": "Przewaga własnego lodu (gospodarz)"
+    }
+  },
+  {
+    "id": "nhl-2026020578",
+    "date": "2026-12-20",
+    "time": "23:00",
+    "sport": "NHL",
+    "status": "FINISHED",
+    "home": "Detroit Red Wings",
+    "away": "Tampa Bay Lightning",
+    "score": "4:1",
+    "winner": "home",
+    "factors": {
+      "h2h": "L10: 3-5-2 vs 4-4-2",
+      "injuries": "Brak automatycznego raportu (uzupełnij ręcznie w razie absencji)",
+      "injuryDelta": 0,
+      "formHome": "Z,Z,P,P,P",
+      "formAway": "Z,Z,P,P,P",
+      "statsHome": "Gole/mecz: 2.64 | Stracone: 3.11 | Seria: W1",
+      "statsAway": "Gole/mecz: 3.17 | Stracone: 3.03 | Seria: L1",
+      "statsEdge": 34,
+      "conditionsEdge": 54,
+      "conditionsNote": "Przewaga własnego lodu (gospodarz)"
+    }
+  },
+  {
+    "id": "nhl-2026020580",
+    "date": "2026-12-20",
+    "time": "23:00",
+    "sport": "NHL",
+    "status": "FINISHED",
+    "home": "Winnipeg Jets",
+    "away": "Dallas Stars",
+    "score": "3:5",
+    "winner": "away",
+    "factors": {
+      "h2h": "L10: 4-5-1 vs 6-4-0",
+      "injuries": "Brak automatycznego raportu (uzupełnij ręcznie w razie absencji)",
+      "injuryDelta": 0,
+      "formHome": "Z,Z,P,P,P",
+      "formAway": "Z,Z,Z,P,P",
+      "statsHome": "Gole/mecz: 3.11 | Stracone: 3.18 | Seria: L1",
+      "statsAway": "Gole/mecz: 3.09 | Stracone: 2.71 | Seria: W1",
+      "statsEdge": 41,
+      "conditionsEdge": 54,
+      "conditionsNote": "Przewaga własnego lodu (gospodarz)"
+    }
+  },
+  {
+    "id": "nhl-2026020576",
+    "date": "2026-12-20",
+    "time": "19:00",
+    "sport": "NHL",
+    "status": "FINISHED",
+    "home": "Boston Bruins",
+    "away": "Philadelphia Flyers",
+    "score": "1:4",
+    "winner": "away",
+    "factors": {
+      "h2h": "L10: 3-7-0 vs 5-5-0",
+      "injuries": "Brak automatycznego raportu (uzupełnij ręcznie w razie absencji)",
+      "injuryDelta": 0,
+      "formHome": "Z,Z,P,P,P",
+      "formAway": "Z,Z,P,P,P",
+      "statsHome": "Gole/mecz: 3.36 | Stracone: 3.17 | Seria: L3",
+      "statsAway": "Gole/mecz: 2.76 | Stracone: 3.13 | Seria: W5",
+      "statsEdge": 59,
+      "conditionsEdge": 54,
+      "conditionsNote": "Przewaga własnego lodu (gospodarz)"
+    }
+  },
+  {
+    "id": "nhl-2026020577",
+    "date": "2026-12-20",
+    "time": "14:00",
+    "sport": "NHL",
+    "status": "FINISHED",
+    "home": "Chicago Blackhawks",
+    "away": "Ottawa Senators",
+    "score": "2:5",
+    "winner": "away",
+    "factors": {
+      "h2h": "L10: 3-7-0 vs 6-2-2",
+      "injuries": "Brak automatycznego raportu (uzupełnij ręcznie w razie absencji)",
+      "injuryDelta": 0,
+      "formHome": "Z,Z,P,P,P",
+      "formAway": "Z,Z,Z,P,P",
+      "statsHome": "Gole/mecz: 2.5 | Stracone: 3.83 | Seria: L1",
+      "statsAway": "Gole/mecz: 3.21 | Stracone: 2.74 | Seria: W1",
+      "statsEdge": 20,
+      "conditionsEdge": 54,
+      "conditionsNote": "Przewaga własnego lodu (gospodarz)"
     }
   }
 ]
