@@ -9,7 +9,7 @@ WARSAW_TZ = ZoneInfo("Europe/Warsaw")
 
 
 def fetch_json(url, extra_headers=None):
-    headers = {"User-Agent": "ProAnalizaAI/2.8"}
+    headers = {"User-Agent": "ProAnalizaAI/2.9"}
     if extra_headers:
         headers.update(extra_headers)
     req = urllib.request.Request(url, headers=headers)
@@ -211,7 +211,7 @@ def _extract_rank(obj):
 
 
 def fetch_tennis_matches():
-    """Pobiera mecze tenisa (wszystkie dostępne cykle) z Live Tennis API."""
+    """Pobiera mecze tenisa ze wszystkich dostępnych cykli i loguje diagnostykę w Actions."""
     api_key = os.environ.get("TENNIS_API_KEY")
     if not api_key:
         print("Brak TENNIS_API_KEY — pomijam pobieranie tenisa.")
@@ -221,10 +221,13 @@ def fetch_tennis_matches():
     now_warsaw = datetime.now(WARSAW_TZ)
 
     endpoints = [
-        ("https://api.livetennisapi.com/api/public/v1/matches?status=live&limit=100", "LIVE"),
-        ("https://api.livetennisapi.com/api/public/v1/matches?status=upcoming&limit=100", "UPCOMING"),
+        ("https://api.livetennisapi.com/api/public/v1/matches?limit=100", "UPCOMING"),
+        ("https://api.livetennisapi.com/api/public/v1/matches?status=live&limit=50", "LIVE"),
+        ("https://api.livetennisapi.com/api/public/v1/matches?status=upcoming&limit=50", "UPCOMING"),
+        ("https://api.livetennisapi.com/api/public/v1/matches?status=scheduled&limit=50", "UPCOMING"),
+        ("https://api.livetennisapi.com/api/public/v1/matches?status=not_started&limit=50", "UPCOMING"),
     ]
-    for offset in range(0, 7):
+    for offset in range(-1, 10):
         d_str = (now_warsaw + timedelta(days=offset)).strftime("%Y-%m-%d")
         endpoints.append((f"https://api.livetennisapi.com/api/public/v1/fixtures?date={d_str}", "UPCOMING"))
 
@@ -235,15 +238,17 @@ def fetch_tennis_matches():
         try:
             data = fetch_json(url, extra_headers=headers)
         except Exception as e:
-            print(f"Błąd pobierania tenisa ({url}): {e}")
+            print(f"[TENNIS] BŁĄD {url} -> {e}")
             continue
 
         raw_items = data if isinstance(data, list) else data.get("matches", data.get("fixtures", data.get("data", [])))
+        kept_here = 0
+        skipped_no_time = 0
+        skipped_no_name = 0
 
         for g in raw_items:
             raw_id = g.get("id") or g.get("match_id")
 
-            # Live Tennis API zwraca datę startu w polu 'scheduled_time'
             start_raw = (
                 g.get("scheduled_time")
                 or g.get("live_at")
@@ -252,6 +257,7 @@ def fetch_tennis_matches():
                 or g.get("scheduled_at")
             )
             if not start_raw:
+                skipped_no_time += 1
                 continue
 
             try:
@@ -259,6 +265,7 @@ def fetch_tennis_matches():
                 match_date = dt_warsaw.strftime("%Y-%m-%d")
                 match_time = dt_warsaw.strftime("%H:%M")
             except Exception:
+                skipped_no_time += 1
                 continue
 
             players_obj = g.get("players")
@@ -275,6 +282,7 @@ def fetch_tennis_matches():
             home = _extract_name(home_raw, "Zawodnik A")
             away = _extract_name(away_raw, "Zawodnik B")
             if home == "Zawodnik A" or away == "Zawodnik B":
+                skipped_no_name += 1
                 continue
 
             mid = f"tennis-{raw_id}" if raw_id else f"tennis-{match_date}-{home}-{away}"
@@ -283,9 +291,9 @@ def fetch_tennis_matches():
             seen_ids.add(mid)
 
             raw_status = str(g.get("status", fallback_status)).lower()
-            if raw_status in ("completed", "finished", "ended"):
+            if raw_status in ("completed", "finished", "ended", "final"):
                 status = "FINISHED"
-            elif raw_status in ("live", "in_progress"):
+            elif raw_status in ("live", "in_progress", "playing"):
                 status = "LIVE"
             else:
                 status = "UPCOMING"
@@ -311,12 +319,13 @@ def fetch_tennis_matches():
                 surface = f"{surface} (hala)"
 
             tour = str(g.get("tour") or "").upper()
+            tier = str(g.get("tier") or "")
             tournament = g.get("tournament")
             if isinstance(tournament, dict):
                 tourn_name = tournament.get("name") or ""
             else:
                 tourn_name = str(tournament or "")
-            label_parts = [p for p in (tour, tourn_name, surface) if p]
+            label_parts = [p for p in (tour, tier, tourn_name, surface) if p]
             conditions_note = " • ".join(label_parts) if label_parts else surface
 
             results.append({
@@ -342,6 +351,12 @@ def fetch_tennis_matches():
                     "conditionsNote": conditions_note,
                 },
             })
+            kept_here += 1
+
+        print(
+            f"[TENNIS] {url} -> pobrano: {len(raw_items)}, "
+            f"dodano: {kept_here}, brak daty: {skipped_no_time}, brak nazwisk: {skipped_no_name}"
+        )
 
     return results
 
