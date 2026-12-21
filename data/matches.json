@@ -1,0 +1,20 @@
+[
+  {
+    "id": "nhl-2026-12-21-edm-tor",
+    "date": "2026-12-21",
+    "sport": "NHL",
+    "status": "FINISHED",
+    "home": "Edmonton Oilers",
+    "away": "Toronto Maple Leafs",
+    "score": "4:2",
+    "winner": "home",
+    "modelPrediction": "home",
+    "modelConfidence": 64,
+    "factors": {
+      "h2h": "3-2",
+      "injuries": "TOR: brak kluczowego obrońcy (-4%)",
+      "formHome": "Z,Z,P,Z,Z",
+      "formAway": "Z,P,Z,P,Z"
+    }
+  }
+]
