@@ -22,6 +22,8 @@ jobs:
           python-version: "3.11"
 
       - name: Uruchom skrypt aktualizacji
+        env:
+          TENNIS_API_KEY: ${{ secrets.TENNIS_API_KEY }}
         run: python scripts/update_matches.py
 
       - name: Zapisz i wypchnij zmiany (jeśli coś się zmieniło)
