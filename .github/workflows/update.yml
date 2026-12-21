@@ -1,0 +1,33 @@
+name: Aktualizacja historii meczów
+
+on:
+  schedule:
+    # Codziennie o 06:00 UTC (07:00 CET)
+    - cron: "0 6 * * *"
+  workflow_dispatch: # Pozwala uruchomić aktualizację ręcznie przyciskiem w zakładce Actions
+
+permissions:
+  contents: write
+
+jobs:
+  update-data:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Pobierz repozytorium
+        uses: actions/checkout@v4
+
+      - name: Ustaw Pythona
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Uruchom skrypt aktualizacji
+        run: python scripts/update_matches.py
+
+      - name: Zapisz i wypchnij zmiany (jeśli coś się zmieniło)
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/matches.json
+          git diff --staged --quiet || git commit -m "Automatyczna aktualizacja data/matches.json"
+          git push
