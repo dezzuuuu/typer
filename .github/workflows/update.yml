@@ -2,9 +2,9 @@ name: Aktualizacja historii meczów
 
 on:
   schedule:
-    # Codziennie o 06:00 UTC (07:00 CET)
-    - cron: "0 6 * * *"
-  workflow_dispatch: # Pozwala uruchomić aktualizację ręcznie przyciskiem w zakładce Actions
+    # Co 30 minut przez całą dobę (czas UTC)
+    - cron: '*/30 * * * *'
+  workflow_dispatch:
 
 permissions:
   contents: write
