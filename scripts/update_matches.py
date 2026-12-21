@@ -9,7 +9,7 @@ WARSAW_TZ = ZoneInfo("Europe/Warsaw")
 
 
 def fetch_json(url, extra_headers=None):
-    headers = {"User-Agent": "ProAnalizaAI/3.0"}
+    headers = {"User-Agent": "ProAnalizaAI/3.1"}
     if extra_headers:
         headers.update(extra_headers)
     req = urllib.request.Request(url, headers=headers)
@@ -211,7 +211,7 @@ def _extract_rank(obj):
 
 
 def fetch_tennis_matches():
-    """Pobiera mecze tenisa z /matches oraz /fixtures i loguje próbkę z /fixtures."""
+    """Pobiera mecze tenisa z /matches oraz /fixtures z Live Tennis API."""
     api_key = os.environ.get("TENNIS_API_KEY")
     if not api_key:
         print("Brak TENNIS_API_KEY — pomijam pobieranie tenisa.")
@@ -223,14 +223,11 @@ def fetch_tennis_matches():
     endpoints = [
         ("https://api.livetennisapi.com/api/public/v1/matches?status=live&limit=50", "LIVE"),
         ("https://api.livetennisapi.com/api/public/v1/matches?status=upcoming&limit=50", "UPCOMING"),
+        (f"https://api.livetennisapi.com/api/public/v1/fixtures?date={now_warsaw.strftime('%Y-%m-%d')}", "UPCOMING"),
     ]
-    for offset in range(-1, 10):
-        d_str = (now_warsaw + timedelta(days=offset)).strftime("%Y-%m-%d")
-        endpoints.append((f"https://api.livetennisapi.com/api/public/v1/fixtures?date={d_str}", "UPCOMING"))
 
     results = []
     seen_ids = set()
-    logged_fixture = False
 
     for url, fallback_status in endpoints:
         try:
@@ -240,26 +237,20 @@ def fetch_tennis_matches():
             continue
 
         raw_items = data if isinstance(data, list) else data.get("matches", data.get("fixtures", data.get("data", [])))
-        if "fixtures" in url and raw_items and not logged_fixture:
-            print("DEBUG fixture sample:", json.dumps(raw_items[0], ensure_ascii=False)[:800])
-            logged_fixture = True
-
         kept_here = 0
-        skipped_no_time = 0
-        skipped_no_name = 0
 
         for g in raw_items:
-            raw_id = g.get("id") or g.get("match_id")
+            # Wspólne ID między /matches ('id') oraz /fixtures ('match_id')
+            raw_id = g.get("match_id") or g.get("id")
 
             start_raw = (
                 g.get("scheduled_time")
-                or g.get("live_at")
                 or g.get("start_time")
+                or g.get("live_at")
                 or g.get("startTime")
                 or g.get("scheduled_at")
             )
             if not start_raw:
-                skipped_no_time += 1
                 continue
 
             try:
@@ -267,7 +258,6 @@ def fetch_tennis_matches():
                 match_date = dt_warsaw.strftime("%Y-%m-%d")
                 match_time = dt_warsaw.strftime("%H:%M")
             except Exception:
-                skipped_no_time += 1
                 continue
 
             players_obj = g.get("players")
@@ -278,13 +268,12 @@ def fetch_tennis_matches():
                 home_raw = players_obj[0] if len(players_obj) > 0 else None
                 away_raw = players_obj[1] if len(players_obj) > 1 else None
             else:
-                home_raw = g.get("home_player") or g.get("player1") or g.get("home")
-                away_raw = g.get("away_player") or g.get("player2") or g.get("away")
+                home_raw = g.get("player1_name") or g.get("home_player") or g.get("player1") or g.get("home")
+                away_raw = g.get("player2_name") or g.get("away_player") or g.get("player2") or g.get("away")
 
             home = _extract_name(home_raw, "Zawodnik A")
             away = _extract_name(away_raw, "Zawodnik B")
             if home == "Zawodnik A" or away == "Zawodnik B":
-                skipped_no_name += 1
                 continue
 
             mid = f"tennis-{raw_id}" if raw_id else f"tennis-{match_date}-{home}-{away}"
@@ -355,10 +344,7 @@ def fetch_tennis_matches():
             })
             kept_here += 1
 
-        print(
-            f"[TENNIS] {url} -> pobrano: {len(raw_items)}, "
-            f"dodano: {kept_here}, brak daty: {skipped_no_time}, brak nazwisk: {skipped_no_name}"
-        )
+        print(f"[TENNIS] {url} -> pobrano: {len(raw_items)}, dodano: {kept_here}")
 
     return results
 
