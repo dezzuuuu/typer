@@ -9,7 +9,7 @@ WARSAW_TZ = ZoneInfo("Europe/Warsaw")
 
 
 def fetch_json(url, extra_headers=None):
-    headers = {"User-Agent": "ProAnalizaAI/2.6"}
+    headers = {"User-Agent": "ProAnalizaAI/2.7"}
     if extra_headers:
         headers.update(extra_headers)
     req = urllib.request.Request(url, headers=headers)
@@ -48,7 +48,6 @@ def get_standings_map():
         streak_code = row.get("streakCode", "")
         streak_count = row.get("streakCount", 0)
 
-        # Przybliżona seria 5 meczów do wizualizacji (Z/P)
         wins_5 = round((l10_w / max(1, l10_w + l10_l + l10_ot)) * 5)
         form_tokens = ["Z"] * wins_5 + ["P"] * (5 - wins_5)
 
@@ -82,7 +81,6 @@ def build_factors(home_abbrev, away_abbrev, standings):
             "conditionsNote": "Przewaga własnego lodu",
         }
 
-    # Przewaga statystyczna na bazie % punktów i różnicy goli na mecz
     diff_pct = (h["pt_pct"] - a["pt_pct"]) * 100
     diff_goals = ((h["gf_pg"] - h["ga_pg"]) - (a["gf_pg"] - a["ga_pg"])) * 10
     stats_edge = int(max(20, min(80, round(50 + diff_pct * 0.6 + diff_goals * 0.8))))
@@ -213,7 +211,7 @@ def _extract_rank(obj):
 
 
 def fetch_tennis_matches():
-    """Pobiera mecze tenisa z prawdziwą datą startu z Live Tennis API."""
+    """Pobiera mecze tenisa z prawdziwą datą startu (scheduled_time) z Live Tennis API."""
     api_key = os.environ.get("TENNIS_API_KEY")
     if not api_key:
         print("Brak TENNIS_API_KEY — pomijam pobieranie tenisa.")
@@ -233,7 +231,6 @@ def fetch_tennis_matches():
 
     results = []
     seen_ids = set()
-    logged_keys = False
 
     for url, fallback_status in endpoints:
         try:
@@ -243,15 +240,12 @@ def fetch_tennis_matches():
             continue
 
         raw_items = data if isinstance(data, list) else data.get("matches", data.get("fixtures", data.get("data", [])))
-        if raw_items and not logged_keys:
-            print("DEBUG tennis keys:", sorted(raw_items[0].keys()))
-            logged_keys = True
 
         for g in raw_items:
             raw_id = g.get("id") or g.get("match_id")
 
-            # Szukamy wyłącznie prawdziwej daty startu (bez fallbacku na datetime.now()!)
-                start_raw = (
+            # Live Tennis API zwraca datę startu w polu 'scheduled_time'
+            start_raw = (
                 g.get("scheduled_time")
                 or g.get("live_at")
                 or g.get("start_time")
