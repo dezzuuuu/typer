@@ -920,6 +920,52 @@
     }
   },
   {
+    "id": "tennis-204174",
+    "date": "2026-12-21",
+    "time": "20:37",
+    "sport": "TENNIS",
+    "status": "UPCOMING",
+    "home": "Alexander Zverev",
+    "away": "Taylor Fritz",
+    "score": null,
+    "winner": null,
+    "factors": {
+      "h2h": "brak danych",
+      "injuries": "Brak automatycznego raportu",
+      "injuryDelta": 0,
+      "formHome": "",
+      "formAway": "",
+      "statsHome": "Ranking: #1",
+      "statsAway": "Ranking: #9",
+      "statsEdge": 52,
+      "conditionsEdge": 50,
+      "conditionsNote": "hard"
+    }
+  },
+  {
+    "id": "tennis-234133",
+    "date": "2026-12-21",
+    "time": "20:37",
+    "sport": "TENNIS",
+    "status": "UPCOMING",
+    "home": "Learner Tien",
+    "away": "Alex De Minaur",
+    "score": null,
+    "winner": null,
+    "factors": {
+      "h2h": "brak danych",
+      "injuries": "Brak automatycznego raportu",
+      "injuryDelta": 0,
+      "formHome": "",
+      "formAway": "",
+      "statsHome": "Ranking: #22",
+      "statsAway": "Ranking: #11",
+      "statsEdge": 47,
+      "conditionsEdge": 50,
+      "conditionsNote": "hard"
+    }
+  },
+  {
     "id": "tennis-234504",
     "date": "2026-12-21",
     "time": "20:22",
@@ -980,52 +1026,6 @@
       "statsEdge": 50,
       "conditionsEdge": 50,
       "conditionsNote": "Standardowe warunki"
-    }
-  },
-  {
-    "id": "tennis-204174",
-    "date": "2026-12-21",
-    "time": "20:22",
-    "sport": "TENNIS",
-    "status": "UPCOMING",
-    "home": "Zawodnik A",
-    "away": "Zawodnik B",
-    "score": null,
-    "winner": null,
-    "factors": {
-      "h2h": "brak danych",
-      "injuries": "Brak automatycznego raportu",
-      "injuryDelta": 0,
-      "formHome": "",
-      "formAway": "",
-      "statsHome": "Źródło: Live Tennis API",
-      "statsAway": "Źródło: Live Tennis API",
-      "statsEdge": 50,
-      "conditionsEdge": 50,
-      "conditionsNote": "hard"
-    }
-  },
-  {
-    "id": "tennis-234133",
-    "date": "2026-12-21",
-    "time": "20:22",
-    "sport": "TENNIS",
-    "status": "UPCOMING",
-    "home": "Zawodnik A",
-    "away": "Zawodnik B",
-    "score": null,
-    "winner": null,
-    "factors": {
-      "h2h": "brak danych",
-      "injuries": "Brak automatycznego raportu",
-      "injuryDelta": 0,
-      "formHome": "",
-      "formAway": "",
-      "statsHome": "Źródło: Live Tennis API",
-      "statsAway": "Źródło: Live Tennis API",
-      "statsEdge": 50,
-      "conditionsEdge": 50,
-      "conditionsNote": "hard"
     }
   },
   {
