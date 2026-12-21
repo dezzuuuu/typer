@@ -8,8 +8,11 @@ DATA_PATH = os.path.join("data", "matches.json")
 WARSAW_TZ = ZoneInfo("Europe/Warsaw")
 
 
-def fetch_json(url):
-    req = urllib.request.Request(url, headers={"User-Agent": "ProAnalizaAI/2.2"})
+def fetch_json(url, extra_headers=None):
+    headers = {"User-Agent": "ProAnalizaAI/2.4"}
+    if extra_headers:
+        headers.update(extra_headers)
+    req = urllib.request.Request(url, headers=headers)
     with urllib.request.urlopen(req, timeout=20) as resp:
         return json.loads(resp.read().decode("utf-8"))
 
@@ -154,6 +157,90 @@ def fetch_nhl_matches_for_date(date_str, standings):
     return results
 
 
+def fetch_tennis_matches():
+    """Pobiera mecze tenisa (na żywo i nadchodzące) z Live Tennis API."""
+    api_key = os.environ.get("TENNIS_API_KEY")
+    if not api_key:
+        print("Brak TENNIS_API_KEY — pomijam pobieranie tenisa.")
+        return []
+
+    headers = {"Authorization": f"Bearer {api_key}"}
+    endpoints = [
+        ("https://api.livetennisapi.com/api/public/v1/matches?status=live&limit=20", "LIVE"),
+        ("https://api.livetennisapi.com/api/public/v1/matches?status=upcoming&limit=20", "UPCOMING"),
+    ]
+
+    results = []
+    seen_ids = set()
+
+    for url, fallback_status in endpoints:
+        try:
+            data = fetch_json(url, extra_headers=headers)
+        except Exception as e:
+            print(f"Błąd pobierania tenisa ({fallback_status}): {e}")
+            continue
+
+        raw_items = data if isinstance(data, list) else data.get("matches", data.get("data", []))
+        for g in raw_items:
+            raw_id = g.get("id")
+            home_raw = g.get("home_player") or g.get("player1") or g.get("home") or "Zawodnik A"
+            away_raw = g.get("away_player") or g.get("player2") or g.get("away") or "Zawodnik B"
+
+            home = home_raw.get("name", "Zawodnik A") if isinstance(home_raw, dict) else str(home_raw)
+            away = away_raw.get("name", "Zawodnik B") if isinstance(away_raw, dict) else str(away_raw)
+
+            start_raw = g.get("start_time") or g.get("scheduled_at") or g.get("date") or datetime.now(WARSAW_TZ).isoformat()
+            try:
+                dt_warsaw = datetime.fromisoformat(str(start_raw).replace("Z", "+00:00")).astimezone(WARSAW_TZ)
+                match_date = dt_warsaw.strftime("%Y-%m-%d")
+                match_time = dt_warsaw.strftime("%H:%M")
+            except Exception:
+                match_date = datetime.now(WARSAW_TZ).strftime("%Y-%m-%d")
+                match_time = ""
+
+            mid = f"tennis-{raw_id}" if raw_id else f"tennis-{match_date}-{home}-{away}"
+            if mid in seen_ids:
+                continue
+            seen_ids.add(mid)
+
+            raw_status = str(g.get("status", fallback_status)).lower()
+            if raw_status in ("completed", "finished", "ended"):
+                status = "FINISHED"
+            elif raw_status in ("live", "in_progress"):
+                status = "LIVE"
+            else:
+                status = "UPCOMING"
+
+            winner_raw = g.get("winner")
+            winner = "home" if winner_raw in (1, "home", home) else ("away" if winner_raw in (2, "away", away) else None)
+
+            results.append({
+                "id": mid,
+                "date": match_date,
+                "time": match_time,
+                "sport": "TENNIS",
+                "status": status,
+                "home": home,
+                "away": away,
+                "score": g.get("score"),
+                "winner": winner,
+                "factors": {
+                    "h2h": "brak danych",
+                    "injuries": "Brak automatycznego raportu",
+                    "injuryDelta": 0,
+                    "formHome": "",
+                    "formAway": "",
+                    "statsHome": "Źródło: Live Tennis API",
+                    "statsAway": "Źródło: Live Tennis API",
+                    "statsEdge": 50,
+                    "conditionsEdge": 50,
+                    "conditionsNote": g.get("surface") or "Standardowe warunki",
+                },
+            })
+
+    return results
+
+
 def main():
     now_warsaw = datetime.now(WARSAW_TZ)
     dates_to_fetch = [
@@ -169,9 +256,14 @@ def main():
         print(f"Ostrzeżenie: nie udało się pobrać tabeli NHL: {e}")
 
     existing = load_matches()
-    # Zachowujemy tylko wpisy z poprawnym numerycznym ID NHL (usuwa stare przykładowe dane)
-    by_id = {m["id"]: m for m in existing if str(m.get("id", "")).startswith("nhl-") and str(m["id"])[4:].isdigit()}
+    # Zachowujemy poprawne wpisy NHL (numeryczne ID) oraz wszystkie wpisy tenisa
+    by_id = {
+        m["id"]: m for m in existing
+        if (str(m.get("id", "")).startswith("nhl-") and str(m["id"])[4:].isdigit())
+        or str(m.get("id", "")).startswith("tennis-")
+    }
 
+    # 1. Aktualizacja NHL
     for d in dates_to_fetch:
         try:
             for match in fetch_nhl_matches_for_date(d, standings):
@@ -184,7 +276,6 @@ def main():
                         "score": match["score"],
                         "winner": match["winner"],
                     })
-                    # Uzupełniamy statystyki tylko jeśli nie było ręcznych zmian
                     if by_id[mid].get("factors", {}).get("h2h") in ("0-0", "brak danych", None):
                         by_id[mid]["factors"] = match["factors"]
                 else:
@@ -192,9 +283,23 @@ def main():
         except Exception as e:
             print(f"Błąd pobierania NHL dla {d}: {e}")
 
+    # 2. Aktualizacja Tenisa
+    for match in fetch_tennis_matches():
+        mid = match["id"]
+        if mid in by_id:
+            by_id[mid].update({
+                "date": match["date"],
+                "time": match["time"],
+                "status": match["status"],
+                "score": match["score"],
+                "winner": match["winner"],
+            })
+        else:
+            by_id[mid] = match
+
     updated_list = sorted(by_id.values(), key=lambda x: (x["date"], x.get("time", "")), reverse=True)
     save_matches(updated_list)
-    print(f"Zapisano {len(updated_list)} meczów NHL w {DATA_PATH}")
+    print(f"Zapisano {len(updated_list)} meczów (NHL + Tenis) w {DATA_PATH}")
 
 
 if __name__ == "__main__":
