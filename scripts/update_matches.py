@@ -9,7 +9,7 @@ WARSAW_TZ = ZoneInfo("Europe/Warsaw")
 
 
 def fetch_json(url, extra_headers=None):
-    headers = {"User-Agent": "ProAnalizaAI/3.1"}
+    headers = {"User-Agent": "ProAnalizaAI/3.2"}
     if extra_headers:
         headers.update(extra_headers)
     req = urllib.request.Request(url, headers=headers)
@@ -155,6 +155,34 @@ def fetch_nhl_matches_for_date(date_str, standings):
     return results
 
 
+def refresh_stuck_live_nhl(by_id):
+    """Dopytuje konkretny mecz NHL przez gamecenter, jeśli nadal wisi jako LIVE."""
+    for mid, m in by_id.items():
+        if not mid.startswith("nhl-") or m.get("status") != "LIVE":
+            continue
+        game_id = mid[4:]
+        if not game_id.isdigit():
+            continue
+        try:
+            data = fetch_json(f"https://api-web.nhle.com/v1/gamecenter/{game_id}/landing")
+            state = data.get("gameState", "")
+            home_score = data.get("homeTeam", {}).get("score")
+            away_score = data.get("awayTeam", {}).get("score")
+
+            if home_score is not None and away_score is not None:
+                m["score"] = f"{home_score}:{away_score}"
+
+            if state in ("FINAL", "OFF"):
+                m["status"] = "FINISHED"
+                if home_score is not None and away_score is not None:
+                    if home_score > away_score:
+                        m["winner"] = "home"
+                    elif away_score > home_score:
+                        m["winner"] = "away"
+        except Exception as e:
+            print(f"[NHL] Nie udało się odświeżyć meczu LIVE {mid}: {e}")
+
+
 def _extract_name(val, fallback):
     if not val:
         return fallback
@@ -240,7 +268,6 @@ def fetch_tennis_matches():
         kept_here = 0
 
         for g in raw_items:
-            # Wspólne ID między /matches ('id') oraz /fixtures ('match_id')
             raw_id = g.get("match_id") or g.get("id")
 
             start_raw = (
@@ -351,10 +378,10 @@ def fetch_tennis_matches():
 
 def main():
     now_warsaw = datetime.now(WARSAW_TZ)
+    # 2 dni wstecz gwarantuje, że nocne mecze NHL z USA zdążą przejść na FINISHED
     dates_to_fetch = [
-        (now_warsaw - timedelta(days=1)).strftime("%Y-%m-%d"),
-        now_warsaw.strftime("%Y-%m-%d"),
-        (now_warsaw + timedelta(days=1)).strftime("%Y-%m-%d"),
+        (now_warsaw + timedelta(days=offset)).strftime("%Y-%m-%d")
+        for offset in (-2, -1, 0, 1)
     ]
 
     standings = {}
@@ -388,6 +415,9 @@ def main():
                     by_id[mid] = match
         except Exception as e:
             print(f"Błąd pobierania NHL dla {d}: {e}")
+
+    # Dopytaj każdy mecz NHL, który nadal wisi na statusie LIVE
+    refresh_stuck_live_nhl(by_id)
 
     # 2. Aktualizacja Tenisa
     for match in fetch_tennis_matches():
