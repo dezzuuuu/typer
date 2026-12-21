@@ -1369,6 +1369,19 @@
         window.onload = () => {
             renderMatches();
         };
+        async function loadMatchesFromRepo() {
+  try {
+    // ?t= zapobiega cache'owaniu starej wersji pliku przez przeglądarkę
+    const response = await fetch(`./data/matches.json?t=${Date.now()}`);
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    const data = await response.json();
+    // Tutaj podstawiasz wczytane dane do zmiennej aplikacji i odświeżasz widok
+    return data;
+  } catch (err) {
+    console.warn("Nie udało się pobrać data/matches.json (tryb offline/lokalny):", err);
+    return null;
+  }
+}
     </script>
 </body>
 </html>
