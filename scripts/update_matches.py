@@ -9,7 +9,7 @@ WARSAW_TZ = ZoneInfo("Europe/Warsaw")
 
 
 def fetch_json(url, extra_headers=None):
-    headers = {"User-Agent": "ProAnalizaAI/2.5"}
+    headers = {"User-Agent": "ProAnalizaAI/2.6"}
     if extra_headers:
         headers.update(extra_headers)
     req = urllib.request.Request(url, headers=headers)
@@ -213,38 +213,64 @@ def _extract_rank(obj):
 
 
 def fetch_tennis_matches():
-    """Pobiera mecze tenisa (na żywo i nadchodzące) z Live Tennis API."""
+    """Pobiera mecze tenisa z prawdziwą datą startu z Live Tennis API."""
     api_key = os.environ.get("TENNIS_API_KEY")
     if not api_key:
         print("Brak TENNIS_API_KEY — pomijam pobieranie tenisa.")
         return []
 
     headers = {"Authorization": f"Bearer {api_key}"}
+    now_warsaw = datetime.now(WARSAW_TZ)
+    today_str = now_warsaw.strftime("%Y-%m-%d")
+    tomorrow_str = (now_warsaw + timedelta(days=1)).strftime("%Y-%m-%d")
+
     endpoints = [
-        ("https://api.livetennisapi.com/api/public/v1/matches?status=live&limit=20", "LIVE"),
-        ("https://api.livetennisapi.com/api/public/v1/matches?status=upcoming&limit=20", "UPCOMING"),
+        ("https://api.livetennisapi.com/api/public/v1/matches?status=live&limit=50", "LIVE"),
+        ("https://api.livetennisapi.com/api/public/v1/matches?status=upcoming&limit=50", "UPCOMING"),
+        (f"https://api.livetennisapi.com/api/public/v1/fixtures?date={today_str}", "UPCOMING"),
+        (f"https://api.livetennisapi.com/api/public/v1/fixtures?date={tomorrow_str}", "UPCOMING"),
     ]
 
     results = []
     seen_ids = set()
-    logged_sample = False
+    logged_keys = False
 
     for url, fallback_status in endpoints:
         try:
             data = fetch_json(url, extra_headers=headers)
         except Exception as e:
-            print(f"Błąd pobierania tenisa ({fallback_status}): {e}")
+            print(f"Błąd pobierania tenisa ({url}): {e}")
             continue
 
-        raw_items = data if isinstance(data, list) else data.get("matches", data.get("data", []))
-        if raw_items and not logged_sample:
-            print("DEBUG sample tennis JSON:", json.dumps(raw_items[0], ensure_ascii=False)[:600])
-            logged_sample = True
+        raw_items = data if isinstance(data, list) else data.get("matches", data.get("fixtures", data.get("data", [])))
+        if raw_items and not logged_keys:
+            print("DEBUG tennis keys:", sorted(raw_items[0].keys()))
+            logged_keys = True
 
         for g in raw_items:
             raw_id = g.get("id") or g.get("match_id")
 
-            # Poprawna obsługa słownika {"p1": {...}, "p2": {...}} z Live Tennis API
+            # Szukamy wyłącznie prawdziwej daty startu (bez fallbacku na datetime.now()!)
+            start_raw = (
+                g.get("start_time")
+                or g.get("startTime")
+                or g.get("scheduled_at")
+                or g.get("scheduledAt")
+                or g.get("live_at")
+                or g.get("start_at")
+                or g.get("match_date")
+                or g.get("date")
+            )
+            if not start_raw:
+                continue
+
+            try:
+                dt_warsaw = datetime.fromisoformat(str(start_raw).replace("Z", "+00:00")).astimezone(WARSAW_TZ)
+                match_date = dt_warsaw.strftime("%Y-%m-%d")
+                match_time = dt_warsaw.strftime("%H:%M")
+            except Exception:
+                continue
+
             players_obj = g.get("players")
             if isinstance(players_obj, dict):
                 home_raw = players_obj.get("p1") or players_obj.get("home") or players_obj.get("player1")
@@ -258,18 +284,8 @@ def fetch_tennis_matches():
 
             home = _extract_name(home_raw, "Zawodnik A")
             away = _extract_name(away_raw, "Zawodnik B")
-
-            start_raw = (
-                g.get("start_time") or g.get("startTime") or g.get("scheduled_at")
-                or g.get("scheduledAt") or g.get("date") or datetime.now(WARSAW_TZ).isoformat()
-            )
-            try:
-                dt_warsaw = datetime.fromisoformat(str(start_raw).replace("Z", "+00:00")).astimezone(WARSAW_TZ)
-                match_date = dt_warsaw.strftime("%Y-%m-%d")
-                match_time = dt_warsaw.strftime("%H:%M")
-            except Exception:
-                match_date = datetime.now(WARSAW_TZ).strftime("%Y-%m-%d")
-                match_time = ""
+            if home == "Zawodnik A" or away == "Zawodnik B":
+                continue
 
             mid = f"tennis-{raw_id}" if raw_id else f"tennis-{match_date}-{home}-{away}"
             if mid in seen_ids:
@@ -285,7 +301,6 @@ def fetch_tennis_matches():
                 status = "UPCOMING"
 
             score_str = _format_score(g.get("score"))
-
             winner_raw = g.get("winner")
             winner = "home" if winner_raw in (1, "home", home) else ("away" if winner_raw in (2, "away", away) else None)
 
@@ -347,13 +362,10 @@ def main():
         print(f"Ostrzeżenie: nie udało się pobrać tabeli NHL: {e}")
 
     existing = load_matches()
-    # Zachowujemy poprawne wpisy NHL (numeryczne ID) oraz wpisy tenisa bez starych błędów "Zawodnik A"
+    # Zachowujemy tylko poprawne wpisy NHL (stare błędne wpisy tenisa zostaną odświeżone poniżej)
     by_id = {
         m["id"]: m for m in existing
-        if (
-            (str(m.get("id", "")).startswith("nhl-") and str(m["id"])[4:].isdigit())
-            or (str(m.get("id", "")).startswith("tennis-") and m.get("home") != "Zawodnik A")
-        )
+        if str(m.get("id", "")).startswith("nhl-") and str(m["id"])[4:].isdigit()
     }
 
     # 1. Aktualizacja NHL
@@ -376,22 +388,10 @@ def main():
         except Exception as e:
             print(f"Błąd pobierania NHL dla {d}: {e}")
 
-    # 2. Aktualizacja Tenisa (zawsze nadpisuje wyliczenia rankingowe i warunki)
+    # 2. Aktualizacja Tenisa
     for match in fetch_tennis_matches():
         mid = match["id"]
-        if mid in by_id:
-            by_id[mid].update({
-                "date": match["date"],
-                "time": match["time"],
-                "home": match["home"],
-                "away": match["away"],
-                "status": match["status"],
-                "score": match["score"],
-                "winner": match["winner"],
-                "factors": match["factors"],
-            })
-        else:
-            by_id[mid] = match
+        by_id[mid] = match
 
     updated_list = sorted(by_id.values(), key=lambda x: (x["date"], x.get("time", "")), reverse=True)
     save_matches(updated_list)
