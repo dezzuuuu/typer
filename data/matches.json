@@ -922,7 +922,7 @@
   {
     "id": "tennis-204174",
     "date": "2026-12-21",
-    "time": "20:43",
+    "time": "20:48",
     "sport": "TENNIS",
     "status": "UPCOMING",
     "home": "Alexander Zverev",
@@ -930,22 +930,22 @@
     "score": null,
     "winner": null,
     "factors": {
-      "h2h": "brak danych",
+      "h2h": "brak danych (wymagany wyższy plan API)",
       "injuries": "Brak automatycznego raportu",
       "injuryDelta": 0,
       "formHome": "",
       "formAway": "",
       "statsHome": "Ranking: #1",
       "statsAway": "Ranking: #9",
-      "statsEdge": 52,
+      "statsEdge": 62,
       "conditionsEdge": 50,
-      "conditionsNote": "hard"
+      "conditionsNote": "hard (hala)"
     }
   },
   {
     "id": "tennis-234133",
     "date": "2026-12-21",
-    "time": "20:43",
+    "time": "20:48",
     "sport": "TENNIS",
     "status": "UPCOMING",
     "home": "Learner Tien",
@@ -953,16 +953,16 @@
     "score": null,
     "winner": null,
     "factors": {
-      "h2h": "brak danych",
+      "h2h": "brak danych (wymagany wyższy plan API)",
       "injuries": "Brak automatycznego raportu",
       "injuryDelta": 0,
       "formHome": "",
       "formAway": "",
       "statsHome": "Ranking: #22",
       "statsAway": "Ranking: #11",
-      "statsEdge": 47,
+      "statsEdge": 34,
       "conditionsEdge": 50,
-      "conditionsNote": "hard"
+      "conditionsNote": "hard (hala)"
     }
   },
   {
