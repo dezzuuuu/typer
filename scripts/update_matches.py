@@ -251,15 +251,12 @@ def fetch_tennis_matches():
             raw_id = g.get("id") or g.get("match_id")
 
             # Szukamy wyłącznie prawdziwej daty startu (bez fallbacku na datetime.now()!)
-            start_raw = (
-                g.get("start_time")
+                start_raw = (
+                g.get("scheduled_time")
+                or g.get("live_at")
+                or g.get("start_time")
                 or g.get("startTime")
                 or g.get("scheduled_at")
-                or g.get("scheduledAt")
-                or g.get("live_at")
-                or g.get("start_at")
-                or g.get("match_date")
-                or g.get("date")
             )
             if not start_raw:
                 continue
