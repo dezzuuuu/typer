@@ -1311,52 +1311,6 @@
     }
   },
   {
-    "id": "tennis-234594",
-    "date": "2026-12-22",
-    "time": "17:30",
-    "sport": "TENNIS",
-    "status": "LIVE",
-    "home": "Alexey Dubinin / Ruslan Serazhetdinov",
-    "away": "Ali Alshati / Mahmoud Chetouane",
-    "score": "1, 0",
-    "winner": null,
-    "factors": {
-      "h2h": "brak danych (wymagany wyższy plan API)",
-      "injuries": "Brak automatycznego raportu",
-      "injuryDelta": 0,
-      "formHome": "",
-      "formAway": "",
-      "statsHome": "Źródło: Live Tennis API (brak rankingu)",
-      "statsAway": "Źródło: Live Tennis API (brak rankingu)",
-      "statsEdge": 50,
-      "conditionsEdge": 50,
-      "conditionsNote": "ITF • itf_m15 • M15 Monastir 45 • hard"
-    }
-  },
-  {
-    "id": "tennis-234651",
-    "date": "2026-12-22",
-    "time": "17:25",
-    "sport": "TENNIS",
-    "status": "LIVE",
-    "home": "Charlie Swaine",
-    "away": "Jack Curtis",
-    "score": "1, 0",
-    "winner": null,
-    "factors": {
-      "h2h": "brak danych (wymagany wyższy plan API)",
-      "injuries": "Brak automatycznego raportu",
-      "injuryDelta": 0,
-      "formHome": "",
-      "formAway": "",
-      "statsHome": "Źródło: Live Tennis API (brak rankingu)",
-      "statsAway": "Źródło: Live Tennis API (brak rankingu)",
-      "statsEdge": 50,
-      "conditionsEdge": 50,
-      "conditionsNote": "utr • UTR PTT Loughborough Men 01, 13-16 Playoff • Standardowe warunki"
-    }
-  },
-  {
     "id": "tennis-234601",
     "date": "2026-12-22",
     "time": "17:00",
@@ -1633,29 +1587,6 @@
     }
   },
   {
-    "id": "tennis-234579",
-    "date": "2026-12-22",
-    "time": "13:45",
-    "sport": "TENNIS",
-    "status": "FINISHED",
-    "home": "Artemeva/ Zabolotnaia",
-    "away": "Kapcia/ RuoXi",
-    "score": null,
-    "winner": null,
-    "factors": {
-      "h2h": "brak danych (wymagany wyższy plan API)",
-      "injuries": "Brak automatycznego raportu",
-      "injuryDelta": 0,
-      "formHome": "",
-      "formAway": "",
-      "statsHome": "Źródło: Live Tennis API (brak rankingu)",
-      "statsAway": "Źródło: Live Tennis API (brak rankingu)",
-      "statsEdge": 50,
-      "conditionsEdge": 50,
-      "conditionsNote": "ITF_WOMEN_DOUBLES • W15 Monastir 37 • hard"
-    }
-  },
-  {
     "id": "tennis-234599",
     "date": "2026-12-22",
     "time": "13:30",
@@ -1748,52 +1679,6 @@
     }
   },
   {
-    "id": "tennis-234584",
-    "date": "2026-12-22",
-    "time": "11:00",
-    "sport": "TENNIS",
-    "status": "FINISHED",
-    "home": "Gokpinar/ Oktay",
-    "away": "Ciric/ Jovic",
-    "score": null,
-    "winner": null,
-    "factors": {
-      "h2h": "brak danych (wymagany wyższy plan API)",
-      "injuries": "Brak automatycznego raportu",
-      "injuryDelta": 0,
-      "formHome": "",
-      "formAway": "",
-      "statsHome": "Źródło: Live Tennis API (brak rankingu)",
-      "statsAway": "Źródło: Live Tennis API (brak rankingu)",
-      "statsEdge": 50,
-      "conditionsEdge": 50,
-      "conditionsNote": "ITF_MEN_DOUBLES • M15 Antalya 13 • clay"
-    }
-  },
-  {
-    "id": "tennis-234583",
-    "date": "2026-12-22",
-    "time": "10:30",
-    "sport": "TENNIS",
-    "status": "FINISHED",
-    "home": "Kolninov/ Savelov",
-    "away": "Shylov/ Stepanov",
-    "score": null,
-    "winner": null,
-    "factors": {
-      "h2h": "brak danych (wymagany wyższy plan API)",
-      "injuries": "Brak automatycznego raportu",
-      "injuryDelta": 0,
-      "formHome": "",
-      "formAway": "",
-      "statsHome": "Źródło: Live Tennis API (brak rankingu)",
-      "statsAway": "Źródło: Live Tennis API (brak rankingu)",
-      "statsEdge": 50,
-      "conditionsEdge": 50,
-      "conditionsNote": "ITF_MEN_DOUBLES • M15 Antalya 13 • clay"
-    }
-  },
-  {
     "id": "tennis-234567",
     "date": "2026-12-22",
     "time": "10:30",
@@ -1817,13 +1702,13 @@
     }
   },
   {
-    "id": "tennis-234540",
+    "id": "tennis-234564",
     "date": "2026-12-22",
-    "time": "09:00",
+    "time": "09:20",
     "sport": "TENNIS",
     "status": "FINISHED",
-    "home": "D. Petrovic",
-    "away": "N. Madaras",
+    "home": "Ozeki/ Uchijima",
+    "away": "Ingale/ Mundhe",
     "score": null,
     "winner": null,
     "factors": {
@@ -1836,17 +1721,17 @@
       "statsAway": "Źródło: Live Tennis API (brak rankingu)",
       "statsEdge": 50,
       "conditionsEdge": 50,
-      "conditionsNote": "ITF_MEN • M15 Antalya 13 • clay"
+      "conditionsNote": "ITF_WOMEN_DOUBLES • W35 Pune • hard"
     }
   },
   {
-    "id": "tennis-234535",
+    "id": "tennis-234565",
     "date": "2026-12-22",
-    "time": "09:00",
+    "time": "09:05",
     "sport": "TENNIS",
     "status": "FINISHED",
-    "home": "D. Popko",
-    "away": "C. E. Tufekci",
+    "home": "Dandu/ Shah",
+    "away": "Goto/ Kuwata",
     "score": null,
     "winner": null,
     "factors": {
@@ -1859,7 +1744,7 @@
       "statsAway": "Źródło: Live Tennis API (brak rankingu)",
       "statsEdge": 50,
       "conditionsEdge": 50,
-      "conditionsNote": "ITF_MEN • M15 Antalya 13 • clay"
+      "conditionsNote": "ITF_WOMEN_DOUBLES • W35 Pune • hard"
     }
   },
   {
@@ -2116,6 +2001,29 @@
     }
   },
   {
+    "id": "tennis-234590",
+    "date": "2026-12-22",
+    "time": "06:20",
+    "sport": "TENNIS",
+    "status": "FINISHED",
+    "home": "Takahata/ Tanaka",
+    "away": "Matsuda/ Taguchi",
+    "score": null,
+    "winner": null,
+    "factors": {
+      "h2h": "brak danych (wymagany wyższy plan API)",
+      "injuries": "Brak automatycznego raportu",
+      "injuryDelta": 0,
+      "formHome": "",
+      "formAway": "",
+      "statsHome": "Źródło: Live Tennis API (brak rankingu)",
+      "statsAway": "Źródło: Live Tennis API (brak rankingu)",
+      "statsEdge": 50,
+      "conditionsEdge": 50,
+      "conditionsNote": "ITF_MEN_DOUBLES • M15 Bali 5 • hard"
+    }
+  },
+  {
     "id": "tennis-234506",
     "date": "2026-12-22",
     "time": "05:10",
@@ -2238,6 +2146,75 @@
     "status": "FINISHED",
     "home": "Mehrotra/ Statham",
     "away": "Funk/ Mueller",
+    "score": null,
+    "winner": null,
+    "factors": {
+      "h2h": "brak danych (wymagany wyższy plan API)",
+      "injuries": "Brak automatycznego raportu",
+      "injuryDelta": 0,
+      "formHome": "",
+      "formAway": "",
+      "statsHome": "Źródło: Live Tennis API (brak rankingu)",
+      "statsAway": "Źródło: Live Tennis API (brak rankingu)",
+      "statsEdge": 50,
+      "conditionsEdge": 50,
+      "conditionsNote": "ITF_MEN_DOUBLES • M15 Bali 5 • hard"
+    }
+  },
+  {
+    "id": "tennis-234589",
+    "date": "2026-12-22",
+    "time": "05:00",
+    "sport": "TENNIS",
+    "status": "FINISHED",
+    "home": "Alam/ Susanto",
+    "away": "Kurniawan/ Trismuwantara",
+    "score": null,
+    "winner": null,
+    "factors": {
+      "h2h": "brak danych (wymagany wyższy plan API)",
+      "injuries": "Brak automatycznego raportu",
+      "injuryDelta": 0,
+      "formHome": "",
+      "formAway": "",
+      "statsHome": "Źródło: Live Tennis API (brak rankingu)",
+      "statsAway": "Źródło: Live Tennis API (brak rankingu)",
+      "statsEdge": 50,
+      "conditionsEdge": 50,
+      "conditionsNote": "ITF_MEN_DOUBLES • M15 Bali 5 • hard"
+    }
+  },
+  {
+    "id": "tennis-234591",
+    "date": "2026-12-22",
+    "time": "05:00",
+    "sport": "TENNIS",
+    "status": "UPCOMING",
+    "home": "Storch/ Visaya",
+    "away": "Dwi Kurniawan/ Mangunsong",
+    "score": null,
+    "winner": null,
+    "factors": {
+      "h2h": "brak danych (wymagany wyższy plan API)",
+      "injuries": "Brak automatycznego raportu",
+      "injuryDelta": 0,
+      "formHome": "",
+      "formAway": "",
+      "statsHome": "Źródło: Live Tennis API (brak rankingu)",
+      "statsAway": "Źródło: Live Tennis API (brak rankingu)",
+      "statsEdge": 50,
+      "conditionsEdge": 50,
+      "conditionsNote": "ITF_MEN_DOUBLES • M15 Bali 5 • hard"
+    }
+  },
+  {
+    "id": "tennis-234612",
+    "date": "2026-12-22",
+    "time": "05:00",
+    "sport": "TENNIS",
+    "status": "FINISHED",
+    "home": "Asaba/ Vishenchuk Vishenko",
+    "away": "Dwi Kurniawan/ Mangunsong",
     "score": null,
     "winner": null,
     "factors": {
