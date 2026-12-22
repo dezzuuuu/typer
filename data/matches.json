@@ -1334,29 +1334,6 @@
     }
   },
   {
-    "id": "tennis-234650",
-    "date": "2026-12-22",
-    "time": "16:45",
-    "sport": "TENNIS",
-    "status": "LIVE",
-    "home": "Naoto Tomizawa",
-    "away": "Freddy Blaydes",
-    "score": "1, 1",
-    "winner": null,
-    "factors": {
-      "h2h": "brak danych (wymagany wyższy plan API)",
-      "injuries": "Brak automatycznego raportu",
-      "injuryDelta": 0,
-      "formHome": "",
-      "formAway": "",
-      "statsHome": "Ranking: #1548",
-      "statsAway": "Ranking: #1785",
-      "statsEdge": 80,
-      "conditionsEdge": 50,
-      "conditionsNote": "utr • UTR PTT Loughborough Men 01, 13-16 Playoff • Standardowe warunki"
-    }
-  },
-  {
     "id": "tennis-234597",
     "date": "2026-12-22",
     "time": "16:30",
