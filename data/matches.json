@@ -1219,13 +1219,13 @@
     }
   },
   {
-    "id": "tennis-234713",
+    "id": "tennis-234679",
     "date": "2026-12-23",
     "time": "09:30",
     "sport": "TENNIS",
     "status": "UPCOMING",
-    "home": "Iannis Miletich",
-    "away": "Riccardo Di Vita",
+    "home": "Anna Zyryanova",
+    "away": "Lucie Pawlak",
     "score": null,
     "winner": null,
     "factors": {
@@ -1234,11 +1234,11 @@
       "injuryDelta": 0,
       "formHome": "",
       "formAway": "",
-      "statsHome": "Źródło: Live Tennis API (brak rankingu)",
-      "statsAway": "Źródło: Live Tennis API (brak rankingu)",
-      "statsEdge": 50,
+      "statsHome": "Ranking: #818",
+      "statsAway": "Ranking: #1057",
+      "statsEdge": 80,
       "conditionsEdge": 50,
-      "conditionsNote": "ITF • itf_m15 • M15 Antalya 13 • clay"
+      "conditionsNote": "ITF • itf_w15 • W15 Antalya 13 • clay"
     }
   },
   {
@@ -1288,13 +1288,13 @@
     }
   },
   {
-    "id": "tennis-234712",
+    "id": "tennis-234713",
     "date": "2026-12-23",
     "time": "09:30",
     "sport": "TENNIS",
     "status": "UPCOMING",
-    "home": "Daniil Stepanov",
-    "away": "Jannik Soetebier",
+    "home": "Iannis Miletich",
+    "away": "Riccardo Di Vita",
     "score": null,
     "winner": null,
     "factors": {
@@ -1303,34 +1303,11 @@
       "injuryDelta": 0,
       "formHome": "",
       "formAway": "",
-      "statsHome": "Ranking: #2122",
-      "statsAway": "Ranking: #1953",
-      "statsEdge": 20,
+      "statsHome": "Źródło: Live Tennis API (brak rankingu)",
+      "statsAway": "Źródło: Live Tennis API (brak rankingu)",
+      "statsEdge": 50,
       "conditionsEdge": 50,
       "conditionsNote": "ITF • itf_m15 • M15 Antalya 13 • clay"
-    }
-  },
-  {
-    "id": "tennis-234679",
-    "date": "2026-12-23",
-    "time": "09:30",
-    "sport": "TENNIS",
-    "status": "UPCOMING",
-    "home": "Anna Zyryanova",
-    "away": "Lucie Pawlak",
-    "score": null,
-    "winner": null,
-    "factors": {
-      "h2h": "brak danych (wymagany wyższy plan API)",
-      "injuries": "Brak automatycznego raportu",
-      "injuryDelta": 0,
-      "formHome": "",
-      "formAway": "",
-      "statsHome": "Ranking: #818",
-      "statsAway": "Ranking: #1057",
-      "statsEdge": 80,
-      "conditionsEdge": 50,
-      "conditionsNote": "ITF • itf_w15 • W15 Antalya 13 • clay"
     }
   },
   {
@@ -1352,6 +1329,52 @@
       "statsHome": "Źródło: Live Tennis API (brak rankingu)",
       "statsAway": "Źródło: Live Tennis API (brak rankingu)",
       "statsEdge": 50,
+      "conditionsEdge": 50,
+      "conditionsNote": "ITF • itf_m15 • M15 Antalya 13 • clay"
+    }
+  },
+  {
+    "id": "tennis-234680",
+    "date": "2026-12-23",
+    "time": "09:30",
+    "sport": "TENNIS",
+    "status": "UPCOMING",
+    "home": "Anna Snigireva",
+    "away": "Ulyana Romanova",
+    "score": null,
+    "winner": null,
+    "factors": {
+      "h2h": "brak danych (wymagany wyższy plan API)",
+      "injuries": "Brak automatycznego raportu",
+      "injuryDelta": 0,
+      "formHome": "",
+      "formAway": "",
+      "statsHome": "Źródło: Live Tennis API (brak rankingu)",
+      "statsAway": "Źródło: Live Tennis API (brak rankingu)",
+      "statsEdge": 50,
+      "conditionsEdge": 50,
+      "conditionsNote": "ITF • itf_w15 • W15 Antalya 13 • clay"
+    }
+  },
+  {
+    "id": "tennis-234702",
+    "date": "2026-12-23",
+    "time": "09:30",
+    "sport": "TENNIS",
+    "status": "UPCOMING",
+    "home": "Haydar Cem Gokpinar",
+    "away": "Heorhii Shylov",
+    "score": null,
+    "winner": null,
+    "factors": {
+      "h2h": "brak danych (wymagany wyższy plan API)",
+      "injuries": "Brak automatycznego raportu",
+      "injuryDelta": 0,
+      "formHome": "",
+      "formAway": "",
+      "statsHome": "Ranking: #1482",
+      "statsAway": "Ranking: #1138",
+      "statsEdge": 20,
       "conditionsEdge": 50,
       "conditionsNote": "ITF • itf_m15 • M15 Antalya 13 • clay"
     }
@@ -1403,13 +1426,13 @@
     }
   },
   {
-    "id": "tennis-234702",
+    "id": "tennis-234712",
     "date": "2026-12-23",
     "time": "09:30",
     "sport": "TENNIS",
     "status": "UPCOMING",
-    "home": "H. C. Gokpinar",
-    "away": "H. Shylov",
+    "home": "J. Soetebier",
+    "away": "D. Stepanov",
     "score": null,
     "winner": null,
     "factors": {
@@ -1426,13 +1449,13 @@
     }
   },
   {
-    "id": "tennis-234675",
+    "id": "tennis-234665",
     "date": "2026-12-23",
-    "time": "09:00",
+    "time": "09:15",
     "sport": "TENNIS",
     "status": "UPCOMING",
-    "home": "Ksenia Krupenina",
-    "away": "Duru Soke",
+    "home": "Egor Agafonov",
+    "away": "Hao Sheng Koay",
     "score": null,
     "winner": null,
     "factors": {
@@ -1441,44 +1464,21 @@
       "injuryDelta": 0,
       "formHome": "",
       "formAway": "",
-      "statsHome": "Ranking: #1415",
-      "statsAway": "Ranking: #722",
-      "statsEdge": 20,
-      "conditionsEdge": 50,
-      "conditionsNote": "ITF • itf_w15 • W15 Antalya 13 • clay"
-    }
-  },
-  {
-    "id": "tennis-234724",
-    "date": "2026-12-23",
-    "time": "09:00",
-    "sport": "TENNIS",
-    "status": "UPCOMING",
-    "home": "Nicolas Robert",
-    "away": "Roan Jones",
-    "score": null,
-    "winner": null,
-    "factors": {
-      "h2h": "brak danych (wymagany wyższy plan API)",
-      "injuries": "Brak automatycznego raportu",
-      "injuryDelta": 0,
-      "formHome": "",
-      "formAway": "",
-      "statsHome": "Ranking: #864",
-      "statsAway": "Ranking: #1018",
+      "statsHome": "Ranking: #1073",
+      "statsAway": "Ranking: #1674",
       "statsEdge": 80,
       "conditionsEdge": 50,
-      "conditionsNote": "ITF • itf_m15 • M15 Monastir 45 • hard"
+      "conditionsNote": "ITF • itf_m15 • M15 Bali 5 • hard"
     }
   },
   {
-    "id": "tennis-234728",
+    "id": "tennis-234666",
     "date": "2026-12-23",
-    "time": "09:00",
+    "time": "09:15",
     "sport": "TENNIS",
     "status": "UPCOMING",
-    "home": "Remy Dugardin",
-    "away": "Arin Pallegar",
+    "home": "Oleg Prihodko",
+    "away": "Kazuma Karl Lee",
     "score": null,
     "winner": null,
     "factors": {
@@ -1487,126 +1487,11 @@
       "injuryDelta": 0,
       "formHome": "",
       "formAway": "",
-      "statsHome": "Źródło: Live Tennis API (brak rankingu)",
-      "statsAway": "Źródło: Live Tennis API (brak rankingu)",
-      "statsEdge": 50,
-      "conditionsEdge": 50,
-      "conditionsNote": "ITF • itf_m15 • M15 Monastir 45 • hard"
-    }
-  },
-  {
-    "id": "tennis-234701",
-    "date": "2026-12-23",
-    "time": "09:00",
-    "sport": "TENNIS",
-    "status": "UPCOMING",
-    "home": "Arda Azkara",
-    "away": "Miroslav Morozov",
-    "score": null,
-    "winner": null,
-    "factors": {
-      "h2h": "brak danych (wymagany wyższy plan API)",
-      "injuries": "Brak automatycznego raportu",
-      "injuryDelta": 0,
-      "formHome": "",
-      "formAway": "",
-      "statsHome": "Źródło: Live Tennis API (brak rankingu)",
-      "statsAway": "Źródło: Live Tennis API (brak rankingu)",
-      "statsEdge": 50,
-      "conditionsEdge": 50,
-      "conditionsNote": "ITF • itf_m15 • M15 Antalya 13 • clay"
-    }
-  },
-  {
-    "id": "tennis-234693",
-    "date": "2026-12-23",
-    "time": "09:00",
-    "sport": "TENNIS",
-    "status": "UPCOMING",
-    "home": "Amarni Banks",
-    "away": "Min Young Choi",
-    "score": null,
-    "winner": null,
-    "factors": {
-      "h2h": "brak danych (wymagany wyższy plan API)",
-      "injuries": "Brak automatycznego raportu",
-      "injuryDelta": 0,
-      "formHome": "",
-      "formAway": "",
-      "statsHome": "Źródło: Live Tennis API (brak rankingu)",
-      "statsAway": "Źródło: Live Tennis API (brak rankingu)",
-      "statsEdge": 50,
-      "conditionsEdge": 50,
-      "conditionsNote": "ITF • itf_w15 • W15 Monastir 37 • hard"
-    }
-  },
-  {
-    "id": "tennis-234689",
-    "date": "2026-12-23",
-    "time": "09:00",
-    "sport": "TENNIS",
-    "status": "UPCOMING",
-    "home": "Ada Kumru",
-    "away": "Ke Ren",
-    "score": null,
-    "winner": null,
-    "factors": {
-      "h2h": "brak danych (wymagany wyższy plan API)",
-      "injuries": "Brak automatycznego raportu",
-      "injuryDelta": 0,
-      "formHome": "",
-      "formAway": "",
-      "statsHome": "Ranking: #792",
-      "statsAway": "Ranking: #1250",
+      "statsHome": "Ranking: #461",
+      "statsAway": "Ranking: #1693",
       "statsEdge": 80,
       "conditionsEdge": 50,
-      "conditionsNote": "ITF • itf_w15 • W15 Monastir 37 • hard"
-    }
-  },
-  {
-    "id": "tennis-234714",
-    "date": "2026-12-23",
-    "time": "09:00",
-    "sport": "TENNIS",
-    "status": "UPCOMING",
-    "home": "Nicolas Tepmahc",
-    "away": "Sydney Zick",
-    "score": null,
-    "winner": null,
-    "factors": {
-      "h2h": "brak danych (wymagany wyższy plan API)",
-      "injuries": "Brak automatycznego raportu",
-      "injuryDelta": 0,
-      "formHome": "",
-      "formAway": "",
-      "statsHome": "Ranking: #616",
-      "statsAway": "Ranking: #1097",
-      "statsEdge": 80,
-      "conditionsEdge": 50,
-      "conditionsNote": "ITF • itf_m15 • M15 Monastir 45 • hard"
-    }
-  },
-  {
-    "id": "tennis-234711",
-    "date": "2026-12-23",
-    "time": "09:00",
-    "sport": "TENNIS",
-    "status": "UPCOMING",
-    "home": "Denis Klok",
-    "away": "Gokberk Saritas",
-    "score": null,
-    "winner": null,
-    "factors": {
-      "h2h": "brak danych (wymagany wyższy plan API)",
-      "injuries": "Brak automatycznego raportu",
-      "injuryDelta": 0,
-      "formHome": "",
-      "formAway": "",
-      "statsHome": "Ranking: #853",
-      "statsAway": "Ranking: #2313",
-      "statsEdge": 80,
-      "conditionsEdge": 50,
-      "conditionsNote": "ITF • itf_m15 • M15 Antalya 13 • clay"
+      "conditionsNote": "ITF • itf_m15 • M15 Bali 5 • hard"
     }
   },
   {
@@ -1633,13 +1518,13 @@
     }
   },
   {
-    "id": "tennis-234698",
+    "id": "tennis-234675",
     "date": "2026-12-23",
     "time": "09:00",
     "sport": "TENNIS",
     "status": "UPCOMING",
-    "home": "Ma RuoXi",
-    "away": "Mathilde Ngijol-Carre",
+    "home": "Ksenia Krupenina",
+    "away": "Duru Soke",
     "score": null,
     "winner": null,
     "factors": {
@@ -1648,11 +1533,34 @@
       "injuryDelta": 0,
       "formHome": "",
       "formAway": "",
-      "statsHome": "Ranking: #1150",
-      "statsAway": "Ranking: #1468",
+      "statsHome": "Ranking: #1415",
+      "statsAway": "Ranking: #722",
+      "statsEdge": 20,
+      "conditionsEdge": 50,
+      "conditionsNote": "ITF • itf_w15 • W15 Antalya 13 • clay"
+    }
+  },
+  {
+    "id": "tennis-234714",
+    "date": "2026-12-23",
+    "time": "09:00",
+    "sport": "TENNIS",
+    "status": "UPCOMING",
+    "home": "Nicolas Tepmahc",
+    "away": "Sydney Zick",
+    "score": null,
+    "winner": null,
+    "factors": {
+      "h2h": "brak danych (wymagany wyższy plan API)",
+      "injuries": "Brak automatycznego raportu",
+      "injuryDelta": 0,
+      "formHome": "",
+      "formAway": "",
+      "statsHome": "Ranking: #616",
+      "statsAway": "Ranking: #1097",
       "statsEdge": 80,
       "conditionsEdge": 50,
-      "conditionsNote": "ITF • itf_w15 • W15 Monastir 37 • hard"
+      "conditionsNote": "ITF • itf_m15 • M15 Monastir 45 • hard"
     }
   },
   {
@@ -1679,6 +1587,121 @@
     }
   },
   {
+    "id": "tennis-234671",
+    "date": "2026-12-23",
+    "time": "09:00",
+    "sport": "TENNIS",
+    "status": "UPCOMING",
+    "home": "Yu Tanaka",
+    "away": "Pierre Yves Bailly",
+    "score": null,
+    "winner": null,
+    "factors": {
+      "h2h": "brak danych (wymagany wyższy plan API)",
+      "injuries": "Brak automatycznego raportu",
+      "injuryDelta": 0,
+      "formHome": "",
+      "formAway": "",
+      "statsHome": "Ranking: #1723",
+      "statsAway": "Ranking: #975",
+      "statsEdge": 20,
+      "conditionsEdge": 50,
+      "conditionsNote": "ITF • itf_m15 • M15 Bali 5 • hard"
+    }
+  },
+  {
+    "id": "tennis-234724",
+    "date": "2026-12-23",
+    "time": "09:00",
+    "sport": "TENNIS",
+    "status": "UPCOMING",
+    "home": "Nicolas Robert",
+    "away": "Roan Jones",
+    "score": null,
+    "winner": null,
+    "factors": {
+      "h2h": "brak danych (wymagany wyższy plan API)",
+      "injuries": "Brak automatycznego raportu",
+      "injuryDelta": 0,
+      "formHome": "",
+      "formAway": "",
+      "statsHome": "Ranking: #864",
+      "statsAway": "Ranking: #1018",
+      "statsEdge": 80,
+      "conditionsEdge": 50,
+      "conditionsNote": "ITF • itf_m15 • M15 Monastir 45 • hard"
+    }
+  },
+  {
+    "id": "tennis-234670",
+    "date": "2026-12-23",
+    "time": "09:00",
+    "sport": "TENNIS",
+    "status": "UPCOMING",
+    "home": "Filip Peliwo",
+    "away": "Dmitry Dolzhenkov",
+    "score": null,
+    "winner": null,
+    "factors": {
+      "h2h": "brak danych (wymagany wyższy plan API)",
+      "injuries": "Brak automatycznego raportu",
+      "injuryDelta": 0,
+      "formHome": "",
+      "formAway": "",
+      "statsHome": "Ranking: #574",
+      "statsAway": "Ranking: #1388",
+      "statsEdge": 80,
+      "conditionsEdge": 50,
+      "conditionsNote": "ITF • itf_m15 • M15 Bali 5 • hard"
+    }
+  },
+  {
+    "id": "tennis-234711",
+    "date": "2026-12-23",
+    "time": "09:00",
+    "sport": "TENNIS",
+    "status": "UPCOMING",
+    "home": "Denis Klok",
+    "away": "Gokberk Saritas",
+    "score": null,
+    "winner": null,
+    "factors": {
+      "h2h": "brak danych (wymagany wyższy plan API)",
+      "injuries": "Brak automatycznego raportu",
+      "injuryDelta": 0,
+      "formHome": "",
+      "formAway": "",
+      "statsHome": "Ranking: #853",
+      "statsAway": "Ranking: #2313",
+      "statsEdge": 80,
+      "conditionsEdge": 50,
+      "conditionsNote": "ITF • itf_m15 • M15 Antalya 13 • clay"
+    }
+  },
+  {
+    "id": "tennis-234689",
+    "date": "2026-12-23",
+    "time": "09:00",
+    "sport": "TENNIS",
+    "status": "UPCOMING",
+    "home": "Ada Kumru",
+    "away": "Ke Ren",
+    "score": null,
+    "winner": null,
+    "factors": {
+      "h2h": "brak danych (wymagany wyższy plan API)",
+      "injuries": "Brak automatycznego raportu",
+      "injuryDelta": 0,
+      "formHome": "",
+      "formAway": "",
+      "statsHome": "Ranking: #792",
+      "statsAway": "Ranking: #1250",
+      "statsEdge": 80,
+      "conditionsEdge": 50,
+      "conditionsNote": "ITF • itf_w15 • W15 Monastir 37 • hard"
+    }
+  },
+  {
     "id": "tennis-234676",
     "date": "2026-12-23",
     "time": "09:00",
@@ -1702,6 +1725,52 @@
     }
   },
   {
+    "id": "tennis-234693",
+    "date": "2026-12-23",
+    "time": "09:00",
+    "sport": "TENNIS",
+    "status": "UPCOMING",
+    "home": "Amarni Banks",
+    "away": "Min Young Choi",
+    "score": null,
+    "winner": null,
+    "factors": {
+      "h2h": "brak danych (wymagany wyższy plan API)",
+      "injuries": "Brak automatycznego raportu",
+      "injuryDelta": 0,
+      "formHome": "",
+      "formAway": "",
+      "statsHome": "Źródło: Live Tennis API (brak rankingu)",
+      "statsAway": "Źródło: Live Tennis API (brak rankingu)",
+      "statsEdge": 50,
+      "conditionsEdge": 50,
+      "conditionsNote": "ITF • itf_w15 • W15 Monastir 37 • hard"
+    }
+  },
+  {
+    "id": "tennis-234701",
+    "date": "2026-12-23",
+    "time": "09:00",
+    "sport": "TENNIS",
+    "status": "UPCOMING",
+    "home": "Arda Azkara",
+    "away": "Miroslav Morozov",
+    "score": null,
+    "winner": null,
+    "factors": {
+      "h2h": "brak danych (wymagany wyższy plan API)",
+      "injuries": "Brak automatycznego raportu",
+      "injuryDelta": 0,
+      "formHome": "",
+      "formAway": "",
+      "statsHome": "Źródło: Live Tennis API (brak rankingu)",
+      "statsAway": "Źródło: Live Tennis API (brak rankingu)",
+      "statsEdge": 50,
+      "conditionsEdge": 50,
+      "conditionsNote": "ITF • itf_m15 • M15 Antalya 13 • clay"
+    }
+  },
+  {
     "id": "tennis-234707",
     "date": "2026-12-23",
     "time": "09:00",
@@ -1722,6 +1791,52 @@
       "statsEdge": 80,
       "conditionsEdge": 50,
       "conditionsNote": "ITF • itf_m15 • M15 Antalya 13 • clay"
+    }
+  },
+  {
+    "id": "tennis-234728",
+    "date": "2026-12-23",
+    "time": "09:00",
+    "sport": "TENNIS",
+    "status": "UPCOMING",
+    "home": "Remy Dugardin",
+    "away": "Arin Pallegar",
+    "score": null,
+    "winner": null,
+    "factors": {
+      "h2h": "brak danych (wymagany wyższy plan API)",
+      "injuries": "Brak automatycznego raportu",
+      "injuryDelta": 0,
+      "formHome": "",
+      "formAway": "",
+      "statsHome": "Źródło: Live Tennis API (brak rankingu)",
+      "statsAway": "Źródło: Live Tennis API (brak rankingu)",
+      "statsEdge": 50,
+      "conditionsEdge": 50,
+      "conditionsNote": "ITF • itf_m15 • M15 Monastir 45 • hard"
+    }
+  },
+  {
+    "id": "tennis-234698",
+    "date": "2026-12-23",
+    "time": "09:00",
+    "sport": "TENNIS",
+    "status": "UPCOMING",
+    "home": "Ma RuoXi",
+    "away": "Mathilde Ngijol-Carre",
+    "score": null,
+    "winner": null,
+    "factors": {
+      "h2h": "brak danych (wymagany wyższy plan API)",
+      "injuries": "Brak automatycznego raportu",
+      "injuryDelta": 0,
+      "formHome": "",
+      "formAway": "",
+      "statsHome": "Ranking: #1150",
+      "statsAway": "Ranking: #1468",
+      "statsEdge": 80,
+      "conditionsEdge": 50,
+      "conditionsNote": "ITF • itf_w15 • W15 Monastir 37 • hard"
     }
   },
   {
@@ -1771,29 +1886,6 @@
     }
   },
   {
-    "id": "tennis-234682",
-    "date": "2026-12-23",
-    "time": "09:00",
-    "sport": "TENNIS",
-    "status": "UPCOMING",
-    "home": "Sophia Ksandinov",
-    "away": "Laura Boehner",
-    "score": null,
-    "winner": null,
-    "factors": {
-      "h2h": "brak danych (wymagany wyższy plan API)",
-      "injuries": "Brak automatycznego raportu",
-      "injuryDelta": 0,
-      "formHome": "",
-      "formAway": "",
-      "statsHome": "Ranking: #1226",
-      "statsAway": "Ranking: #897",
-      "statsEdge": 20,
-      "conditionsEdge": 50,
-      "conditionsNote": "ITF • itf_w15 • W15 Antalya 13 • clay"
-    }
-  },
-  {
     "id": "tennis-234719",
     "date": "2026-12-23",
     "time": "09:00",
@@ -1817,13 +1909,13 @@
     }
   },
   {
-    "id": "tennis-234627",
+    "id": "tennis-234682",
     "date": "2026-12-23",
-    "time": "08:00",
+    "time": "09:00",
     "sport": "TENNIS",
     "status": "UPCOMING",
-    "home": "Ikumi Yamazaki",
-    "away": "Jennifer Luikham",
+    "home": "Sophia Ksandinov",
+    "away": "Laura Boehner",
     "score": null,
     "winner": null,
     "factors": {
@@ -1832,21 +1924,21 @@
       "injuryDelta": 0,
       "formHome": "",
       "formAway": "",
-      "statsHome": "Ranking: #659",
-      "statsAway": "Ranking: #1237",
-      "statsEdge": 80,
+      "statsHome": "Ranking: #1226",
+      "statsAway": "Ranking: #897",
+      "statsEdge": 20,
       "conditionsEdge": 50,
-      "conditionsNote": "ITF • itf_w35 • W35 Pune • hard"
+      "conditionsNote": "ITF • itf_w15 • W15 Antalya 13 • clay"
     }
   },
   {
-    "id": "tennis-234671",
+    "id": "tennis-234672",
     "date": "2026-12-23",
     "time": "08:00",
     "sport": "TENNIS",
     "status": "UPCOMING",
-    "home": "Yu Tanaka",
-    "away": "Pierre Yves Bailly",
+    "home": "Sasikumar Mukund",
+    "away": "Evgenii Tiurnev",
     "score": null,
     "winner": null,
     "factors": {
@@ -1855,9 +1947,9 @@
       "injuryDelta": 0,
       "formHome": "",
       "formAway": "",
-      "statsHome": "Ranking: #1723",
-      "statsAway": "Ranking: #975",
-      "statsEdge": 20,
+      "statsHome": "Ranking: #705",
+      "statsAway": "Ranking: #1141",
+      "statsEdge": 80,
       "conditionsEdge": 50,
       "conditionsNote": "ITF • itf_m15 • M15 Bali 5 • hard"
     }
@@ -1909,6 +2001,29 @@
     }
   },
   {
+    "id": "tennis-234627",
+    "date": "2026-12-23",
+    "time": "08:00",
+    "sport": "TENNIS",
+    "status": "UPCOMING",
+    "home": "Ikumi Yamazaki",
+    "away": "Jennifer Luikham",
+    "score": null,
+    "winner": null,
+    "factors": {
+      "h2h": "brak danych (wymagany wyższy plan API)",
+      "injuries": "Brak automatycznego raportu",
+      "injuryDelta": 0,
+      "formHome": "",
+      "formAway": "",
+      "statsHome": "Ranking: #659",
+      "statsAway": "Ranking: #1237",
+      "statsEdge": 80,
+      "conditionsEdge": 50,
+      "conditionsNote": "ITF • itf_w35 • W35 Pune • hard"
+    }
+  },
+  {
     "id": "tennis-234652",
     "date": "2026-12-23",
     "time": "08:00",
@@ -1932,14 +2047,14 @@
     }
   },
   {
-    "id": "tennis-234670",
+    "id": "tennis-234660",
     "date": "2026-12-23",
-    "time": "08:00",
+    "time": "07:45",
     "sport": "TENNIS",
-    "status": "UPCOMING",
-    "home": "Filip Peliwo",
-    "away": "Dmitry Dolzhenkov",
-    "score": null,
+    "status": "LIVE",
+    "home": "Pawit Sornlaksup",
+    "away": "Aaron Funk",
+    "score": "1, 1",
     "winner": null,
     "factors": {
       "h2h": "brak danych (wymagany wyższy plan API)",
@@ -1947,44 +2062,21 @@
       "injuryDelta": 0,
       "formHome": "",
       "formAway": "",
-      "statsHome": "Ranking: #574",
-      "statsAway": "Ranking: #1388",
+      "statsHome": "Ranking: #700",
+      "statsAway": "Ranking: #732",
       "statsEdge": 80,
       "conditionsEdge": 50,
       "conditionsNote": "ITF • itf_m15 • M15 Bali 5 • hard"
     }
   },
   {
-    "id": "tennis-234672",
-    "date": "2026-12-23",
-    "time": "08:00",
-    "sport": "TENNIS",
-    "status": "UPCOMING",
-    "home": "Sasikumar Mukund",
-    "away": "Evgenii Tiurnev",
-    "score": null,
-    "winner": null,
-    "factors": {
-      "h2h": "brak danych (wymagany wyższy plan API)",
-      "injuries": "Brak automatycznego raportu",
-      "injuryDelta": 0,
-      "formHome": "",
-      "formAway": "",
-      "statsHome": "Ranking: #705",
-      "statsAway": "Ranking: #1141",
-      "statsEdge": 80,
-      "conditionsEdge": 50,
-      "conditionsNote": "ITF • itf_m15 • M15 Bali 5 • hard"
-    }
-  },
-  {
-    "id": "tennis-234666",
+    "id": "tennis-234668",
     "date": "2026-12-23",
     "time": "07:45",
     "sport": "TENNIS",
     "status": "UPCOMING",
-    "home": "Oleg Prihodko",
-    "away": "Kazuma Karl Lee",
+    "home": "Anthony Susanto",
+    "away": "Riku Takahata",
     "score": null,
     "winner": null,
     "factors": {
@@ -1993,21 +2085,44 @@
       "injuryDelta": 0,
       "formHome": "",
       "formAway": "",
-      "statsHome": "Ranking: #461",
-      "statsAway": "Ranking: #1693",
-      "statsEdge": 80,
+      "statsHome": "Źródło: Live Tennis API (brak rankingu)",
+      "statsAway": "Źródło: Live Tennis API (brak rankingu)",
+      "statsEdge": 50,
       "conditionsEdge": 50,
       "conditionsNote": "ITF • itf_m15 • M15 Bali 5 • hard"
     }
   },
   {
-    "id": "tennis-234665",
+    "id": "tennis-234667",
     "date": "2026-12-23",
     "time": "07:45",
     "sport": "TENNIS",
     "status": "UPCOMING",
-    "home": "Egor Agafonov",
-    "away": "Hao Sheng Koay",
+    "home": "Muhamad Rifqi Fitriadi",
+    "away": "Calvin Mueller",
+    "score": "0, 0",
+    "winner": null,
+    "factors": {
+      "h2h": "brak danych (wymagany wyższy plan API)",
+      "injuries": "Brak automatycznego raportu",
+      "injuryDelta": 0,
+      "formHome": "",
+      "formAway": "",
+      "statsHome": "Ranking: #519",
+      "statsAway": "Ranking: #794",
+      "statsEdge": 80,
+      "conditionsEdge": 50,
+      "conditionsNote": "ITF • itf_m15 • M15 Bali 5 • hard"
+    }
+  },
+  {
+    "id": "tennis-234663",
+    "date": "2026-12-23",
+    "time": "07:45",
+    "sport": "TENNIS",
+    "status": "LIVE",
+    "home": "A. Weber",
+    "away": "P. Delage",
     "score": null,
     "winner": null,
     "factors": {
@@ -2016,21 +2131,44 @@
       "injuryDelta": 0,
       "formHome": "",
       "formAway": "",
-      "statsHome": "Ranking: #1073",
-      "statsAway": "Ranking: #1674",
-      "statsEdge": 80,
+      "statsHome": "Źródło: Live Tennis API (brak rankingu)",
+      "statsAway": "Źródło: Live Tennis API (brak rankingu)",
+      "statsEdge": 50,
       "conditionsEdge": 50,
-      "conditionsNote": "ITF • itf_m15 • M15 Bali 5 • hard"
+      "conditionsNote": "ITF_MEN • M15 Bali 5 • hard"
     }
   },
   {
-    "id": "tennis-234674",
+    "id": "tennis-234664",
+    "date": "2026-12-23",
+    "time": "07:45",
+    "sport": "TENNIS",
+    "status": "LIVE",
+    "home": "F. Bax",
+    "away": "S. Ryan Ziegann",
+    "score": null,
+    "winner": null,
+    "factors": {
+      "h2h": "brak danych (wymagany wyższy plan API)",
+      "injuries": "Brak automatycznego raportu",
+      "injuryDelta": 0,
+      "formHome": "",
+      "formAway": "",
+      "statsHome": "Źródło: Live Tennis API (brak rankingu)",
+      "statsAway": "Źródło: Live Tennis API (brak rankingu)",
+      "statsEdge": 50,
+      "conditionsEdge": 50,
+      "conditionsNote": "ITF_MEN • M15 Bali 5 • hard"
+    }
+  },
+  {
+    "id": "tennis-234683",
     "date": "2026-12-23",
     "time": "07:30",
     "sport": "TENNIS",
     "status": "UPCOMING",
-    "home": "Eylul Asya Yilmaz",
-    "away": "Aya Akan",
+    "home": "Anna Kartseva",
+    "away": "Anja Bianchi",
     "score": null,
     "winner": null,
     "factors": {
@@ -2044,6 +2182,52 @@
       "statsEdge": 50,
       "conditionsEdge": 50,
       "conditionsNote": "ITF • itf_w15 • W15 Antalya 13 • clay"
+    }
+  },
+  {
+    "id": "tennis-234706",
+    "date": "2026-12-23",
+    "time": "07:30",
+    "sport": "TENNIS",
+    "status": "UPCOMING",
+    "home": "Aleksa Ciric",
+    "away": "Artjoms Afanasjevs",
+    "score": null,
+    "winner": null,
+    "factors": {
+      "h2h": "brak danych (wymagany wyższy plan API)",
+      "injuries": "Brak automatycznego raportu",
+      "injuryDelta": 0,
+      "formHome": "",
+      "formAway": "",
+      "statsHome": "Źródło: Live Tennis API (brak rankingu)",
+      "statsAway": "Źródło: Live Tennis API (brak rankingu)",
+      "statsEdge": 50,
+      "conditionsEdge": 50,
+      "conditionsNote": "ITF • itf_m15 • M15 Antalya 13 • clay"
+    }
+  },
+  {
+    "id": "tennis-234704",
+    "date": "2026-12-23",
+    "time": "07:30",
+    "sport": "TENNIS",
+    "status": "UPCOMING",
+    "home": "Roman Sancilio",
+    "away": "Matteo Caravelli",
+    "score": null,
+    "winner": null,
+    "factors": {
+      "h2h": "brak danych (wymagany wyższy plan API)",
+      "injuries": "Brak automatycznego raportu",
+      "injuryDelta": 0,
+      "formHome": "",
+      "formAway": "",
+      "statsHome": "Źródło: Live Tennis API (brak rankingu)",
+      "statsAway": "Źródło: Live Tennis API (brak rankingu)",
+      "statsEdge": 50,
+      "conditionsEdge": 50,
+      "conditionsNote": "ITF • itf_m15 • M15 Antalya 13 • clay"
     }
   },
   {
@@ -2093,82 +2277,13 @@
     }
   },
   {
-    "id": "tennis-234673",
+    "id": "tennis-234674",
     "date": "2026-12-23",
     "time": "07:30",
     "sport": "TENNIS",
     "status": "UPCOMING",
-    "home": "Defne Cirpanli",
-    "away": "Ilay Yoruk",
-    "score": null,
-    "winner": null,
-    "factors": {
-      "h2h": "brak danych (wymagany wyższy plan API)",
-      "injuries": "Brak automatycznego raportu",
-      "injuryDelta": 0,
-      "formHome": "",
-      "formAway": "",
-      "statsHome": "Ranking: #1317",
-      "statsAway": "Ranking: #712",
-      "statsEdge": 20,
-      "conditionsEdge": 50,
-      "conditionsNote": "ITF • itf_w15 • W15 Antalya 13 • clay"
-    }
-  },
-  {
-    "id": "tennis-234704",
-    "date": "2026-12-23",
-    "time": "07:30",
-    "sport": "TENNIS",
-    "status": "UPCOMING",
-    "home": "Roman Sancilio",
-    "away": "Matteo Caravelli",
-    "score": null,
-    "winner": null,
-    "factors": {
-      "h2h": "brak danych (wymagany wyższy plan API)",
-      "injuries": "Brak automatycznego raportu",
-      "injuryDelta": 0,
-      "formHome": "",
-      "formAway": "",
-      "statsHome": "Źródło: Live Tennis API (brak rankingu)",
-      "statsAway": "Źródło: Live Tennis API (brak rankingu)",
-      "statsEdge": 50,
-      "conditionsEdge": 50,
-      "conditionsNote": "ITF • itf_m15 • M15 Antalya 13 • clay"
-    }
-  },
-  {
-    "id": "tennis-234706",
-    "date": "2026-12-23",
-    "time": "07:30",
-    "sport": "TENNIS",
-    "status": "UPCOMING",
-    "home": "Aleksa Ciric",
-    "away": "Artjoms Afanasjevs",
-    "score": null,
-    "winner": null,
-    "factors": {
-      "h2h": "brak danych (wymagany wyższy plan API)",
-      "injuries": "Brak automatycznego raportu",
-      "injuryDelta": 0,
-      "formHome": "",
-      "formAway": "",
-      "statsHome": "Źródło: Live Tennis API (brak rankingu)",
-      "statsAway": "Źródło: Live Tennis API (brak rankingu)",
-      "statsEdge": 50,
-      "conditionsEdge": 50,
-      "conditionsNote": "ITF • itf_m15 • M15 Antalya 13 • clay"
-    }
-  },
-  {
-    "id": "tennis-234683",
-    "date": "2026-12-23",
-    "time": "07:30",
-    "sport": "TENNIS",
-    "status": "UPCOMING",
-    "home": "Anna Kartseva",
-    "away": "Anja Bianchi",
+    "home": "Eylul Asya Yilmaz",
+    "away": "Aya Akan",
     "score": null,
     "winner": null,
     "factors": {
@@ -2208,6 +2323,29 @@
     }
   },
   {
+    "id": "tennis-234673",
+    "date": "2026-12-23",
+    "time": "07:30",
+    "sport": "TENNIS",
+    "status": "UPCOMING",
+    "home": "Defne Cirpanli",
+    "away": "Ilay Yoruk",
+    "score": null,
+    "winner": null,
+    "factors": {
+      "h2h": "brak danych (wymagany wyższy plan API)",
+      "injuries": "Brak automatycznego raportu",
+      "injuryDelta": 0,
+      "formHome": "",
+      "formAway": "",
+      "statsHome": "Ranking: #1317",
+      "statsAway": "Ranking: #712",
+      "statsEdge": 20,
+      "conditionsEdge": 50,
+      "conditionsNote": "ITF • itf_w15 • W15 Antalya 13 • clay"
+    }
+  },
+  {
     "id": "tennis-234746",
     "date": "2026-12-23",
     "time": "07:00",
@@ -2231,32 +2369,9 @@
     }
   },
   {
-    "id": "tennis-234657",
-    "date": "2026-12-23",
-    "time": "06:20",
-    "sport": "TENNIS",
-    "status": "UPCOMING",
-    "home": "Zuzanna Pawlikowska",
-    "away": "Arina Arifullina",
-    "score": null,
-    "winner": null,
-    "factors": {
-      "h2h": "brak danych (wymagany wyższy plan API)",
-      "injuries": "Brak automatycznego raportu",
-      "injuryDelta": 0,
-      "formHome": "",
-      "formAway": "",
-      "statsHome": "Ranking: #330",
-      "statsAway": "Ranking: #730",
-      "statsEdge": 80,
-      "conditionsEdge": 50,
-      "conditionsNote": "ITF • itf_w35 • W35 Pune • hard"
-    }
-  },
-  {
     "id": "tennis-234624",
     "date": "2026-12-23",
-    "time": "06:20",
+    "time": "06:35",
     "sport": "TENNIS",
     "status": "UPCOMING",
     "home": "Zuzanna Kolonus",
@@ -2277,9 +2392,32 @@
     }
   },
   {
+    "id": "tennis-234657",
+    "date": "2026-12-23",
+    "time": "06:35",
+    "sport": "TENNIS",
+    "status": "UPCOMING",
+    "home": "Zuzanna Pawlikowska",
+    "away": "Arina Arifullina",
+    "score": "0, 0",
+    "winner": null,
+    "factors": {
+      "h2h": "brak danych (wymagany wyższy plan API)",
+      "injuries": "Brak automatycznego raportu",
+      "injuryDelta": 0,
+      "formHome": "",
+      "formAway": "",
+      "statsHome": "Ranking: #330",
+      "statsAway": "Ranking: #730",
+      "statsEdge": 80,
+      "conditionsEdge": 50,
+      "conditionsNote": "ITF • itf_w35 • W35 Pune • hard"
+    }
+  },
+  {
     "id": "tennis-234625",
     "date": "2026-12-23",
-    "time": "06:20",
+    "time": "06:35",
     "sport": "TENNIS",
     "status": "UPCOMING",
     "home": "Sevil Yuldasheva",
@@ -2302,12 +2440,12 @@
   {
     "id": "tennis-234622",
     "date": "2026-12-23",
-    "time": "06:20",
+    "time": "06:25",
     "sport": "TENNIS",
-    "status": "UPCOMING",
+    "status": "LIVE",
     "home": "Elina Nepliy",
     "away": "Parthsarthi Arun Mundhe",
-    "score": null,
+    "score": "0, 0",
     "winner": null,
     "factors": {
       "h2h": "brak danych (wymagany wyższy plan API)",
@@ -2323,14 +2461,14 @@
     }
   },
   {
-    "id": "tennis-234668",
+    "id": "tennis-234749",
     "date": "2026-12-23",
     "time": "06:15",
     "sport": "TENNIS",
-    "status": "UPCOMING",
-    "home": "Anthony Susanto",
-    "away": "Riku Takahata",
-    "score": null,
+    "status": "LIVE",
+    "home": "Hikaru Takahashi",
+    "away": "Ryusei Miyazato",
+    "score": "0, 0",
     "winner": null,
     "factors": {
       "h2h": "brak danych (wymagany wyższy plan API)",
@@ -2342,17 +2480,17 @@
       "statsAway": "Źródło: Live Tennis API (brak rankingu)",
       "statsEdge": 50,
       "conditionsEdge": 50,
-      "conditionsNote": "ITF • itf_m15 • M15 Bali 5 • hard"
+      "conditionsNote": "utr • UTR PTT Hyogo Men 03, Group A • Standardowe warunki"
     }
   },
   {
-    "id": "tennis-234667",
+    "id": "tennis-234748",
     "date": "2026-12-23",
-    "time": "06:15",
+    "time": "06:05",
     "sport": "TENNIS",
-    "status": "UPCOMING",
-    "home": "Muhamad Rifqi Fitriadi",
-    "away": "Calvin Mueller",
+    "status": "LIVE",
+    "home": "Alice Pesci",
+    "away": "Moe Nakahara",
     "score": "0, 0",
     "winner": null,
     "factors": {
@@ -2361,11 +2499,11 @@
       "injuryDelta": 0,
       "formHome": "",
       "formAway": "",
-      "statsHome": "Ranking: #519",
-      "statsAway": "Ranking: #794",
-      "statsEdge": 80,
+      "statsHome": "Źródło: Live Tennis API (brak rankingu)",
+      "statsAway": "Źródło: Live Tennis API (brak rankingu)",
+      "statsEdge": 50,
       "conditionsEdge": 50,
-      "conditionsNote": "ITF • itf_m15 • M15 Bali 5 • hard"
+      "conditionsNote": "utr • UTR PTT Hyogo Women 02, Group D • Standardowe warunki"
     }
   },
   {
@@ -2399,7 +2537,7 @@
     "status": "LIVE",
     "home": "Xiang Liu",
     "away": "Ramu Ueda",
-    "score": "0, 0",
+    "score": "0, 1",
     "winner": null,
     "factors": {
       "h2h": "brak danych (wymagany wyższy plan API)",
@@ -2415,6 +2553,29 @@
     }
   },
   {
+    "id": "tennis-234620",
+    "date": "2026-12-23",
+    "time": "05:10",
+    "sport": "TENNIS",
+    "status": "LIVE",
+    "home": "Hiroko Kuwata",
+    "away": "Vaidehi Chaudhari",
+    "score": "0, 1",
+    "winner": null,
+    "factors": {
+      "h2h": "brak danych (wymagany wyższy plan API)",
+      "injuries": "Brak automatycznego raportu",
+      "injuryDelta": 0,
+      "formHome": "",
+      "formAway": "",
+      "statsHome": "Ranking: #1314",
+      "statsAway": "Ranking: #397",
+      "statsEdge": 20,
+      "conditionsEdge": 50,
+      "conditionsNote": "ITF • itf_w35 • W35 Pune • hard"
+    }
+  },
+  {
     "id": "tennis-234621",
     "date": "2026-12-23",
     "time": "05:10",
@@ -2422,7 +2583,7 @@
     "status": "LIVE",
     "home": "Ekaterina Yashina",
     "away": "T. Mu-Jie",
-    "score": "0, 0",
+    "score": "0, 1",
     "winner": null,
     "factors": {
       "h2h": "brak danych (wymagany wyższy plan API)",
@@ -2438,37 +2599,14 @@
     }
   },
   {
-    "id": "tennis-234623",
-    "date": "2026-12-23",
-    "time": "05:10",
-    "sport": "TENNIS",
-    "status": "LIVE",
-    "home": "Michika Ozeki",
-    "away": "Shrivalli Rashmikaa Bhamidipaty",
-    "score": "0, 0",
-    "winner": null,
-    "factors": {
-      "h2h": "brak danych (wymagany wyższy plan API)",
-      "injuries": "Brak automatycznego raportu",
-      "injuryDelta": 0,
-      "formHome": "",
-      "formAway": "",
-      "statsHome": "Ranking: #593",
-      "statsAway": "Ranking: #816",
-      "statsEdge": 80,
-      "conditionsEdge": 50,
-      "conditionsNote": "ITF • itf_w35 • W35 Pune • hard"
-    }
-  },
-  {
     "id": "tennis-234626",
     "date": "2026-12-23",
     "time": "05:10",
     "sport": "TENNIS",
-    "status": "LIVE",
-    "home": "Sahaja Yamalapalli",
-    "away": "Yashaswini Panwar",
-    "score": "1, 0",
+    "status": "FINISHED",
+    "home": "S. Yamalapalli",
+    "away": "Y. Panwar",
+    "score": null,
     "winner": null,
     "factors": {
       "h2h": "brak danych (wymagany wyższy plan API)",
@@ -2476,34 +2614,11 @@
       "injuryDelta": 0,
       "formHome": "",
       "formAway": "",
-      "statsHome": "Ranking: #425",
-      "statsAway": "Ranking: #1263",
-      "statsEdge": 80,
+      "statsHome": "Źródło: Live Tennis API (brak rankingu)",
+      "statsAway": "Źródło: Live Tennis API (brak rankingu)",
+      "statsEdge": 50,
       "conditionsEdge": 50,
-      "conditionsNote": "ITF • itf_w35 • W35 Pune • hard"
-    }
-  },
-  {
-    "id": "tennis-234620",
-    "date": "2026-12-23",
-    "time": "05:10",
-    "sport": "TENNIS",
-    "status": "LIVE",
-    "home": "Hiroko Kuwata",
-    "away": "Vaidehi Chaudhari",
-    "score": "0, 0",
-    "winner": null,
-    "factors": {
-      "h2h": "brak danych (wymagany wyższy plan API)",
-      "injuries": "Brak automatycznego raportu",
-      "injuryDelta": 0,
-      "formHome": "",
-      "formAway": "",
-      "statsHome": "Ranking: #1314",
-      "statsAway": "Ranking: #397",
-      "statsEdge": 20,
-      "conditionsEdge": 50,
-      "conditionsNote": "ITF • itf_w35 • W35 Pune • hard"
+      "conditionsNote": "ITF_WOMEN • W35 Pune • hard"
     }
   },
   {
@@ -2530,29 +2645,6 @@
     }
   },
   {
-    "id": "tennis-234664",
-    "date": "2026-12-23",
-    "time": "05:00",
-    "sport": "TENNIS",
-    "status": "LIVE",
-    "home": "F. Bax",
-    "away": "S. Ryan Ziegann",
-    "score": null,
-    "winner": null,
-    "factors": {
-      "h2h": "brak danych (wymagany wyższy plan API)",
-      "injuries": "Brak automatycznego raportu",
-      "injuryDelta": 0,
-      "formHome": "",
-      "formAway": "",
-      "statsHome": "Źródło: Live Tennis API (brak rankingu)",
-      "statsAway": "Źródło: Live Tennis API (brak rankingu)",
-      "statsEdge": 50,
-      "conditionsEdge": 50,
-      "conditionsNote": "ITF_MEN • M15 Bali 5 • hard"
-    }
-  },
-  {
     "id": "tennis-234743",
     "date": "2026-12-23",
     "time": "04:20",
@@ -2576,61 +2668,15 @@
     }
   },
   {
-    "id": "tennis-234744",
-    "date": "2026-12-23",
-    "time": "04:15",
-    "sport": "TENNIS",
-    "status": "LIVE",
-    "home": "Riku Nakamoto",
-    "away": "Haruki Okude",
-    "score": "1, 0",
-    "winner": null,
-    "factors": {
-      "h2h": "brak danych (wymagany wyższy plan API)",
-      "injuries": "Brak automatycznego raportu",
-      "injuryDelta": 0,
-      "formHome": "",
-      "formAway": "",
-      "statsHome": "Źródło: Live Tennis API (brak rankingu)",
-      "statsAway": "Źródło: Live Tennis API (brak rankingu)",
-      "statsEdge": 50,
-      "conditionsEdge": 50,
-      "conditionsNote": "utr • UTR PTT Hyogo Men 03, Group C • Standardowe warunki"
-    }
-  },
-  {
-    "id": "tennis-234741",
-    "date": "2026-12-23",
-    "time": "03:50",
-    "sport": "TENNIS",
-    "status": "LIVE",
-    "home": "Miyu Nakashima",
-    "away": "Riho Goto",
-    "score": "0, 1",
-    "winner": null,
-    "factors": {
-      "h2h": "brak danych (wymagany wyższy plan API)",
-      "injuries": "Brak automatycznego raportu",
-      "injuryDelta": 0,
-      "formHome": "",
-      "formAway": "",
-      "statsHome": "Źródło: Live Tennis API (brak rankingu)",
-      "statsAway": "Źródło: Live Tennis API (brak rankingu)",
-      "statsEdge": 50,
-      "conditionsEdge": 50,
-      "conditionsNote": "utr • UTR PTT Hyogo Women 02, Group B • Standardowe warunki"
-    }
-  },
-  {
     "id": "nhl-2026020599",
     "date": "2026-12-23",
     "time": "03:40",
     "sport": "NHL",
-    "status": "LIVE",
+    "status": "FINISHED",
     "home": "Seattle Kraken",
     "away": "San Jose Sharks",
-    "score": "2:3",
-    "winner": null,
+    "score": "2:5",
+    "winner": "away",
     "factors": {
       "h2h": "L10: 3-2-5 vs 6-3-1",
       "injuries": "Brak automatycznego raportu (uzupełnij ręcznie w razie absencji)",
@@ -2649,11 +2695,11 @@
     "date": "2026-12-23",
     "time": "03:30",
     "sport": "NHL",
-    "status": "LIVE",
+    "status": "FINISHED",
     "home": "Anaheim Ducks",
     "away": "Vegas Golden Knights",
-    "score": "2:1",
-    "winner": null,
+    "score": "3:1",
+    "winner": "home",
     "factors": {
       "h2h": "L10: 5-3-2 vs 4-2-4",
       "injuries": "Brak automatycznego raportu (uzupełnij ręcznie w razie absencji)",
@@ -2665,29 +2711,6 @@
       "statsEdge": 36,
       "conditionsEdge": 54,
       "conditionsNote": "Przewaga własnego lodu (gospodarz)"
-    }
-  },
-  {
-    "id": "tennis-234660",
-    "date": "2026-12-23",
-    "time": "03:30",
-    "sport": "TENNIS",
-    "status": "LIVE",
-    "home": "Pawit Sornlaksup",
-    "away": "Aaron Funk",
-    "score": "1, 1",
-    "winner": null,
-    "factors": {
-      "h2h": "brak danych (wymagany wyższy plan API)",
-      "injuries": "Brak automatycznego raportu",
-      "injuryDelta": 0,
-      "formHome": "",
-      "formAway": "",
-      "statsHome": "Ranking: #700",
-      "statsAway": "Ranking: #732",
-      "statsEdge": 80,
-      "conditionsEdge": 50,
-      "conditionsNote": "ITF • itf_m15 • M15 Bali 5 • hard"
     }
   },
   {
@@ -2744,29 +2767,6 @@
     "status": "FINISHED",
     "home": "A. Visaya",
     "away": "T. Boogaard",
-    "score": null,
-    "winner": null,
-    "factors": {
-      "h2h": "brak danych (wymagany wyższy plan API)",
-      "injuries": "Brak automatycznego raportu",
-      "injuryDelta": 0,
-      "formHome": "",
-      "formAway": "",
-      "statsHome": "Źródło: Live Tennis API (brak rankingu)",
-      "statsAway": "Źródło: Live Tennis API (brak rankingu)",
-      "statsEdge": 50,
-      "conditionsEdge": 50,
-      "conditionsNote": "ITF_MEN • M15 Bali 5 • hard"
-    }
-  },
-  {
-    "id": "tennis-234663",
-    "date": "2026-12-23",
-    "time": "03:30",
-    "sport": "TENNIS",
-    "status": "LIVE",
-    "home": "A. Weber",
-    "away": "P. Delage",
     "score": null,
     "winner": null,
     "factors": {
@@ -2990,29 +2990,6 @@
     }
   },
   {
-    "id": "tennis-234569",
-    "date": "2026-12-22",
-    "time": "08:00",
-    "sport": "TENNIS",
-    "status": "UPCOMING",
-    "home": "Andreea Prisacariu / Beatris Spasova",
-    "away": "Anastasia Necula / Nina Kuptsova",
-    "score": null,
-    "winner": null,
-    "factors": {
-      "h2h": "brak danych (wymagany wyższy plan API)",
-      "injuries": "Brak automatycznego raportu",
-      "injuryDelta": 0,
-      "formHome": "",
-      "formAway": "",
-      "statsHome": "Źródło: Live Tennis API (brak rankingu)",
-      "statsAway": "Źródło: Live Tennis API (brak rankingu)",
-      "statsEdge": 50,
-      "conditionsEdge": 50,
-      "conditionsNote": "ITF • itf_w15 • W15 Antalya (Turkiye) • clay"
-    }
-  },
-  {
     "id": "tennis-234581",
     "date": "2026-12-22",
     "time": "08:00",
@@ -3033,6 +3010,29 @@
       "statsEdge": 50,
       "conditionsEdge": 50,
       "conditionsNote": "ITF • itf_m15 • M15 Antalya (Turkiye) • clay"
+    }
+  },
+  {
+    "id": "tennis-234569",
+    "date": "2026-12-22",
+    "time": "08:00",
+    "sport": "TENNIS",
+    "status": "UPCOMING",
+    "home": "Andreea Prisacariu / Beatris Spasova",
+    "away": "Anastasia Necula / Nina Kuptsova",
+    "score": null,
+    "winner": null,
+    "factors": {
+      "h2h": "brak danych (wymagany wyższy plan API)",
+      "injuries": "Brak automatycznego raportu",
+      "injuryDelta": 0,
+      "formHome": "",
+      "formAway": "",
+      "statsHome": "Źródło: Live Tennis API (brak rankingu)",
+      "statsAway": "Źródło: Live Tennis API (brak rankingu)",
+      "statsEdge": 50,
+      "conditionsEdge": 50,
+      "conditionsNote": "ITF • itf_w15 • W15 Antalya (Turkiye) • clay"
     }
   },
   {
