@@ -2277,29 +2277,6 @@
     }
   },
   {
-    "id": "tennis-234786",
-    "date": "2026-12-23",
-    "time": "13:40",
-    "sport": "TENNIS",
-    "status": "LIVE",
-    "home": "Benjamin Gusic Wan",
-    "away": "Theo Coats",
-    "score": "1, 1",
-    "winner": null,
-    "factors": {
-      "h2h": "brak danych (wymagany wyższy plan API)",
-      "injuries": "Brak automatycznego raportu",
-      "injuryDelta": 0,
-      "formHome": "",
-      "formAway": "",
-      "statsHome": "Źródło: Live Tennis API (brak rankingu)",
-      "statsAway": "Źródło: Live Tennis API (brak rankingu)",
-      "statsEdge": 50,
-      "conditionsEdge": 50,
-      "conditionsNote": "utr • UTR PTT Loughborough Men 01, 5-8 Playoff • Standardowe warunki"
-    }
-  },
-  {
     "id": "tennis-234708",
     "date": "2026-12-23",
     "time": "13:30",
